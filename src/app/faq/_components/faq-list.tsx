@@ -9,6 +9,7 @@ import {
 } from "../_constants/faq.constant";
 import { CategoryBadge } from "./faq-category-badge";
 import { AccordionItem } from "./faq-accordion-items";
+import Empty from "@/components/shared/empty";
 
 
 
@@ -88,22 +89,16 @@ export default function FaqList() {
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-3 py-16 text-center">
-            <Search className="h-10 w-10 text-muted-foreground opacity-40" />
-            <p className="text-sm text-muted-foreground">
-              No questions match your search. Try different keywords or clear
-              the filters.
-            </p>
-            <button
-              onClick={() => {
-                setSearch("");
-                setActiveCategory("All");
-              }}
-              className="mt-2 rounded-full border border-border bg-secondary px-5 py-2 text-xs font-semibold text-secondary-foreground hover:bg-muted transition-colors"
-            >
-              Reset filters
-            </button>
-          </div>
+         <Empty
+  icon={Search}
+  message="No questions match your search. Try different keywords or clear the filters."
+  showAction
+  actionLabel="Reset filters"
+  onAction={() => {
+    setSearch("");
+    setActiveCategory("All");
+  }}
+/>
         )}
       </div>
     </section>
