@@ -1,5 +1,8 @@
+'use client';
+
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export function AccordionItem({
   item,
@@ -11,38 +14,42 @@ export function AccordionItem({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border-border overflow-hidden rounded-xl border transition-shadow duration-200 hover:shadow-md">
+    <div className="border-border overflow-hidden rounded-xl border transition-shadow hover:shadow-md">
+      {/* Header */}
       <button
         onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-        className="bg-card text-card-foreground hover:bg-muted flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium transition-colors duration-200 sm:text-base"
+        className="bg-card hover:bg-muted flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium"
       >
         <span className="flex items-center gap-3">
-          {/* Numbered circle */}
-          <span className="bg-sidebar-primary text-primary-foreground flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold">
+          <span className="bg-sidebar-primary flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white">
             {index + 1}
           </span>
           {item.question}
         </span>
-        <ChevronDown
-          className={`text-muted-foreground h-5 w-5 shrink-0 transition-transform duration-300 ${
-            open ? 'rotate-180' : ''
-          }`}
-        />
+
+        <motion.div
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          <ChevronDown className="text-muted-foreground h-5 w-5" />
+        </motion.div>
       </button>
 
-      {/* Answer panel */}
-      <div
-        className={`grid transition-all duration-300 ease-in-out ${
-          open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-        }`}
-      >
-        <div className="overflow-hidden">
-          <p className="border-border bg-card text-muted-foreground border-t px-5 py-4 text-sm leading-relaxed sm:text-base">
-            {item.answer}
-          </p>
-        </div>
-      </div>
+      {/* Body */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <p className="border-border bg-card text-muted-foreground border-t px-5 py-4 text-sm">
+              {item.answer}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

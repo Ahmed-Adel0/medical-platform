@@ -2,11 +2,12 @@
 
 import { useState, useMemo } from 'react';
 import { Search, X } from 'lucide-react';
-
+import { motion } from 'framer-motion';
 import { CategoryBadge } from './faq-category-badge';
 import { AccordionItem } from './faq-accordion-items';
 import Empty from '@/components/shared/empty';
 import { FAQ_CATEGORIES, faqItem } from '@/lib/constants/faq.constant';
+import { container, itemVar } from '@/lib/constants/faq-animation.constant';
 
 export default function FaqList() {
   // State
@@ -30,7 +31,12 @@ export default function FaqList() {
   }, [activeCategory, search]);
 
   return (
-    <section className=" relative overflow-hidden py-12 sm:py-16">
+    <motion.section
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+      className="relative overflow-hidden py-12 sm:py-16"
+    >
       <div className="container mx-auto max-w-3xl px-4">
         {/* Search bar */}
         <div className="relative mb-8">
@@ -53,22 +59,30 @@ export default function FaqList() {
           )}
         </div>
 
-        {/* Category filters */}
-        <div className="mb-8 flex flex-wrap gap-2">
-          <CategoryBadge
-            label="All"
-            active={activeCategory === 'All'}
-            onClick={() => setActiveCategory('All')}
-          />
-          {FAQ_CATEGORIES.map((cat) => (
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="mb-8 flex flex-wrap gap-2"
+        >
+          <motion.div variants={itemVar}>
             <CategoryBadge
-              key={cat}
-              label={cat}
-              active={activeCategory === cat}
-              onClick={() => setActiveCategory(cat)}
+              label="All"
+              active={activeCategory === 'All'}
+              onClick={() => setActiveCategory('All')}
             />
+          </motion.div>
+
+          {FAQ_CATEGORIES.map((cat) => (
+            <motion.div key={cat} variants={itemVar}>
+              <CategoryBadge
+                label={cat}
+                active={activeCategory === cat}
+                onClick={() => setActiveCategory(cat)}
+              />
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Results count */}
         <p className="text-muted-foreground mb-4 text-xs">
@@ -77,11 +91,18 @@ export default function FaqList() {
 
         {/* FAQ accordion */}
         {filtered.length > 0 ? (
-          <div className="flex flex-col gap-3">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="flex flex-col gap-3"
+          >
             {filtered.map((item, index) => (
-              <AccordionItem key={item.id} item={item} index={index} />
+              <motion.div key={item.id} variants={itemVar}>
+                <AccordionItem item={item} index={index} />
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         ) : (
           <Empty
             icon={Search}
@@ -95,6 +116,6 @@ export default function FaqList() {
           />
         )}
       </div>
-    </section>
+    </motion.section>
   );
 }
