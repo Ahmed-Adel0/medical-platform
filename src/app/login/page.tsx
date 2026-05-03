@@ -6,15 +6,27 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useRouter } from 'next/navigation'
+import GoogleBtn from './components/GoogleBtn'
+import useLogin from './hooks/useLogin'
+import Or from './components/Or'
+import Link from 'next/link'
 
 function page() {
 
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginPayload>({ resolver: zodResolver(LoginSchema) })
-    const router = useRouter()
+
+    const { signInWithPassword, signInWithProvider, state, isLoading } = useLogin()
+
     const onSubmit = async (data: LoginPayload) => {
         console.log(data)
-        //-> calling Api
+        signInWithPassword(data)
     }
+
+    const handleGoogleLogin = () => {
+        console.log('submitted')
+        signInWithProvider('google')
+    };
+
 
     return (
         <main className='flex justify-center items-center min-h-screen'>
@@ -25,15 +37,23 @@ function page() {
                         Login
                     </h1>
 
+                    {state.status === 'error' && (
+                        <p className="text-red-500 text-sm text-center">
+                            {state.message}
+                        </p>
+                    )}
+
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
 
                         {/* Email */}
                         <div className="flex flex-col gap-1">
-                            <label className="text-sm text-gray-600">Email</label>
+                            <label htmlFor="email" className="text-sm text-gray-600">Email</label>
                             <Input
-                                {...register('email')}
+                                autoComplete="email"
+                                id="email"
                                 type="email"
                                 placeholder="Enter your email"
+                                {...register('email')}
                             />
                             {errors.email && (
                                 <p className="text-red-500 text-sm">
@@ -44,11 +64,13 @@ function page() {
 
                         {/* Password */}
                         <div className="flex flex-col gap-1">
-                            <label className="text-sm text-gray-600">Password</label>
+                            <label htmlFor="password" className="text-sm text-gray-600">Password</label>
                             <Input
-                                {...register('password')}
+                                id="password"
+                                autoComplete="current-password"
                                 type="password"
                                 placeholder="Enter your password"
+                                {...register('password')}
                             />
                             {errors.password && (
                                 <p className="text-red-500 text-sm">
@@ -58,20 +80,23 @@ function page() {
                         </div>
 
                         {/* Button */}
-                        <Button className="w-full mt-2" disabled={isSubmitting}>
-                            {isSubmitting ? 'Loading...' : 'Login'}
+                        <Button className="w-full mt-2 cursor-pointer" disabled={isSubmitting || isLoading}>
+                            {isSubmitting || isLoading ? 'Loading...' : 'Login'}
                         </Button>
                     </form>
+                    <Or />
+                    {/* google provider */}
+                    <GoogleBtn disabled={isLoading} onClick={handleGoogleLogin} />
 
                     {/* Footer */}
                     <p className="text-center text-sm text-gray-600">
                         Don’t have an account?{' '}
-                        <span
-                            onClick={() => router.push('/register')}
+                        <Link
+                            href='/register'
                             className="text-blue-600 cursor-pointer hover:underline"
                         >
                             SignUp
-                        </span>
+                        </Link>
                     </p>
 
                 </div>
