@@ -1,113 +1,111 @@
-'use client';
+"use client";
 
-import { Input } from '@/components/ui/input';
-import { FaqItems } from '@/lib/constants/faq.constant';
-import { cn } from '@/lib/utils';
-import { ChevronDown, Search } from 'lucide-react';
-import React, { useState } from 'react'
+import { useState, useMemo } from "react";
+import {  Search, X } from "lucide-react";
+import {
+  FAQ_ITEMS,
+  FAQ_CATEGORIES,
+  type FAQCategory,
+} from "../_constants/faq.constant";
+import { CategoryBadge } from "./faq-category-badge";
+import { AccordionItem } from "./faq-accordion-items";
+
+
 
 export default function FaqList() {
     // State
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [search, setSearch] = useState('');
-
-
-
-    const filtered = FaqItems.filter(
-    (item) =>
-      item.question.toLowerCase().includes(search.toLowerCase()) ||
-      item.answer.toLowerCase().includes(search.toLowerCase()),
+  const [activeCategory, setActiveCategory] = useState<FAQCategory | "All">(
+    "All"
   );
+
+  const [search, setSearch] = useState("");
+
+//   Function
+  const filtered = useMemo(() => {
+    return FAQ_ITEMS.filter((item) => {
+      const matchesCategory =
+        activeCategory === "All" || item.category === activeCategory;
+      const matchesSearch =
+        search.trim() === "" ||
+        item.question.toLowerCase().includes(search.toLowerCase()) ||
+        item.answer.toLowerCase().includes(search.toLowerCase());
+      return matchesCategory && matchesSearch;
+    });
+  }, [activeCategory, search]);
+
   return (
-    <section className="container mx-auto px-4 py-12 sm:py-16 lg:px-20">
-       {/* Search */}
-      <div className="relative mx-auto mb-8 md:max-w-3xl">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-        <Input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder='Search questions...'
-          className="h-12 w-full rounded-xl border-zinc-200 bg-white/90 pl-10 text-sm shadow-sm focus-visible:ring-maroon-400 dark:border-zinc-700 dark:bg-zinc-900/80"
-        />
-      </div>
+    <section className="bg-background py-12 sm:py-16">
+      <div className="container mx-auto max-w-3xl px-4">
 
-        <div className="mx-auto mb-6 flex max-w-3xl flex-wrap gap-2">
-        <span className="rounded-full bg-sidebar-primary px-3 py-1 text-xs font-semibold text-white">
-          FAQ
-        </span>
-        <span className="rounded-full border border-maroon-200 bg-maroon-50 px-3 py-1 text-xs font-medium text-maroon-700 dark:border-maroon-700 dark:bg-zinc-800 dark:text-softpink-200">
-          Quick answers
-        </span>
-        <span className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
-          Support
-        </span>
-      </div>
-
-        {/* Items */}
-      <div className="mx-auto max-w-3xl space-y-3">
-        {filtered.length === 0 && (
-          <p className="py-10 text-center text-zinc-400">No questions found. Try a different search.</p>
-        )}
-
-        {filtered.map((item, index) => (
-          <div
-            key={index}
-            className="group overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/90 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-700 dark:bg-zinc-900/80"
-          >
+        {/* Search bar */}
+        <div className="relative mb-8">
+          <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search questions…"
+            className="w-full rounded-xl border border-border bg-card py-3 pl-11 pr-11 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-shadow duration-200"
+          />
+          {search && (
             <button
-              onClick={() => setOpenIndex(openIndex === index ? null : index)}
-              className={cn(
-                'flex w-full items-center justify-between gap-4 px-5 py-4 text-start transition-colors',
-                openIndex === index
-                  ? 'bg-linear-to-r from-maroon-50 to-softpink-50 dark:from-zinc-800 dark:to-zinc-800'
-                  : 'hover:bg-zinc-50 dark:hover:bg-zinc-800',
-              )}
+              onClick={() => setSearch("")}
+              aria-label="Clear search"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
             >
-              <span className="flex items-start gap-3 text-sm font-semibold text-zinc-800 dark:text-zinc-100 sm:text-base">
-                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-zinc-100  bg-sidebar-primary opacity-60 text-xs font-bold text-maroon-700 dark:bg-maroon-900/40 dark:text-softpink-200">
-                  {index + 1}
-                </span>
-                {item.question}
-              </span>
-              <ChevronDown
-                className={cn(
-                  'h-5 w-5 shrink-0 text-maroon-600 transition-transform duration-300 dark:text-softpink-300',
-                  openIndex === index && 'rotate-180',
-                )}
-              />
+              <X className="h-4 w-4" />
             </button>
+          )}
+        </div>
 
-            <div
-              className={cn(
-                'grid transition-all duration-300',
-                openIndex === index ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
-              )}
-            >
-              <div className="overflow-hidden">
-                <p className="border-t border-zinc-100 px-5 pb-4 pt-3 text-sm leading-relaxed text-zinc-500 dark:border-zinc-700 dark:text-zinc-400 sm:text-base">
-                  {item.answer}
-                </p>
-                {openIndex === index && (
-                  <div className="flex items-center gap-2 px-5 pb-4">
-                    <button
-                      type="button"
-                      className="rounded-full border border-zinc-200 px-3 py-1 text-xs font-medium text-zinc-600 transition-colors hover:border-maroon-300 hover:text-maroon-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-maroon-700 dark:hover:text-softpink-200"
-                    >
-                      Helpful
-                    </button>
-                    <button
-                      type="button"
-                      className="rounded-full border border-zinc-200 px-3 py-1 text-xs font-medium text-zinc-600 transition-colors hover:border-maroon-300 hover:text-maroon-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-maroon-700 dark:hover:text-softpink-200"
-                    >
-                      Need more
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
+        {/* Category filters */}
+        <div className="mb-8 flex flex-wrap gap-2">
+          <CategoryBadge
+            label="All"
+            active={activeCategory === "All"}
+            onClick={() => setActiveCategory("All")}
+          />
+          {FAQ_CATEGORIES.map((cat) => (
+            <CategoryBadge
+              key={cat}
+              label={cat}
+              active={activeCategory === cat}
+              onClick={() => setActiveCategory(cat)}
+            />
+          ))}
+        </div>
+
+        {/* Results count */}
+        <p className="mb-4 text-xs text-muted-foreground">
+          {filtered.length} question{filtered.length !== 1 ? "s" : ""} found
+        </p>
+
+        {/* FAQ accordion */}
+        {filtered.length > 0 ? (
+          <div className="flex flex-col gap-3">
+            {filtered.map((item) => (
+              <AccordionItem key={item.id} item={item} />
+            ))}
           </div>
-        ))}
+        ) : (
+          <div className="flex flex-col items-center gap-3 py-16 text-center">
+            <Search className="h-10 w-10 text-muted-foreground opacity-40" />
+            <p className="text-sm text-muted-foreground">
+              No questions match your search. Try different keywords or clear
+              the filters.
+            </p>
+            <button
+              onClick={() => {
+                setSearch("");
+                setActiveCategory("All");
+              }}
+              className="mt-2 rounded-full border border-border bg-secondary px-5 py-2 text-xs font-semibold text-secondary-foreground hover:bg-muted transition-colors"
+            >
+              Reset filters
+            </button>
+          </div>
+        )}
       </div>
     </section>
-  )
+  );
 }
