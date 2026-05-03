@@ -8,7 +8,7 @@ export default function page() {
     <main>
       <FAQHero />
       <FaqList />
-       <FAQContact />
+      <FAQContact />
     </main>
   );
 }
