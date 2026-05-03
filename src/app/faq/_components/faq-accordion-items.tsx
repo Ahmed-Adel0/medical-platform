@@ -1,4 +1,4 @@
-import { FAQItem } from '@/app/faq/_constants/faq.constant';
+
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 

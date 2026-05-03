@@ -2,14 +2,11 @@
 
 import { useState, useMemo } from 'react';
 import { Search, X } from 'lucide-react';
-import {
-  FAQ_ITEMS,
-  FAQ_CATEGORIES,
-  type FAQCategory,
-} from '../_constants/faq.constant';
+
 import { CategoryBadge } from './faq-category-badge';
 import { AccordionItem } from './faq-accordion-items';
 import Empty from '@/components/shared/empty';
+import { FAQ_CATEGORIES, faqItem } from '@/lib/constants/faq.constant';
 
 export default function FaqList() {
   // State
@@ -21,7 +18,7 @@ export default function FaqList() {
 
   //   Function
   const filtered = useMemo(() => {
-    return FAQ_ITEMS.filter((item) => {
+    return faqItem.filter((item) => {
       const matchesCategory =
         activeCategory === 'All' || item.category === activeCategory;
       const matchesSearch =
@@ -33,7 +30,7 @@ export default function FaqList() {
   }, [activeCategory, search]);
 
   return (
-    <section className="bg-background py-12 sm:py-16">
+    <section className="via-background to-sidebar-primary relative overflow-hidden bg-linear-to-br from-blue-50 py-12 sm:py-16">
       <div className="container mx-auto max-w-3xl px-4">
         {/* Search bar */}
         <div className="relative mb-8">

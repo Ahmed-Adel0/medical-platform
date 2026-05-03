@@ -8,9 +8,7 @@ export default function FAQHero() {
       <div className="bg-secondary absolute -right-20 -bottom-20 h-72 w-72 rounded-full opacity-60 blur-3xl" />
 
       {/* Subtle dot grid */}
-      <div
-        className="absolute inset-0 opacity-[0.04]"
-      />
+      <div className="absolute inset-0 opacity-[0.04]" />
 
       <div className="relative container mx-auto px-4 text-center">
         {/* Icon */}
@@ -23,7 +21,7 @@ export default function FAQHero() {
           Help Center
         </span>
 
-        <h1 className="text-foreground mb-4 text-2xl font-bold tracking-tight capitalize text- sm:text-4xl lg:text-5xl">
+        <h1 className="text-foreground text- mb-4 text-2xl font-bold tracking-tight capitalize sm:text-4xl lg:text-5xl">
           Frequently Asked Questions
         </h1>
 
