@@ -38,7 +38,7 @@ export default function FAQHero() {
         </p>
 
         {/* Divider accent */}
-        <div className="mx-auto mt-8 h-1 w-16 rounded-full bg-linear-to-r from-primary to-accent-foreground opacity-40" />
+        <div className="mx-auto mt-8 h-1 w-16 rounded-full bg-linear-to-r from-primary to-accent-foreground opacity-40 transition-all duration-300 ease-in-out hover:w-28" />
       </div>
     </section>
   );
