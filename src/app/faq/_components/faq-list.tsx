@@ -1,33 +1,31 @@
-"use client";
+'use client';
 
-import { useState, useMemo } from "react";
-import {  Search, X } from "lucide-react";
+import { useState, useMemo } from 'react';
+import { Search, X } from 'lucide-react';
 import {
   FAQ_ITEMS,
   FAQ_CATEGORIES,
   type FAQCategory,
-} from "../_constants/faq.constant";
-import { CategoryBadge } from "./faq-category-badge";
-import { AccordionItem } from "./faq-accordion-items";
-import Empty from "@/components/shared/empty";
-
-
+} from '../_constants/faq.constant';
+import { CategoryBadge } from './faq-category-badge';
+import { AccordionItem } from './faq-accordion-items';
+import Empty from '@/components/shared/empty';
 
 export default function FaqList() {
-    // State
-  const [activeCategory, setActiveCategory] = useState<FAQCategory | "All">(
-    "All"
+  // State
+  const [activeCategory, setActiveCategory] = useState<FAQCategory | 'All'>(
+    'All',
   );
 
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
 
-//   Function
+  //   Function
   const filtered = useMemo(() => {
     return FAQ_ITEMS.filter((item) => {
       const matchesCategory =
-        activeCategory === "All" || item.category === activeCategory;
+        activeCategory === 'All' || item.category === activeCategory;
       const matchesSearch =
-        search.trim() === "" ||
+        search.trim() === '' ||
         item.question.toLowerCase().includes(search.toLowerCase()) ||
         item.answer.toLowerCase().includes(search.toLowerCase());
       return matchesCategory && matchesSearch;
@@ -37,22 +35,21 @@ export default function FaqList() {
   return (
     <section className="bg-background py-12 sm:py-16">
       <div className="container mx-auto max-w-3xl px-4">
-
         {/* Search bar */}
         <div className="relative mb-8">
-          <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="text-muted-foreground absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search questions…"
-            className="w-full rounded-xl border border-border bg-card py-3 pl-11 pr-11 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-shadow duration-200"
+            className="border-border bg-card text-foreground placeholder:text-muted-foreground focus:ring-ring w-full rounded-xl border py-3 pr-11 pl-11 text-sm transition-shadow duration-200 focus:ring-2 focus:outline-none"
           />
           {search && (
             <button
-              onClick={() => setSearch("")}
+              onClick={() => setSearch('')}
               aria-label="Clear search"
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+              className="text-muted-foreground hover:text-foreground absolute top-1/2 right-4 -translate-y-1/2 transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -63,8 +60,8 @@ export default function FaqList() {
         <div className="mb-8 flex flex-wrap gap-2">
           <CategoryBadge
             label="All"
-            active={activeCategory === "All"}
-            onClick={() => setActiveCategory("All")}
+            active={activeCategory === 'All'}
+            onClick={() => setActiveCategory('All')}
           />
           {FAQ_CATEGORIES.map((cat) => (
             <CategoryBadge
@@ -77,8 +74,8 @@ export default function FaqList() {
         </div>
 
         {/* Results count */}
-        <p className="mb-4 text-xs text-muted-foreground">
-          {filtered.length} question{filtered.length !== 1 ? "s" : ""} found
+        <p className="text-muted-foreground mb-4 text-xs">
+          {filtered.length} question{filtered.length !== 1 ? 's' : ''} found
         </p>
 
         {/* FAQ accordion */}
@@ -89,16 +86,16 @@ export default function FaqList() {
             ))}
           </div>
         ) : (
-         <Empty
-  icon={Search}
-  message="No questions match your search. Try different keywords or clear the filters."
-  showAction
-  actionLabel="Reset filters"
-  onAction={() => {
-    setSearch("");
-    setActiveCategory("All");
-  }}
-/>
+          <Empty
+            icon={Search}
+            message="No questions match your search. Try different keywords or clear the filters."
+            showAction
+            actionLabel="Reset filters"
+            onAction={() => {
+              setSearch('');
+              setActiveCategory('All');
+            }}
+          />
         )}
       </div>
     </section>
