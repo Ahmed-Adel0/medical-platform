@@ -1,8 +1,13 @@
-
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 
-export function AccordionItem({ item }: { item: FAQItem }) {
+export function AccordionItem({
+  item,
+  index,
+}: {
+  item: FAQItem;
+  index: number;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -12,7 +17,13 @@ export function AccordionItem({ item }: { item: FAQItem }) {
         aria-expanded={open}
         className="bg-card text-card-foreground hover:bg-muted flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium transition-colors duration-200 sm:text-base"
       >
-        <span>{item.question}</span>
+        <span className="flex items-center gap-3">
+          {/* Numbered circle */}
+          <span className="bg-sidebar-primary text-primary-foreground flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold">
+            {index + 1}
+          </span>
+          {item.question}
+        </span>
         <ChevronDown
           className={`text-muted-foreground h-5 w-5 shrink-0 transition-transform duration-300 ${
             open ? 'rotate-180' : ''

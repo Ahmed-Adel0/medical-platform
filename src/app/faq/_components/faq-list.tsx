@@ -30,7 +30,7 @@ export default function FaqList() {
   }, [activeCategory, search]);
 
   return (
-    <section className="via-background to-sidebar-primary relative overflow-hidden bg-linear-to-br from-blue-50 py-12 sm:py-16">
+    <section className=" relative overflow-hidden py-12 sm:py-16">
       <div className="container mx-auto max-w-3xl px-4">
         {/* Search bar */}
         <div className="relative mb-8">
@@ -78,8 +78,8 @@ export default function FaqList() {
         {/* FAQ accordion */}
         {filtered.length > 0 ? (
           <div className="flex flex-col gap-3">
-            {filtered.map((item) => (
-              <AccordionItem key={item.id} item={item} />
+            {filtered.map((item, index) => (
+              <AccordionItem key={item.id} item={item} index={index} />
             ))}
           </div>
         ) : (
