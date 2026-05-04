@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 export function DesktopMenu() {
   // Translations
   const t = useTranslations('nav');
-  
+
   // Hooks
   const pathname = usePathname();
 
@@ -16,7 +16,7 @@ export function DesktopMenu() {
     <ul className="hidden md:flex items-center gap-6">
       {NAVIGATION_LINKS.map((link) => {
         const isActive = pathname === link.pathname;
-        
+
         return (
           <li key={link.pathname}>
             <Link

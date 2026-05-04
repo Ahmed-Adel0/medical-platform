@@ -12,11 +12,13 @@ export default function Navbar() {
           {/* temp logo */}
           <span className="text-xl font-bold text-primary">Medical</span>
         </Link>
-        
+
         {/* Actions & Menus Section */}
         <div className="flex items-center gap-2 md:gap-4">
           <DesktopMenu />
-          <LanguageSwitcher />
+          <div className='md:flex hidden'>
+            <LanguageSwitcher />
+          </div>
           <MobileMenu />
         </div>
       </div>

@@ -9,14 +9,15 @@ import { NAVIGATION_LINKS } from '@/lib/constants/navigation.constant';
 import { mobileMenuVariants } from '@/lib/animations/navbar-animation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { LanguageSwitcher } from './language-switcher';
 
 export function MobileMenu() {
   // Translations
   const t = useTranslations('nav');
-  
+
   // Hooks
   const pathname = usePathname();
-  
+
   // State
   const [isOpen, setIsOpen] = useState(false);
 
@@ -27,6 +28,7 @@ export function MobileMenu() {
         onClick={() => setIsOpen(true)}
         className="p-2 text-foreground"
         aria-label="Open menu"
+        variant="ghost"
       >
         <Menu className="h-6 w-6" />
       </Button>
@@ -39,40 +41,49 @@ export function MobileMenu() {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed inset-0 z-50 flex flex-col bg-background p-6"
+            className="fixed inset-0 z-100 flex flex-col justify-between bg-background h-screen"
           >
-            {/* Close Button */}
-            <div className="flex justify-end">
-              <Button
-                onClick={() => setIsOpen(false)}
-                className="p-2 text-foreground"
-                aria-label="Close menu"
-              >
-                <X className="h-6 w-6" />
-              </Button>
+            <div>
+              {/* Close Button */}
+              <div className="flex justify-end p-3">
+                <Button
+                  onClick={() => setIsOpen(false)}
+                  className="p-2 text-foreground"
+                  aria-label="Close menu"
+                  variant="ghost"
+                >
+                  <X className="h-6 w-6" />
+                </Button>
+              </div>
+
+              {/* Links List */}
+              <ul className="flex flex-col gap-4 px-6">
+                {NAVIGATION_LINKS.map((link) => {
+                  const isActive = pathname === link.pathname;
+
+                  return (
+                    <li key={link.pathname}>
+                      <Link
+                        href={link.pathname}
+                        onClick={() => setIsOpen(false)}
+                        className={cn(
+                          'text-xl font-semibold transition-colors hover:text-primary',
+                          isActive ? 'text-primary' : 'text-muted-foreground'
+                        )}
+                      >
+                        {t(link.labelKey)}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-            
-            {/* Links List */}
-            <ul className="mt-8 flex flex-col gap-6">
-              {NAVIGATION_LINKS.map((link) => {
-                const isActive = pathname === link.pathname;
-                
-                return (
-                  <li key={link.pathname}>
-                    <Link
-                      href={link.pathname}
-                      onClick={() => setIsOpen(false)}
-                      className={cn(
-                        'text-2xl font-semibold transition-colors hover:text-primary',
-                        isActive ? 'text-primary' : 'text-muted-foreground'
-                      )}
-                    >
-                      {t(link.labelKey)}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+
+            <div className='w-full px-6'>
+              <div className='w-full border-t-2 border-border py-3'>
+                <LanguageSwitcher />
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
