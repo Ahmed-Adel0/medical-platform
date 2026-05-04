@@ -1,4 +1,5 @@
 'use client'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 
 export type GoogleBtnProps = {
@@ -7,6 +8,7 @@ export type GoogleBtnProps = {
 }
 
 function GoogleBtn({ onClick, disabled }: GoogleBtnProps) {
+    const t = useTranslations('auth.login')
     return (
         <button
             disabled={disabled}
@@ -21,7 +23,7 @@ function GoogleBtn({ onClick, disabled }: GoogleBtnProps) {
                 height={18}
             />
 
-            <span>Sign in with Google</span>
+            <span>{t('google')}</span>
         </button>
     )
 }
