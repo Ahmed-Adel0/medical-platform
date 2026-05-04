@@ -11,7 +11,7 @@ export default function page() {
       </section>
 
  {/* Form */}
-      <section className="col-span-12 md:col-span-7">
+      <section className="col-span-12 md:col-span-7 p-10">
         <TestimonialForm />
       </section>
     </main>

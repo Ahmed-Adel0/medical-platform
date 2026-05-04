@@ -32,7 +32,7 @@ export default function TestimonialTitle() {
       />
 
       {/* Image */}
-      <div className="relative mt-6 h-75 w-full">
+      <div className="relative mt-6 h-65 w-full">
         <Image
           src="/assets/images/clincal.png"
           alt="clinc"

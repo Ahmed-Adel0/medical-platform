@@ -93,9 +93,24 @@
     "title": "ملاحظاتك تهمنا",
     "text": "شاركونا تجربتكم في MedTrust",
     "description": "نحن في MedTrust نؤمن بأن ملاحظاتكم هي حجر الزاوية في تطوير جودة الرعاية الصحية لدينا. شارك قصتك وساعدنا على خدمتكم بشكل أفضل.",
-    "text-title-first":"سرية تامة",
-    "description-title-first":"نحن نحترم خصوصيتكم ونتعامل مع ملاحظاتكم بأعلى درجات المهنية.",
-    "text-title-second":"تحسين مستمر",
-    "description-title-second":"كل تعليق يصلنا يخضع للمراجعة من قبل فريق الجودة لدينا."
+    "text-title-first": "سرية تامة",
+    "description-title-first": "نحن نحترم خصوصيتكم ونتعامل مع ملاحظاتكم بأعلى درجات المهنية.",
+    "text-title-second": "تحسين مستمر",
+    "description-title-second": "كل تعليق يصلنا يخضع للمراجعة من قبل فريق الجودة لدينا.",
+    "form-title": "تقديم تقييم",
+    "form-first-field": "الاسم",
+    "form-second-field": "تقييم الخدمة",
+    "name-placeholder": "ادخل الاسم",
+    "review": "رأيك بالتفصيل",
+    "review-placeholder": "أدخل رأيك بالتفصيل ",
+    "submit-button": "إضافة تقييم",
+    "submitting": "جاري الإرسال...",
+    "validation": {
+      "username-required": "الاسم مطلوب",
+      "username-min-required": "يجب أن لا يقل الاسم عن 3 أحرف",
+      "username-regex-required": "الاسم يجب أن يحتوي على حروف ومسافات فقط",
+      "rating-required": "التقييم مطلوب",
+      "message-required": "رسالة التقييم مطلوبة"
+    }
   }
 }
