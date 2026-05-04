@@ -13,16 +13,17 @@ export function LanguageSwitcher() {
 
   // Function
   const toggleLanguage = () => {
-    const nextLocale = locale === 'ar' ? 'en' : 'ar';
+    const nextLocale = locale === 'en' ? 'ar' : 'en';
     router.replace(pathname, { locale: nextLocale });
   };
 
   return (
     <Button
+      type="button"
+      aria-label="Change Langueage"
       variant="ghost"
       size="icon"
       onClick={toggleLanguage}
-      aria-label="Toggle language"
       className="text-foreground hover:text-primary transition-colors"
     >
       <Globe className="h-5 w-5" />

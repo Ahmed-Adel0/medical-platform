@@ -8,6 +8,7 @@ import { Link, usePathname } from '@/i18n/navigation';
 import { NAVIGATION_LINKS } from '@/lib/constants/navigation.constant';
 import { mobileMenuVariants } from '@/lib/animations/navbar-animation';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 export function MobileMenu() {
   // Translations
@@ -22,13 +23,13 @@ export function MobileMenu() {
   return (
     <div className="md:hidden">
       {/* Trigger Button */}
-      <button
+      <Button
         onClick={() => setIsOpen(true)}
         className="p-2 text-foreground"
         aria-label="Open menu"
       >
         <Menu className="h-6 w-6" />
-      </button>
+      </Button>
 
       {/* Menu Drawer */}
       <AnimatePresence>
@@ -42,13 +43,13 @@ export function MobileMenu() {
           >
             {/* Close Button */}
             <div className="flex justify-end">
-              <button
+              <Button
                 onClick={() => setIsOpen(false)}
                 className="p-2 text-foreground"
                 aria-label="Close menu"
               >
                 <X className="h-6 w-6" />
-              </button>
+              </Button>
             </div>
             
             {/* Links List */}

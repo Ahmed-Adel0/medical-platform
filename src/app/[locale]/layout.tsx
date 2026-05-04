@@ -7,7 +7,7 @@ import {
 } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/navigation';
-import Navbar from '@/components/shared/navbar/navbar';
+import Navbar from '@/components/layout/navbar/navbar';
 
 type LayoutProps = {
   children: React.ReactNode;

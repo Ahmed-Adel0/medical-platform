@@ -1,7 +1,7 @@
-import { DesktopMenu } from './desktop-menu';
-import { MobileMenu } from './mobile-menu';
+import { DesktopMenu } from './_components/desktop-menu';
+import { MobileMenu } from './_components/mobile-menu';
 import { Link } from '@/i18n/navigation';
-import { LanguageSwitcher } from './language-switcher';
+import { LanguageSwitcher } from './_components/language-switcher';
 
 export default function Navbar() {
   return (
