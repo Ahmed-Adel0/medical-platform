@@ -1,7 +1,10 @@
-import type { Metadata } from "next";
-import "../globals.css";
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import type { Metadata } from 'next';
+
+import Providers from '@/components/providers';
+import {
+  getTranslations,
+  setRequestLocale,
+} from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/navigation';
 
@@ -31,26 +34,23 @@ export async function generateMetadata({
   };
 }
 
-export default async function RootLayout({
-  children, params
-}: LayoutProps) {
+export default async function RootLayout({ children, params }: LayoutProps) {
   const { locale } = await params;
 
-  if (!routing.locales.includes(locale as any)) {
+  if (!routing.locales.includes(locale as never)) {
     notFound();
   }
 
   // Enable static rendering
   setRequestLocale(locale);
 
-  const messages = await getMessages();
 
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
-      <body>
-        <NextIntlClientProvider messages={messages}>
-          {children}
-        </NextIntlClientProvider>
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+      <body
+        className={`antialiased [@media(min-width:1920px)]:container [@media(min-width:1920px)]:mx-auto`}
+      >
+        <Providers locale={locale}>{children}</Providers>
       </body>
     </html>
   );

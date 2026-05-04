@@ -1,14 +1,14 @@
 import { getRequestConfig } from 'next-intl/server';
 import { routing } from './navigation';
+import { hasLocale } from 'next-intl';
 
 export default getRequestConfig(async ({ requestLocale }) => {
     // This typically corresponds to the `[locale]` segment
-    let locale = await requestLocale;
+    const requested = await requestLocale;
 
-    // Ensure that a valid locale is used
-    if (!locale || !routing.locales.includes(locale)) {
-        locale = routing.defaultLocale;
-    }
+   const locale = hasLocale(routing.locales, requested)
+    ? requested
+    : routing.defaultLocale;
 
     return {
         locale,
