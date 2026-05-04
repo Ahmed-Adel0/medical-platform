@@ -1,5 +1,5 @@
 {
-  "Common": {
+  "common": {
     "title": "Medical Websites"
   },
   "faq": {
@@ -87,6 +87,34 @@
         "question": "When should I go to the ER versus an urgent care clinic?",
         "answer": "Visit the ER for life-threatening emergencies: chest pain, difficulty breathing, severe allergic reactions, major injuries, or altered consciousness. Urgent care is appropriate for non-life-threatening issues that cannot wait for a regular appointment, such as minor fractures, infections, or high fever. When in doubt, call us and we will advise you."
       }
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Login",
+      "google": "Sign in with Google",
+      "noAccount": "Don't have an account?",
+      "signup": "Sign up",
+      "placeholders": {
+        "email": "Enter your email",
+        "password": "Enter your password"
+      },
+      "or": "or",
+      "status": {
+        "loading": "Loading..."
+      }
+    },
+    "register": {
+      "title": "Create Account",
+      "username": "Username",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create Account",
+      "haveAccount": "Already have an account?",
+      "login": "Login"
     }
   }
 }

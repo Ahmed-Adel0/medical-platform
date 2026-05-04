@@ -21,7 +21,7 @@ export async function generateMetadata({
   params,
 }: Omit<LayoutProps, 'children'>): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'Common' });
+  const t = await getTranslations({ locale, namespace: 'common' });
   return {
     title: t('title'),
     alternates: {
