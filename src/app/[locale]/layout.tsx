@@ -7,6 +7,7 @@ import {
 } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/navigation';
+import Navbar from '@/components/layout/navbar/navbar';
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -50,7 +51,10 @@ export default async function RootLayout({ children, params }: LayoutProps) {
       <body
         className={`antialiased [@media(min-width:1920px)]:container [@media(min-width:1920px)]:mx-auto`}
       >
-        <Providers locale={locale}>{children}</Providers>
+        <Providers locale={locale}>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+        </Providers>
       </body>
     </html>
   );
