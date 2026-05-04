@@ -88,5 +88,14 @@
         "answer": "Visit the ER for life-threatening emergencies: chest pain, difficulty breathing, severe allergic reactions, major injuries, or altered consciousness. Urgent care is appropriate for non-life-threatening issues that cannot wait for a regular appointment, such as minor fractures, infections, or high fever. When in doubt, call us and we will advise you."
       }
     }
+  },
+  "testimonials": {
+    "title": "Your feedback matters to us",
+    "text": "Share your experience with MedTrust",
+    "description": "At MedTrust, we believe your feedback is the cornerstone of improving the quality of our healthcare services. Share your story and help us serve you better.",
+    "text-title-first": "Complete confidentiality",
+    "description-title-first": "We respect your privacy and handle your feedback with the highest level of professionalism.",
+    "text-title-second": "Continuous improvement",
+    "description-title-second": "Every comment we receive is reviewed by our quality team."
   }
 }

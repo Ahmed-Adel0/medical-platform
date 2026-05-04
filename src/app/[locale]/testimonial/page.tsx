@@ -4,9 +4,9 @@ import TestimonialTitle from './_components/testimonial-title';
 
 export default function page() {
   return (
-    <main className="grid grid-cols-1 md:grid-cols-12">
+    <main className="grid grid-cols-1 md:grid-cols-12 bg-[#EAF4FB] min-h-screen">
         {/* Title */}
-      <section className="col-span-12 md:col-span-5">
+      <section className="col-span-12 md:col-span-5 ">
         <TestimonialTitle />
       </section>
 
