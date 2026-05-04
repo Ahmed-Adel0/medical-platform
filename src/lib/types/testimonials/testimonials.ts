@@ -11,3 +11,8 @@ export type AddTestimonialPayload = {
   rating: number;
   message: string;
 };
+
+export type ApiResult<T> = {
+  error: Error | null;
+  data: T | null;
+};

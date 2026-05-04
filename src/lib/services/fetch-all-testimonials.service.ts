@@ -1,15 +1,14 @@
 import { SupabaseClient } from '@supabase/supabase-js';
-import { Testimonial } from '../types/testimonials/testimonials';
+import { Testimonial } from '@/lib/types/testimonials/testimonials';
 
-export const getTestimonials = async (
-  client: SupabaseClient,
-): Promise<Testimonial[]> => {
+export async function fetchTestimonialsService(client: SupabaseClient) {
   const { data, error } = await client
     .from('Testimonials')
     .select('*')
     .order('created_at', { ascending: false });
 
-  if (error) throw new Error(error.message);
-
-  return data as Testimonial[];
-};
+  return {
+    data,
+    error,
+  };
+}
