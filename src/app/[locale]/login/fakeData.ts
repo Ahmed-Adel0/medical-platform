@@ -1,4 +1,4 @@
-import { User } from "./schema";
+import { User } from "./schemas/login.schema";
 
 export const mockUser: User = {
     id: 'user_1',

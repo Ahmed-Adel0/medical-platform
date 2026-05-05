@@ -1,5 +1,5 @@
 'use client'
-import { LoginPayload, LoginSchema } from './schema'
+import { LoginPayload, LoginSchema } from './schemas/login.schema'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@/components/ui/button'
