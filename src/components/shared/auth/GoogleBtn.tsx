@@ -14,7 +14,7 @@ function GoogleBtn({ onClick, disabled }: GoogleBtnProps) {
             disabled={disabled}
             onClick={onClick}
             type="button"
-            className="flex w-full items-center justify-center gap-2 rounded border border-border bg-white px-4 py-2.5 text-base font-medium text-gray-600 shadow-md transition-all duration-200 hover:bg-gray-50 hover:shadow-lg cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded border border-border bg-background px-4 py-2.5 text-base font-medium text-foreground shadow-md transition-all duration-200 hover:bg-muted/30 hover:shadow-lg cursor-pointer"
         >
             <Image
                 src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
@@ -23,7 +23,7 @@ function GoogleBtn({ onClick, disabled }: GoogleBtnProps) {
                 height={18}
             />
 
-            <span>{t('google')}</span>
+            <span className='text-foreground'>{t('google')}</span>
         </button>
     )
 }

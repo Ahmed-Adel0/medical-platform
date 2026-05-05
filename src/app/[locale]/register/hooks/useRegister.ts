@@ -20,7 +20,6 @@ function useRegister() {
                 status: 'loading',
                 message: 'Creating account...',
             })
-
             // API call here
             // await api.register(data)
 
@@ -36,8 +35,6 @@ function useRegister() {
                 status: 'error',
                 message: error?.message || 'Something went wrong',
             })
-
-            toast.error(error?.message || 'Registration failed')
         }
     }
 
@@ -51,7 +48,10 @@ function useRegister() {
             // await providerLogin(providerName)
 
         } catch (error: any) {
-            toast.error(error?.message || 'Provider login failed')
+            setState({
+                status: 'error',
+                message: error?.message || 'Something went wrong',
+            })
         }
     }
 

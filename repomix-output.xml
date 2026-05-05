@@ -57,20 +57,26 @@ src/app/[locale]/faq/_components/faq-hero.tsx
 src/app/[locale]/faq/_components/faq-list.tsx
 src/app/[locale]/faq/page.tsx
 src/app/[locale]/layout.tsx
+src/app/[locale]/login/fakeData.ts
+src/app/[locale]/login/hooks/useLogin.ts
+src/app/[locale]/login/initial-state.ts
+src/app/[locale]/login/page.tsx
+src/app/[locale]/login/schemas/login.schema.ts
+src/app/[locale]/login/types.ts
 src/app/[locale]/page.tsx
+src/app/[locale]/register/hooks/useRegister.ts
+src/app/[locale]/register/page.tsx
+src/app/[locale]/register/schema/register.schema.ts
 src/app/global-error.tsx
 src/app/globals.css
 src/app/layout.tsx
-src/app/login/_components/GoogleBtn.tsx
-src/app/login/_components/Or.tsx
-src/app/login/fakeData.ts
-src/app/login/hooks/useLogin.ts
-src/app/login/initial-state.ts
-src/app/login/page.tsx
-src/app/login/schema.ts
-src/app/login/types.ts
-src/app/register/page.tsx
+src/components/layout/navbar/_components/desktop-menu.tsx
+src/components/layout/navbar/_components/language-switcher.tsx
+src/components/layout/navbar/_components/mobile-menu.tsx
+src/components/layout/navbar/navbar.tsx
 src/components/providers/index.tsx
+src/components/shared/auth/GoogleBtn.tsx
+src/components/shared/auth/Or.tsx
 src/components/shared/empty.tsx
 src/components/ui/button.tsx
 src/components/ui/form.tsx
@@ -81,25 +87,18 @@ src/i18n/messages/en.json
 src/i18n/navigation.js
 src/i18n/request.js
 src/lib/animations/faq-animation.ts
+src/lib/animations/navbar-animation.ts
 src/lib/constants/faq.constant.ts
+src/lib/constants/navigation.constant.ts
 src/lib/types/faq/faq.d.ts
 src/lib/utils.ts
 src/proxy.ts
+src/schemas/user.schema.ts
 tsconfig.json
 </directory_structure>
 
 <files>
 This section contains the contents of the repository's files.
-
-<file path=".prettierrc">
-{
-  "singleQuote": true,
-  "tabWidth": 2,
-  "trailingComma": "all",
-  "bracketSpacing": true,
-  "plugins": ["prettier-plugin-tailwindcss"]
-}
-</file>
 
 <file path="src/app/[locale]/faq/_components/faq-accordion-items.tsx">
 'use client';
@@ -487,205 +486,14 @@ export default function page() {
 }
 </file>
 
-<file path="src/app/[locale]/layout.tsx">
-import type { Metadata } from 'next';
+<file path="src/app/[locale]/login/types.ts">
+// ------------- useLogin -------------- //
 
-import Providers from '@/components/providers';
-import {
-  getTranslations,
-  setRequestLocale,
-} from 'next-intl/server';
-import { notFound } from 'next/navigation';
-import { routing } from '@/i18n/navigation';
+type AuthStatus = 'idle' | 'loading' | 'success' | 'error'
 
-type LayoutProps = {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-};
-
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
-
-export async function generateMetadata({
-  params,
-}: Omit<LayoutProps, 'children'>): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'common' });
-  return {
-    title: t('title'),
-    alternates: {
-      canonical: '/',
-      languages: {
-        en: '/en',
-        ar: '/ar',
-      },
-    },
-  };
-}
-
-export default async function RootLayout({ children, params }: LayoutProps) {
-  const { locale } = await params;
-
-  if (!routing.locales.includes(locale as never)) {
-    notFound();
-  }
-
-  // Enable static rendering
-  setRequestLocale(locale);
-
-
-  return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-      <body
-        className={`antialiased [@media(min-width:1920px)]:container [@media(min-width:1920px)]:mx-auto`}
-      >
-        <Providers locale={locale}>{children}</Providers>
-      </body>
-    </html>
-  );
-}
-</file>
-
-<file path="src/app/[locale]/page.tsx">
-import { useTranslations } from 'next-intl';
-
-export default function Home() {
-  const t = useTranslations('common');
-  return (
-    <div>
-      <h1>{t('title')}</h1>
-    </div>
-  );
-}
-</file>
-
-<file path="src/app/global-error.tsx">
-'use client';
-
-type ErrorProps = {
-  error: Error & { digest?: string };
-  reset: () => void;
-};
-export default function Error({ error }: ErrorProps) {
-  return (
-    <html>
-      <body>
-        <div className="flex h-screen flex-col items-center justify-center">
-          <h1 className="text-3xl font-bold text-red-500">
-            Something went wrong
-          </h1>
-          <p className="text-red-500">{error.message}</p>
-        </div>
-      </body>
-    </html>
-  );
-}
-</file>
-
-<file path="src/app/login/_components/GoogleBtn.tsx">
-'use client'
-import Image from 'next/image'
-
-export type GoogleBtnProps = {
-    onClick: () => void,
-    disabled: boolean
-}
-
-function GoogleBtn({ onClick, disabled }: GoogleBtnProps) {
-    return (
-        <button
-            disabled={disabled}
-            onClick={onClick}
-            type="button"
-            className="flex w-full items-center justify-center gap-2 rounded border border-border bg-white px-4 py-2.5 text-base font-medium text-gray-600 shadow-md transition-all duration-200 hover:bg-gray-50 hover:shadow-lg cursor-pointer"
-        >
-            <Image
-                src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
-                alt="Google logo"
-                width={18}
-                height={18}
-            />
-
-            <span>Sign in with Google</span>
-        </button>
-    )
-}
-
-export default GoogleBtn
-</file>
-
-<file path="src/app/login/_components/Or.tsx">
-import React from 'react'
-
-function Or() {
-    return (
-        <div className="flex items-center my-6">
-            <div className="flex-grow border-t border-gray-300"></div>
-            <span className="mx-4 text-gray-500 text-sm">or</span>
-            <div className="flex-grow border-t border-gray-300"></div>
-        </div>
-    )
-}
-
-export default Or
-</file>
-
-<file path="src/components/providers/index.tsx">
-import { NextIntlClientProvider } from 'next-intl';
-import { Toaster } from '../ui/sonner';
-
-type Props = {
-  children: React.ReactNode;
-  locale: string;
-};
-
-export default async function RootLayout({ children }: Props) {
-  return (
-    <NextIntlClientProvider>
-      <Toaster />
-      {children}
-    </NextIntlClientProvider>
-  );
-}
-</file>
-
-<file path="src/components/shared/empty.tsx">
-import React from 'react';
-
-interface EmptyProps {
-  icon?: React.ElementType;
-  message?: string;
-  actionLabel?: string;
-  onAction?: () => void;
-  showAction?: boolean;
-}
-
-export default function Empty({
-  icon: Icon,
-  message,
-  actionLabel,
-  onAction,
-  showAction = false,
-}: EmptyProps) {
-  return (
-    <div className="flex flex-col items-center gap-3 py-16 text-center">
-      {Icon && <Icon className="text-muted-foreground h-10 w-10 opacity-40" />}
-
-      {message && (
-        <p className="text-muted-foreground max-w-md text-sm">{message}</p>
-      )}
-
-      {showAction && onAction && (
-        <button
-          onClick={onAction}
-          className="border-border bg-secondary text-secondary-foreground hover:bg-muted mt-2 rounded-full border px-5 py-2 text-xs font-semibold transition-colors"
-        >
-          {actionLabel}
-        </button>
-      )}
-    </div>
-  );
+export type AuthState = {
+    status: AuthStatus
+    message: string
 }
 </file>
 
@@ -810,335 +618,6 @@ export {
 }
 </file>
 
-<file path="src/components/ui/sonner.tsx">
-"use client"
-
-import { useTheme } from "next-themes"
-import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
-
-const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
-
-  return (
-    <Sonner
-      theme={theme as ToasterProps["theme"]}
-      className="toaster group"
-      icons={{
-        success: (
-          <CircleCheckIcon className="size-4" />
-        ),
-        info: (
-          <InfoIcon className="size-4" />
-        ),
-        warning: (
-          <TriangleAlertIcon className="size-4" />
-        ),
-        error: (
-          <OctagonXIcon className="size-4" />
-        ),
-        loading: (
-          <Loader2Icon className="size-4 animate-spin" />
-        ),
-      }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
-        } as React.CSSProperties
-      }
-      toastOptions={{
-        classNames: {
-          toast: "cn-toast",
-        },
-      }}
-      {...props}
-    />
-  )
-}
-
-export { Toaster }
-</file>
-
-<file path="src/i18n/messages/ar.json">
-{
-  "common": {
-    "title": "المواقع الطبية"
-  },
-  "faq": {
-    "hero": {
-      "badge": "مركز المساعدة",
-      "title": "الأسئلة الشائعة",
-      "subtitle": "كل ما تحتاج معرفته عن خدماتنا"
-    },
-    "list": {
-      "searchPlaceholder": "ابحث في الأسئلة…",
-      "clearSearch": "مسح البحث",
-      "resultsCount": "تم العثور على {count} سؤال",
-      "resultsCountPlural": "تم العثور على {count} أسئلة",
-      "allCategories": "الكل",
-      "empty": {
-        "message": "لا توجد أسئلة تطابق بحثك. جرّب كلمات مختلفة أو أعد ضبط الفلاتر.",
-        "reset": "إعادة الضبط"
-      }
-    },
-    "contact": {
-      "title": "هل لديك المزيد من الأسئلة؟",
-      "subtitle": "لم تجد الإجابة التي تبحث عنها؟ فريق الدعم لدينا سعيد بمساعدتك.",
-      "button": "تواصل معنا"
-    },
-    "categories": {
-      "General": "عام",
-      "Appointments": "المواعيد",
-      "Medications": "الأدوية",
-      "Emergency": "الطوارئ"
-    },
-    "items": {
-      "1": {
-        "question": "ما هي الخدمات التي يقدمها مركزكم الطبي؟",
-        "answer": "نقدم مجموعة شاملة من الخدمات تشمل الرعاية الأولية، واستشارات الأخصائيين، والتصوير التشخيصي، والفحوصات المخبرية، والرعاية الوقائية، وإدارة الأمراض المزمنة، والإجراءات الجراحية البسيطة. يضمن فريقنا متعدد التخصصات حصولك على رعاية متكاملة ومتمحورة حول المريض تحت سقف واحد."
-      },
-      "2": {
-        "question": "ما هي ساعات عمل العيادة؟",
-        "answer": "تعمل عيادتنا من السبت إلى الخميس من الساعة 8:00 صباحاً حتى 9:00 مساءً، ويوم الجمعة من 10:00 صباحاً حتى 6:00 مساءً. خدمات الطوارئ متاحة على مدار الساعة طوال أيام الأسبوع. قد تتغير ساعات العمل في أيام الإجازات — يرجى مراجعة موقعنا الإلكتروني أو الاتصال بالاستقبال للاستفسار."
-      },
-      "3": {
-        "question": "هل أحتاج إلى إحالة لرؤية طبيب متخصص؟",
-        "answer": "في معظم الاستشارات التخصصية، يُنصح بالحصول على إحالة من طبيب الرعاية الأولية، لكنها ليست إلزامية دائماً. بعض التخصصات كالأمراض الجلدية وطب العيون تقبل الحجز المباشر. تواصل مع فريق الاستقبال لدينا وسيرشدك إلى المسار الصحيح."
-      },
-      "4": {
-        "question": "هل العيادة مهيأة لاستقبال المرضى ذوي الإعاقة؟",
-        "answer": "نعم. مرفقنا مجهز بالكامل لاستقبال كراسي الإعاقة، ويشمل مواقف سيارات مخصصة، ومنحدرات، وممرات واسعة، ودورات مياه مهيأة، ومصاعد. كما نوفر خدمات ترجمة لغة الإشارة عند الطلب المسبق. يرجى إبلاغنا بأي احتياجات خاصة عند حجز موعدك."
-      },
-      "5": {
-        "question": "كيف يمكنني حجز موعد؟",
-        "answer": "يمكنك حجز موعد عبر بوابة المريض الإلكترونية، أو بالاتصال باستقبالنا على الرقم المدرج في صفحة التواصل، أو بزيارة العيادة شخصياً. الحجز الإلكتروني متاح على مدار الساعة وستتلقى تأكيداً فورياً عبر البريد الإلكتروني أو الرسائل النصية."
-      },
-      "6": {
-        "question": "كم من الوقت يجب أن أصل قبل موعدي؟",
-        "answer": "نوصي بالوصول قبل 15 دقيقة على الأقل من موعدك المحدد، خاصةً في الزيارات الأولى. يتيح ذلك وقتاً كافياً للتسجيل والتحقق من التأمين وملء النماذج المطلوبة دون ضغط."
-      },
-      "7": {
-        "question": "ما هي سياسة الإلغاء وإعادة الجدولة؟",
-        "answer": "نطلب منك بلطف الإلغاء أو إعادة الجدولة قبل 24 ساعة على الأقل حتى نتمكن من تقديم الموعد لمريض آخر. قد يترتب على الإلغاء قبل أقل من 24 ساعة رسوم إلغاء متأخر. يمكنك إدارة مواعيدك عبر بوابة المريض أو بالاتصال بالاستقبال."
-      },
-      "8": {
-        "question": "هل تقدمون استشارات عن بُعد أو افتراضية؟",
-        "answer": "نعم. نقدم استشارات فيديو آمنة لزيارات المتابعة وتجديد الوصفات الطبية والمخاوف غير الطارئة. المواعيد الافتراضية متاحة في نفس أيام الزيارات الشخصية. ستحتاج إلى اتصال إنترنت مستقر وجهاز مزود بكاميرا وميكروفون."
-      },
-      "9": {
-        "question": "ماذا أفعل إذا نسيت جرعة دوائي؟",
-        "answer": "إذا نسيت جرعة، تناولها فور تذكرك — إلا إذا اقترب موعد الجرعة التالية، فتخطَّ الجرعة الفائتة واستمر في جدولك المعتاد. لا تضاعف الجرعة أبداً. إذا لم تكن متأكداً، استشر الصيدلاني أو طبيبك للحصول على إرشادات خاصة بدوائك."
-      },
-      "10": {
-        "question": "هل يمكنني إحضار أدويتي الخاصة إلى العيادة؟",
-        "answer": "نعم. نشجع المرضى على إحضار جميع الأدوية الحالية، بما فيها الأدوية التي لا تستلزم وصفة طبية والمكملات الغذائية، في كل زيارة. يساعد ذلك أطباءنا على إجراء مراجعة دقيقة للأدوية وتجنب التفاعلات الضارة وتحديث سجلاتك."
-      },
-      "11": {
-        "question": "هل الأدوية الجنيسة متاحة وهل هي آمنة؟",
-        "answer": "تحتوي الأدوية الجنيسة على نفس المكونات الفعالة والجرعة والقوة مقارنةً بنظيراتها ذات العلامات التجارية، وهي معتمدة من الجهات التنظيمية من حيث السلامة والفعالية. وعادةً ما تكون أقل تكلفة. يمكن لطبيبك أو صيدلانيك إرشادك إلى ما إذا كان البديل الجنيس مناسباً لعلاجك."
-      },
-      "12": {
-        "question": "ماذا أفعل في حالة طوارئ طبية؟",
-        "answer": "اتصل بخدمات الطوارئ (911 أو رقم الطوارئ المحلي) فوراً في الحالات التي تهدد الحياة كألم الصدر وصعوبة التنفس وأعراض السكتة الدماغية والنزيف الحاد أو فقدان الوعي. لا تقد سيارتك إلى المستشفى. قسم الطوارئ لدينا متاح على مدار الساعة للحالات الحرجة."
-      },
-      "13": {
-        "question": "ما هي علامات التحذير من السكتة الدماغية؟",
-        "answer": "تذكر اختصار FAST: تدلي الوجه، وضعف الذراع، وصعوبة الكلام، والوقت للاتصال بالطوارئ. تشمل العلامات الأخرى صداعاً شديداً مفاجئاً ومشاكل في الرؤية وفقدان التوازن. السكتة الدماغية حالة طارئة — كل دقيقة تُحسب. اتصل بخدمات الطوارئ فوراً."
-      },
-      "14": {
-        "question": "متى يجب أن أذهب إلى غرفة الطوارئ بدلاً من عيادة الرعاية العاجلة؟",
-        "answer": "اذهب إلى غرفة الطوارئ للحالات التي تهدد الحياة: ألم الصدر، وصعوبة التنفس، والحساسية الشديدة، والإصابات الكبرى، أو تغير مستوى الوعي. الرعاية العاجلة مناسبة للحالات غير الحرجة التي لا تحتمل الانتظار حتى موعد عادي، كالكسور البسيطة والالتهابات والحمى الشديدة. عند الشك، اتصل بنا وسنرشدك."
-      }
-    }
-  },
-  "auth": {
-    "login": {
-      "title": "تسجيل الدخول",
-      "email": "البريد الإلكتروني",
-      "password": "كلمة المرور",
-      "submit": "تسجيل الدخول",
-      "google": "تسجيل الدخول بواسطة جوجل",
-      "noAccount": "ليس لديك حساب؟",
-      "signup": "إنشاء حساب",
-      "placeholders": {
-        "email": "أدخل بريدك الإلكتروني",
-        "password": "ادخل كلمة المرور"
-      },
-      "status": {
-        "loading": "جاري التحميل..."
-      }
-    },
-    "register": {
-      "title": "إنشاء حساب",
-      "username": "اسم المستخدم",
-      "email": "البريد الإلكتروني",
-      "password": "كلمة المرور",
-      "submit": "إنشاء الحساب",
-      "haveAccount": "لديك حساب بالفعل؟",
-      "login": "تسجيل الدخول"
-    }
-  }
-}
-</file>
-
-<file path="src/i18n/messages/en.json">
-{
-  "common": {
-    "title": "Medical Websites"
-  },
-  "faq": {
-    "hero": {
-      "badge": "Help Center",
-      "title": "Frequently Asked Questions",
-      "subtitle": "Everything you need to know about our service"
-    },
-    "list": {
-      "searchPlaceholder": "Search questions…",
-      "clearSearch": "Clear search",
-      "resultsCount": "{count} question found",
-      "resultsCountPlural": "{count} questions found",
-      "allCategories": "All",
-      "empty": {
-        "message": "No questions match your search. Try different keywords or clear the filters.",
-        "reset": "Reset filters"
-      }
-    },
-    "contact": {
-      "title": "Still have questions?",
-      "subtitle": "Can't find the answer you're looking for? Our support team is happy to help.",
-      "button": "Contact Us"
-    },
-    "categories": {
-      "General": "General",
-      "Appointments": "Appointments",
-      "Medications": "Medications",
-      "Emergency": "Emergency"
-    },
-    "items": {
-      "1": {
-        "question": "What services does your medical center provide?",
-        "answer": "We offer a comprehensive range of services including primary care, specialist consultations, diagnostic imaging, laboratory testing, preventive care, chronic disease management, and minor surgical procedures. Our multidisciplinary team ensures you receive coordinated, patient-centered care under one roof."
-      },
-      "2": {
-        "question": "What are your clinic's working hours?",
-        "answer": "Our clinic is open Saturday through Thursday from 8:00 AM to 9:00 PM, and Friday from 10:00 AM to 6:00 PM. Emergency services are available 24/7. Holiday hours may vary — please check our website or call reception for updates."
-      },
-      "3": {
-        "question": "Do I need a referral to see a specialist?",
-        "answer": "For most specialist consultations, a referral from your primary care physician is recommended but not always required. Some specialties such as dermatology and ophthalmology accept direct bookings. Contact our reception team and they will guide you to the right pathway."
-      },
-      "4": {
-        "question": "Is the clinic accessible for patients with disabilities?",
-        "answer": "Yes. Our facility is fully wheelchair accessible with dedicated parking spaces, ramps, wide corridors, accessible restrooms, and elevators. We also offer sign-language interpretation services upon prior request. Please inform us of any specific needs when booking your appointment."
-      },
-      "5": {
-        "question": "How can I book an appointment?",
-        "answer": "You can book an appointment through our online patient portal, by calling our reception at the number listed on the Contact page, or by visiting the clinic in person. Online booking is available 24/7 and you will receive an instant confirmation via email or SMS."
-      },
-      "6": {
-        "question": "How early should I arrive before my appointment?",
-        "answer": "We recommend arriving at least 15 minutes before your scheduled appointment, especially for first visits. This allows time for registration, insurance verification, and completing any required intake forms without feeling rushed."
-      },
-      "7": {
-        "question": "What is your cancellation and rescheduling policy?",
-        "answer": "We kindly ask that you cancel or reschedule at least 24 hours in advance so we can offer the slot to another patient. Cancellations made less than 24 hours before the appointment may incur a late-cancellation fee. You can manage your appointments through the patient portal or by calling reception."
-      },
-      "8": {
-        "question": "Do you offer telemedicine or virtual consultations?",
-        "answer": "Yes. We offer secure video consultations for follow-up visits, prescription renewals, and non-emergency concerns. Virtual appointments are available on the same days as in-person visits. You will need a stable internet connection and a device with a camera and microphone."
-      },
-      "9": {
-        "question": "What should I do if I miss a dose of my medication?",
-        "answer": "If you miss a dose, take it as soon as you remember — unless it is almost time for your next scheduled dose. In that case, skip the missed dose and continue your regular schedule. Never double up doses. If you are unsure, contact your pharmacist or physician for guidance specific to your medication."
-      },
-      "10": {
-        "question": "Can I bring my own medications from home to the clinic?",
-        "answer": "Yes. We encourage patients to bring all current medications, including over-the-counter drugs and supplements, to every visit. This helps our physicians perform an accurate medication review, avoid harmful drug interactions, and update your records."
-      },
-      "11": {
-        "question": "Are generic medications available and are they safe?",
-        "answer": "Generic medications contain the same active ingredients, dosage, and strength as their brand-name counterparts and are approved by regulatory authorities for safety and efficacy. They are typically more affordable. Your doctor or pharmacist can advise whether a generic alternative is appropriate for your treatment."
-      },
-      "12": {
-        "question": "What should I do in a medical emergency?",
-        "answer": "Call emergency services (911 or your local emergency number) immediately for life-threatening situations such as chest pain, difficulty breathing, stroke symptoms, severe bleeding, or loss of consciousness. Do not drive yourself to the hospital. Our emergency department is available 24/7 for critical cases."
-      },
-      "13": {
-        "question": "What are the warning signs of a stroke?",
-        "answer": "Remember the acronym FAST: Face drooping, Arm weakness, Speech difficulty, Time to call emergency services. Other signs include sudden severe headache, vision problems, and loss of balance. Stroke is a medical emergency — every minute counts. Call emergency services immediately."
-      },
-      "14": {
-        "question": "When should I go to the ER versus an urgent care clinic?",
-        "answer": "Visit the ER for life-threatening emergencies: chest pain, difficulty breathing, severe allergic reactions, major injuries, or altered consciousness. Urgent care is appropriate for non-life-threatening issues that cannot wait for a regular appointment, such as minor fractures, infections, or high fever. When in doubt, call us and we will advise you."
-      }
-    }
-  },
-  "auth": {
-    "login": {
-      "title": "Login",
-      "email": "Email",
-      "password": "Password",
-      "submit": "Login",
-      "google": "Sign in with Google",
-      "noAccount": "Don't have an account?",
-      "signup": "Sign up",
-      "placeholders": {
-        "email": "Enter your email",
-        "password": "Enter your password"
-      },
-      "status": {
-        "loading": "Loading..."
-      }
-    },
-    "register": {
-      "title": "Create Account",
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "submit": "Create Account",
-      "haveAccount": "Already have an account?",
-      "login": "Login"
-    }
-  }
-}
-</file>
-
-<file path="src/i18n/navigation.js">
-import { createNavigation } from 'next-intl/navigation';
-import { defineRouting } from 'next-intl/routing';
-
-export const routing = defineRouting({
-    locales: ['en', 'ar'],
-    defaultLocale: 'ar'
-});
-
-export const { Link, redirect, usePathname, useRouter, getPathname } =
-    createNavigation(routing);
-</file>
-
-<file path="src/i18n/request.js">
-import { getRequestConfig } from 'next-intl/server';
-import { routing } from './navigation';
-import { hasLocale } from 'next-intl';
-
-export default getRequestConfig(async ({ requestLocale }) => {
-    // This typically corresponds to the `[locale]` segment
-    const requested = await requestLocale;
-
-   const locale = hasLocale(routing.locales, requested)
-    ? requested
-    : routing.defaultLocale;
-
-    return {
-        locale,
-        messages: (await import(`./messages/${locale}.json`)).default
-    };
-});
-</file>
-
 <file path="src/lib/animations/faq-animation.ts">
 import type { Variants } from 'framer-motion';
 
@@ -1238,61 +717,6 @@ export const faqList: Variants = {
     opacity: 1,
     transition: { duration: 0.4 },
   },
-};
-</file>
-
-<file path="src/lib/constants/faq.constant.ts">
-export const FAQ_CATEGORIES: FAQCategory[] = [
-  'General',
-  'Appointments',
-  'Medications',
-  'Emergency',
-];
-
-export const faqItem: FAQItem[] = [
-  // General
-  { id: 1, category: 'General' },
-  { id: 2, category: 'General' },
-  { id: 3, category: 'General' },
-  { id: 4, category: 'General' },
-  // Appointments
-  { id: 5, category: 'Appointments' },
-  { id: 6, category: 'Appointments' },
-  { id: 7, category: 'Appointments' },
-  { id: 8, category: 'Appointments' },
-  // Medications
-  { id: 9,  category: 'Medications' },
-  { id: 10, category: 'Medications' },
-  { id: 11, category: 'Medications' },
-  // Emergency
-  { id: 12, category: 'Emergency' },
-  { id: 13, category: 'Emergency' },
-  { id: 14, category: 'Emergency' },
-];
-</file>
-
-<file path="src/lib/types/faq/faq.d.ts">
-declare type FAQItem = {
-  id: number;
-  category: FAQCategory;
-};
-
-declare type FAQCategory =
-  | 'General'
-  | 'Appointments'
-  | 'Medications'
-  | 'Emergency';
-</file>
-
-<file path="src/proxy.ts">
-import createMiddleware from 'next-intl/middleware';
-import { routing } from './i18n/navigation';
-
-export const proxy = createMiddleware(routing);
-
-export const config = {
-  // Match only internationalized pathnames
-  matcher: ['/', '/(ar|en)/:path*']
 };
 </file>
 
@@ -1401,20 +825,6 @@ const eslintConfig = defineConfig([
 export default eslintConfig;
 </file>
 
-<file path="next.config.ts">
-import type { NextConfig } from "next";
-import createNextIntlPlugin from "next-intl/plugin";
-
-const withNextIntl = createNextIntlPlugin("./src/i18n/request.js");
-
-const nextConfig: NextConfig = {
-  /* config options here */
-};
-
-
-export default withNextIntl(nextConfig);
-</file>
-
 <file path="postcss.config.mjs">
 const config = {
   plugins: {
@@ -1425,8 +835,8 @@ const config = {
 export default config;
 </file>
 
-<file path="src/app/login/fakeData.ts">
-import { User } from "./schema";
+<file path="src/app/[locale]/login/fakeData.ts">
+import { User } from "./schemas/login.schema";
 
 export const mockUser: User = {
     id: 'user_1',
@@ -1465,12 +875,12 @@ export const mockUser: User = {
 }
 </file>
 
-<file path="src/app/login/hooks/useLogin.ts">
+<file path="src/app/[locale]/login/hooks/useLogin.ts">
 'use client'
 
 import { useState } from 'react'
 import { AuthState } from '../types'
-import { LoginPayload } from '../schema'
+import { LoginPayload } from '../schemas/login.schema'
 
 
 function useLogin() {
@@ -1599,8 +1009,8 @@ function useLogin() {
 export default useLogin
 </file>
 
-<file path="src/app/login/initial-state.ts">
-import { User } from "./schema";
+<file path="src/app/[locale]/login/initial-state.ts">
+import { User } from "./schemas/login.schema";
 
 export const initialUserState: User = {
     id: "",
@@ -1638,18 +1048,257 @@ export const initialUserState: User = {
 };
 </file>
 
-<file path="src/app/login/schema.ts">
-import { z } from 'zod'
+<file path="src/app/global-error.tsx">
+'use client';
 
-export const LoginSchema = z.object({
-    email: z.string().email(),
-    password: z.string().min(6),
-})
+type ErrorProps = {
+  error: Error & { digest?: string };
+  reset: () => void;
+};
+export default function Error({ error }: ErrorProps) {
+  return (
+    <html>
+      <body>
+        <div className="flex h-screen flex-col items-center justify-center">
+          <h1 className="text-3xl font-bold text-red-500">
+            Something went wrong
+          </h1>
+          <p className="text-red-500">{error.message}</p>
+        </div>
+      </body>
+    </html>
+  );
+}
+</file>
 
-export type LoginPayload = z.infer<typeof LoginSchema>
+<file path="src/components/layout/navbar/_components/language-switcher.tsx">
+'use client';
 
+import { useLocale } from 'next-intl';
+import { usePathname, useRouter } from '@/i18n/navigation';
+import { Button } from '@/components/ui/button';
+import { Globe } from 'lucide-react';
 
-//-> will move latter
+export function LanguageSwitcher() {
+  // Hooks
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  // Function
+  const toggleLanguage = () => {
+    const nextLocale = locale === 'en' ? 'ar' : 'en';
+    router.replace(pathname, { locale: nextLocale });
+  };
+
+  return (
+    <Button
+      type="button"
+      aria-label="Change Langueage"
+      variant="ghost"
+      size="icon"
+      onClick={toggleLanguage}
+      className="text-foreground hover:text-primary transition-colors"
+    >
+      <Globe className="h-5 w-5" />
+      <span className="sr-only">Toggle language</span>
+    </Button>
+  );
+}
+</file>
+
+<file path="src/components/providers/index.tsx">
+import { NextIntlClientProvider } from 'next-intl';
+import { Toaster } from '../ui/sonner';
+
+type Props = {
+  children: React.ReactNode;
+  locale: string;
+};
+
+export default async function RootLayout({ children }: Props) {
+  return (
+    <NextIntlClientProvider>
+      <Toaster />
+      {children}
+    </NextIntlClientProvider>
+  );
+}
+</file>
+
+<file path="src/components/shared/auth/GoogleBtn.tsx">
+'use client'
+import { useTranslations } from 'next-intl'
+import Image from 'next/image'
+
+export type GoogleBtnProps = {
+    onClick: () => void,
+    disabled: boolean
+}
+
+function GoogleBtn({ onClick, disabled }: GoogleBtnProps) {
+    const t = useTranslations('auth.login')
+    return (
+        <button
+            disabled={disabled}
+            onClick={onClick}
+            type="button"
+            className="flex w-full items-center justify-center gap-2 rounded border border-border bg-background px-4 py-2.5 text-base font-medium text-foreground shadow-md transition-all duration-200 hover:bg-muted/30 hover:shadow-lg cursor-pointer"
+        >
+            <Image
+                src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
+                alt="Google logo"
+                width={18}
+                height={18}
+            />
+
+            <span className='text-foreground'>{t('google')}</span>
+        </button>
+    )
+}
+
+export default GoogleBtn
+</file>
+
+<file path="src/components/shared/auth/Or.tsx">
+import { useTranslations } from 'next-intl'
+import React from 'react'
+
+function Or() {
+
+    const t = useTranslations('auth.login')
+
+    return (
+        <div className="flex items-center my-6 text-sm text-gray-500 
+                    before:content-[''] before:flex-1 before:h-px before:bg-gray-300
+                    after:content-[''] after:flex-1 after:h-px after:bg-gray-300">
+            <span className="px-4">{t('or')}</span>
+        </div>
+    )
+}
+
+export default Or
+</file>
+
+<file path="src/components/ui/sonner.tsx">
+"use client"
+
+import { useTheme } from "next-themes"
+import { Toaster as Sonner, type ToasterProps } from "sonner"
+import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+
+const Toaster = ({ ...props }: ToasterProps) => {
+  const { theme = "system" } = useTheme()
+
+  return (
+    <Sonner
+      theme={theme as ToasterProps["theme"]}
+      className="toaster group"
+      icons={{
+        success: (
+          <CircleCheckIcon className="size-4" />
+        ),
+        info: (
+          <InfoIcon className="size-4" />
+        ),
+        warning: (
+          <TriangleAlertIcon className="size-4" />
+        ),
+        error: (
+          <OctagonXIcon className="size-4" />
+        ),
+        loading: (
+          <Loader2Icon className="size-4 animate-spin" />
+        ),
+      }}
+      style={
+        {
+          "--normal-bg": "var(--popover)",
+          "--normal-text": "var(--popover-foreground)",
+          "--normal-border": "var(--border)",
+          "--border-radius": "var(--radius)",
+        } as React.CSSProperties
+      }
+      toastOptions={{
+        classNames: {
+          toast: "cn-toast",
+        },
+      }}
+      {...props}
+    />
+  )
+}
+
+export { Toaster }
+</file>
+
+<file path="src/i18n/navigation.js">
+import { createNavigation } from 'next-intl/navigation';
+import { defineRouting } from 'next-intl/routing';
+
+export const routing = defineRouting({
+    locales: ['en', 'ar'],
+    defaultLocale: 'ar'
+});
+
+export const { Link, redirect, usePathname, useRouter, getPathname } =
+    createNavigation(routing);
+</file>
+
+<file path="src/lib/constants/navigation.constant.ts">
+export interface NavigationLink {
+  pathname: string;
+  labelKey: string;
+}
+
+export const NAVIGATION_LINKS: NavigationLink[] = [
+  {
+    pathname: '/',
+    labelKey: 'home'
+  },
+  {
+    pathname: '/about',
+    labelKey: 'about'
+  },
+  {
+    pathname: '/services',
+    labelKey: 'services'
+  },
+  {
+    pathname: '/faq',
+    labelKey: 'faq'
+  },
+  {
+    pathname: '/contact',
+    labelKey: 'contact',
+  },
+];
+</file>
+
+<file path="src/lib/utils.ts">
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+</file>
+
+<file path="src/proxy.ts">
+import createMiddleware from 'next-intl/middleware';
+import { routing } from './i18n/navigation';
+
+export const proxy = createMiddleware(routing);
+
+export const config = {
+  // Match only internationalized pathnames
+  matcher: ['/', '/(ar|en)/:path*']
+};
+</file>
+
+<file path="src/schemas/user.schema.ts">
+import z from "zod"
+
 export const UserSchema = z.object({
     id: z.string(),
     username: z.string(),
@@ -1685,32 +1334,378 @@ export const UserSchema = z.object({
     createdAt: z.string(),
     updatedAt: z.string(),
 })
+
 export type User = z.infer<typeof UserSchema>
 </file>
 
-<file path="src/app/login/types.ts">
-// ------------- useLogin -------------- //
-
-type AuthStatus = 'idle' | 'loading' | 'success' | 'error'
-
-export type AuthState = {
-    status: AuthStatus
-    message: string
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
 }
 </file>
 
-<file path="src/app/register/page.tsx">
-import React from 'react'
+<file path=".prettierrc">
+{
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "plugins": ["prettier-plugin-tailwindcss"]
+}
+</file>
 
-function page() {
-    return (
-        <div>
-            register
-        </div>
-    )
+<file path="next.config.ts">
+import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.js");
+
+const nextConfig: NextConfig = {
+  /* config options here */
+};
+
+
+export default withNextIntl(nextConfig);
+</file>
+
+<file path="README.md">
+# Medical Platform
+
+**Medical Platform** is a modular, high-performance web system built with Next.js, designed to create professional, SEO-optimized, and conversion-oriented websites for doctors and medical centers with ease and efficiency.
+</file>
+
+<file path="src/app/[locale]/login/schemas/login.schema.ts">
+import { z } from 'zod'
+
+export const LoginSchema = z.object({
+    email: z
+        .string()
+        .email({ message: 'errors.email_error' }),
+
+    password: z
+        .string()
+        .min(6, { message: 'errors.password_error' }),
+})
+
+export type LoginPayload = z.infer<typeof LoginSchema>
+</file>
+
+<file path="src/app/[locale]/page.tsx">
+import { useTranslations } from 'next-intl';
+
+export default function Home() {
+  const t = useTranslations('common');
+  return (
+    <div>
+      <h1>{t('title')}</h1>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/[locale]/register/hooks/useRegister.ts">
+'use client'
+import { useState } from "react"
+import { toast } from "sonner"
+import { registerPayload } from "../schema/register.schema"
+import { AuthState } from "../../login/types"
+
+function useRegister() {
+    const [state, setState] = useState<AuthState>({
+        status: 'idle',
+        message: '',
+    })
+
+    const isLoading = state.status === 'loading'
+    const isSuccess = state.status === 'success'
+    const isError = state.status === 'error'
+
+    const signUpWithPassword = async (data: registerPayload) => {
+        try {
+            setState({
+                status: 'loading',
+                message: 'Creating account...',
+            })
+
+            // API call here
+            // await api.register(data)
+
+            setState({
+                status: 'success',
+                message: 'Account created successfully',
+            })
+
+            toast.success('Account created successfully')
+
+        } catch (error: any) {
+            setState({
+                status: 'error',
+                message: error?.message || 'Something went wrong',
+            })
+
+            toast.error(error?.message || 'Registration failed')
+        }
+    }
+
+    const signUpWithProvider = async (providerName: string) => {
+        try {
+            setState({
+                status: 'loading',
+                message: 'Redirecting...',
+            })
+
+            // await providerLogin(providerName)
+
+        } catch (error: any) {
+            toast.error(error?.message || 'Provider login failed')
+        }
+    }
+
+    return {
+        signUpWithProvider,
+        signUpWithPassword,
+        isLoading,
+        isSuccess,
+        isError,
+        state,
+    }
 }
 
-export default page
+export default useRegister
+</file>
+
+<file path="src/components/layout/navbar/_components/desktop-menu.tsx">
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { Link, usePathname } from '@/i18n/navigation';
+import { NAVIGATION_LINKS } from '@/lib/constants/navigation.constant';
+import { cn } from '@/lib/utils';
+
+export function DesktopMenu() {
+  // Translations
+  const t = useTranslations('nav');
+
+  // Hooks
+  const pathname = usePathname();
+
+  return (
+    <ul className="hidden md:flex items-center gap-6">
+      {NAVIGATION_LINKS.map((link) => {
+        const isActive = pathname === link.pathname;
+
+        return (
+          <li key={link.pathname}>
+            <Link
+              href={link.pathname}
+              className={cn(
+                'text-sm font-medium transition-colors hover:text-primary',
+                isActive ? 'text-primary' : 'text-muted-foreground'
+              )}
+            >
+              {t(link.labelKey)}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+</file>
+
+<file path="src/components/layout/navbar/_components/mobile-menu.tsx">
+'use client';
+
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslations } from 'next-intl';
+import { Link, usePathname } from '@/i18n/navigation';
+import { NAVIGATION_LINKS } from '@/lib/constants/navigation.constant';
+import { mobileMenuVariants } from '@/lib/animations/navbar-animation';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { LanguageSwitcher } from './language-switcher';
+
+export function MobileMenu() {
+  // Translations
+  const t = useTranslations('nav');
+
+  // Hooks
+  const pathname = usePathname();
+
+  // State
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="md:hidden">
+      {/* Trigger Button */}
+      <Button
+        onClick={() => setIsOpen(true)}
+        className="p-2 text-foreground"
+        aria-label="Open menu"
+        variant="ghost"
+      >
+        <Menu className="h-6 w-6" />
+      </Button>
+
+      {/* Menu Drawer */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            variants={mobileMenuVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="fixed inset-0 z-100 flex flex-col justify-between bg-background h-screen"
+          >
+            <div>
+              {/* Close Button */}
+              <div className="flex justify-end p-3">
+                <Button
+                  onClick={() => setIsOpen(false)}
+                  className="p-2 text-foreground"
+                  aria-label="Close menu"
+                  variant="ghost"
+                >
+                  <X className="h-6 w-6" />
+                </Button>
+              </div>
+
+              {/* Links List */}
+              <ul className="flex flex-col gap-4 px-6">
+                {NAVIGATION_LINKS.map((link) => {
+                  const isActive = pathname === link.pathname;
+
+                  return (
+                    <li key={link.pathname}>
+                      <Link
+                        href={link.pathname}
+                        onClick={() => setIsOpen(false)}
+                        className={cn(
+                          'text-xl font-semibold transition-colors hover:text-primary',
+                          isActive ? 'text-primary' : 'text-muted-foreground'
+                        )}
+                      >
+                        {t(link.labelKey)}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div className='w-full px-6'>
+              <div className='w-full border-t-2 border-border py-3'>
+                <LanguageSwitcher />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/layout/navbar/navbar.tsx">
+import { DesktopMenu } from './_components/desktop-menu';
+import { MobileMenu } from './_components/mobile-menu';
+import { Link } from '@/i18n/navigation';
+import { LanguageSwitcher } from './_components/language-switcher';
+
+export default function Navbar() {
+  return (
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+        {/* Logo Section */}
+        <Link href="/" className="flex items-center gap-2">
+          {/* temp logo */}
+          <span className="text-xl font-bold text-primary">Medical</span>
+        </Link>
+
+        {/* Actions & Menus Section */}
+        <div className="flex items-center gap-2 md:gap-4">
+          <DesktopMenu />
+          <div className='md:flex hidden'>
+            <LanguageSwitcher />
+          </div>
+          <MobileMenu />
+        </div>
+      </div>
+    </header>
+  );
+}
+</file>
+
+<file path="src/components/shared/empty.tsx">
+import React from 'react';
+
+interface EmptyProps {
+  icon?: React.ElementType;
+  message?: string;
+  actionLabel?: string;
+  onAction?: () => void;
+  showAction?: boolean;
+}
+
+export default function Empty({
+  icon: Icon,
+  message,
+  actionLabel,
+  onAction,
+  showAction = false,
+}: EmptyProps) {
+  return (
+    <div className="flex flex-col items-center gap-3 py-16 text-center">
+      {Icon && <Icon className="text-muted-foreground h-10 w-10 opacity-40" />}
+
+      {message && (
+        <p className="text-muted-foreground max-w-md text-sm">{message}</p>
+      )}
+
+      {showAction && onAction && (
+        <button
+          onClick={onAction}
+          className="border-border bg-secondary text-secondary-foreground hover:bg-muted mt-2 rounded-full border px-5 py-2 text-xs font-semibold transition-colors"
+        >
+          {actionLabel}
+        </button>
+      )}
+    </div>
+  );
+}
 </file>
 
 <file path="src/components/ui/button.tsx">
@@ -1783,6 +1778,90 @@ function Button({
 export { Button, buttonVariants }
 </file>
 
+<file path="src/i18n/request.js">
+import { getRequestConfig } from 'next-intl/server';
+import { routing } from './navigation';
+import { hasLocale } from 'next-intl';
+
+export default getRequestConfig(async ({ requestLocale }) => {
+    // This typically corresponds to the `[locale]` segment
+    const requested = await requestLocale;
+
+   const locale = hasLocale(routing.locales, requested)
+    ? requested
+    : routing.defaultLocale;
+
+    return {
+        locale,
+        messages: (await import(`./messages/${locale}.json`)).default
+    };
+});
+</file>
+
+<file path="src/lib/animations/navbar-animation.ts">
+export const mobileMenuVariants = {
+  hidden: {
+    y: '-10%',
+    opacity: 0,
+  },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      duration: 0.3,
+    },
+  },
+  exit: {
+    y: '-10%',
+    opacity: 0,
+    transition: {
+      duration: 0.2,
+    },
+  },
+};
+</file>
+
+<file path="src/app/[locale]/register/schema/register.schema.ts">
+import { z } from 'zod'
+
+export const registerSchema = z.object({
+    fullName: z
+        .string()
+        .min(3, 'fullName_error'),
+
+    email: z
+        .email('email_error'),
+
+    phone: z
+        .string()
+        .min(11, 'phone_error'),
+
+    password: z
+        .string()
+        .min(8, 'password_error'),
+
+    confirmPassword: z
+        .string(),
+
+    role: z.enum(['patient', 'doctor']),
+})
+    .refine((data) => data.password === data.confirmPassword, {
+        message: 'Passwords do not match',
+        path: ['confirmPassword'],
+    })
+
+export type registerPayload = z.infer<typeof registerSchema>
+
+export const registerDefaultValues: registerPayload = {
+    fullName: '',
+    email: '',
+    phone: '',
+    password: '',
+    confirmPassword: '',
+    role: 'patient',
+}
+</file>
+
 <file path="src/components/ui/input.tsx">
 import * as React from "react"
 
@@ -1805,84 +1884,50 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
 export { Input }
 </file>
 
-<file path="src/lib/utils.ts">
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+<file path="src/lib/constants/faq.constant.ts">
+export const FAQ_CATEGORIES: FAQCategory[] = [
+  'General',
+  'Appointments',
+  'Medications',
+  'Emergency',
+];
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+export const faqItem: FAQItem[] = [
+  // General
+  { id: 1, category: 'General' },
+  { id: 2, category: 'General' },
+  { id: 3, category: 'General' },
+  { id: 4, category: 'General' },
+  // Appointments
+  { id: 5, category: 'Appointments' },
+  { id: 6, category: 'Appointments' },
+  { id: 7, category: 'Appointments' },
+  { id: 8, category: 'Appointments' },
+  // Medications
+  { id: 9,  category: 'Medications' },
+  { id: 10, category: 'Medications' },
+  { id: 11, category: 'Medications' },
+  // Emergency
+  { id: 12, category: 'Emergency' },
+  { id: 13, category: 'Emergency' },
+  { id: 14, category: 'Emergency' },
+];
 </file>
 
-<file path="tsconfig.json">
-{
-  "compilerOptions": {
-    "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "jsx": "react-jsx",
-    "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "paths": {
-      "@/*": ["./src/*"]
-    }
-  },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
-  ],
-  "exclude": ["node_modules"]
-}
-</file>
-
-<file path="README.md">
-# Medical Platform
-
-**Medical Platform** is a modular, high-performance web system built with Next.js, designed to create professional, SEO-optimized, and conversion-oriented websites for doctors and medical centers with ease and efficiency.
-</file>
-
-<file path="src/app/layout.tsx">
-import './globals.css';
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return children;
-}
-</file>
-
-<file path="src/app/login/page.tsx">
+<file path="src/app/[locale]/login/page.tsx">
 'use client'
-import { LoginPayload, LoginSchema } from './schema'
+import { LoginPayload, LoginSchema } from './schemas/login.schema'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
 import useLogin from './hooks/useLogin'
-import Link from 'next/link'
-import GoogleBtn from './_components/GoogleBtn'
-import Or from './_components/Or'
+import GoogleBtn from '../../../components/shared/auth/GoogleBtn'
+import Or from '../../../components/shared/auth/Or'
 import { FormControl, FormField, FormItem, FormLabel, FormMessage, Form } from '@/components/ui/form'
 import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 
 function LoginPage() {
     const form = useForm<LoginPayload>({
@@ -1908,7 +1953,7 @@ function LoginPage() {
     };
 
     return (
-        <main className='flex justify-center items-center min-h-screen'>
+        <main className='flex justify-center items-center min-h-[calc(100vh-64.8px)] sm:px-0 px-6'>
             <section className="w-full max-w-sm mx-auto flex flex-col justify-center">
                 <div className="space-y-5">
                     <h1 className="text-center text-2xl font-semibold">{t('title')}</h1>
@@ -1934,7 +1979,11 @@ function LoginPage() {
                                                 {...field}
                                             />
                                         </FormControl>
-                                        <FormMessage />
+                                        {form.formState.errors.email && (
+                                            <p className="text-red-500 text-sm">
+                                                {t(form.formState.errors.email.message as any)}
+                                            </p>
+                                        )}
                                     </FormItem>
                                 )}
                             />
@@ -1954,7 +2003,11 @@ function LoginPage() {
                                                 {...field}
                                             />
                                         </FormControl>
-                                        <FormMessage />
+                                        {form.formState.errors.password && (
+                                            <p className="text-red-500 text-sm">
+                                                {t(form.formState.errors.password.message as any)}
+                                            </p>
+                                        )}
                                     </FormItem>
                                 )}
                             />
@@ -1985,6 +2038,467 @@ function LoginPage() {
 }
 
 export default LoginPage
+</file>
+
+<file path="src/app/[locale]/register/page.tsx">
+'use client'
+import { useTranslations } from 'next-intl'
+import { registerDefaultValues, registerPayload, registerSchema } from './schema/register.schema'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { useForm } from 'react-hook-form'
+import Or from '@/components/shared/auth/Or'
+import GoogleBtn from '@/components/shared/auth/GoogleBtn'
+import useRegister from './hooks/useRegister'
+import { Link } from '@/i18n/navigation'
+
+function page() {
+    const t = useTranslations('auth.register')
+    const { signUpWithPassword, signUpWithProvider, isLoading } = useRegister()
+    const form = useForm<registerPayload>({
+        resolver: zodResolver(registerSchema),
+        defaultValues: registerDefaultValues,
+    })
+
+    const loading = form.formState.isSubmitting || isLoading
+
+    const onSubmit = async (data: registerPayload) => {
+        signUpWithPassword(data)
+        console.log(data)
+    }
+
+    const handleGoogleLogin = () => {
+        signUpWithProvider('google')
+    };
+
+    return (
+        <main className='flex justify-center items-center min-h-[calc(100vh-64.8px)] sm:px-0 px-6'>
+            <section className="w-full max-w-sm mx-auto flex flex-col justify-center">
+                <div className="space-y-5">
+                    <h1 className="text-center text-2xl font-semibold">{t('title')}</h1>
+
+                    {/* body of form */}
+                    <Form {...form}>
+                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                            <div className='grid grid-cols-2 gap-2'>
+                                {/* FullName */}
+                                <FormField
+                                    control={form.control}
+                                    name="fullName"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel className='text-foreground'>{t('fullName')}</FormLabel>
+                                            <FormControl>
+                                                <Input {...field} placeholder={t('placeholders.fullName')} />
+                                            </FormControl>
+                                            {form.formState.errors.fullName && (
+                                                <p className="text-red-500 text-sm">
+                                                    {t(`errors.${form.formState.errors.fullName.message as any}`)}
+                                                </p>
+                                            )}
+                                        </FormItem>
+                                    )}
+                                />
+
+                                {/* Phone */}
+                                <FormField
+                                    control={form.control}
+                                    name="phone"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel className='text-foreground'>{t('phone')}</FormLabel>
+                                            <FormControl>
+                                                <Input {...field} placeholder={t('placeholders.phone')} />
+                                            </FormControl>
+                                            {form.formState.errors.phone && (
+                                                <p className="text-red-500 text-sm">
+                                                    {t(`errors.${form.formState.errors.phone.message as any}`)}
+                                                </p>
+                                            )}
+                                        </FormItem>
+                                    )}
+                                />
+                            </div>
+
+                            {/* Email */}
+                            <FormField
+                                control={form.control}
+                                name="email"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel className='text-foreground'>{t('email')}</FormLabel>
+                                        <FormControl>
+                                            <Input {...field} placeholder={t('placeholders.email')} />
+                                        </FormControl>
+                                        {form.formState.errors.email && (
+                                            <p className="text-red-500 text-sm">
+                                                {t(`errors.${form.formState.errors.email.message as any}`)}
+                                            </p>
+                                        )}
+                                    </FormItem>
+                                )}
+                            />
+
+                            {/* Password */}
+                            <FormField
+                                control={form.control}
+                                name="password"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel className='text-foreground'>{t('password')}</FormLabel>
+                                        <FormControl>
+                                            <Input type="password" {...field} placeholder={t('placeholders.password')} />
+                                        </FormControl>
+                                        {form.formState.errors.password && (
+                                            <p className="text-red-500 text-sm">
+                                                {t(`errors.${form.formState.errors.password.message as any}`)}
+                                            </p>
+                                        )}
+                                    </FormItem>
+                                )}
+                            />
+
+                            <Button type="submit" className="w-full">
+                                {t('submit')}
+                            </Button>
+                            <Or />
+                            <GoogleBtn disabled={loading} onClick={handleGoogleLogin} />
+                            <p className="text-center text-sm text-gray-600">
+                                {t('haveAccount') + ' '}
+                                <Link href='/login' className="text-blue-600 hover:underline">
+                                    {t('login')}
+                                </Link>
+                            </p>
+                        </form>
+                    </Form>
+                </div>
+            </section>
+        </main>
+    )
+}
+
+export default page
+</file>
+
+<file path="src/app/layout.tsx">
+import './globals.css';
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return children;
+}
+</file>
+
+<file path="src/i18n/messages/ar.json">
+{
+  "common": {
+    "title": "المواقع الطبية"
+  },
+  "faq": {
+    "hero": {
+      "badge": "مركز المساعدة",
+      "title": "الأسئلة الشائعة",
+      "subtitle": "كل ما تحتاج معرفته عن خدماتنا"
+    },
+    "list": {
+      "searchPlaceholder": "ابحث في الأسئلة…",
+      "clearSearch": "مسح البحث",
+      "resultsCount": "تم العثور على {count} سؤال",
+      "resultsCountPlural": "تم العثور على {count} أسئلة",
+      "allCategories": "الكل",
+      "empty": {
+        "message": "لا توجد أسئلة تطابق بحثك. جرّب كلمات مختلفة أو أعد ضبط الفلاتر.",
+        "reset": "إعادة الضبط"
+      }
+    },
+    "contact": {
+      "title": "هل لديك المزيد من الأسئلة؟",
+      "subtitle": "لم تجد الإجابة التي تبحث عنها؟ فريق الدعم لدينا سعيد بمساعدتك.",
+      "button": "تواصل معنا"
+    },
+    "categories": {
+      "General": "عام",
+      "Appointments": "المواعيد",
+      "Medications": "الأدوية",
+      "Emergency": "الطوارئ"
+    },
+    "items": {
+      "1": {
+        "question": "ما هي الخدمات التي يقدمها مركزكم الطبي؟",
+        "answer": "نقدم مجموعة شاملة من الخدمات تشمل الرعاية الأولية، واستشارات الأخصائيين، والتصوير التشخيصي، والفحوصات المخبرية، والرعاية الوقائية، وإدارة الأمراض المزمنة، والإجراءات الجراحية البسيطة. يضمن فريقنا متعدد التخصصات حصولك على رعاية متكاملة ومتمحورة حول المريض تحت سقف واحد."
+      },
+      "2": {
+        "question": "ما هي ساعات عمل العيادة؟",
+        "answer": "تعمل عيادتنا من السبت إلى الخميس من الساعة 8:00 صباحاً حتى 9:00 مساءً، ويوم الجمعة من 10:00 صباحاً حتى 6:00 مساءً. خدمات الطوارئ متاحة على مدار الساعة طوال أيام الأسبوع. قد تتغير ساعات العمل في أيام الإجازات — يرجى مراجعة موقعنا الإلكتروني أو الاتصال بالاستقبال للاستفسار."
+      },
+      "3": {
+        "question": "هل أحتاج إلى إحالة لرؤية طبيب متخصص؟",
+        "answer": "في معظم الاستشارات التخصصية، يُنصح بالحصول على إحالة من طبيب الرعاية الأولية، لكنها ليست إلزامية دائماً. بعض التخصصات كالأمراض الجلدية وطب العيون تقبل الحجز المباشر. تواصل مع فريق الاستقبال لدينا وسيرشدك إلى المسار الصحيح."
+      },
+      "4": {
+        "question": "هل العيادة مهيأة لاستقبال المرضى ذوي الإعاقة؟",
+        "answer": "نعم. مرفقنا مجهز بالكامل لاستقبال كراسي الإعاقة، ويشمل مواقف سيارات مخصصة، ومنحدرات، وممرات واسعة، ودورات مياه مهيأة، ومصاعد. كما نوفر خدمات ترجمة لغة الإشارة عند الطلب المسبق. يرجى إبلاغنا بأي احتياجات خاصة عند حجز موعدك."
+      },
+      "5": {
+        "question": "كيف يمكنني حجز موعد؟",
+        "answer": "يمكنك حجز موعد عبر بوابة المريض الإلكترونية، أو بالاتصال باستقبالنا على الرقم المدرج في صفحة التواصل، أو بزيارة العيادة شخصياً. الحجز الإلكتروني متاح على مدار الساعة وستتلقى تأكيداً فورياً عبر البريد الإلكتروني أو الرسائل النصية."
+      },
+      "6": {
+        "question": "كم من الوقت يجب أن أصل قبل موعدي؟",
+        "answer": "نوصي بالوصول قبل 15 دقيقة على الأقل من موعدك المحدد، خاصةً في الزيارات الأولى. يتيح ذلك وقتاً كافياً للتسجيل والتحقق من التأمين وملء النماذج المطلوبة دون ضغط."
+      },
+      "7": {
+        "question": "ما هي سياسة الإلغاء وإعادة الجدولة؟",
+        "answer": "نطلب منك بلطف الإلغاء أو إعادة الجدولة قبل 24 ساعة على الأقل حتى نتمكن من تقديم الموعد لمريض آخر. قد يترتب على الإلغاء قبل أقل من 24 ساعة رسوم إلغاء متأخر. يمكنك إدارة مواعيدك عبر بوابة المريض أو بالاتصال بالاستقبال."
+      },
+      "8": {
+        "question": "هل تقدمون استشارات عن بُعد أو افتراضية؟",
+        "answer": "نعم. نقدم استشارات فيديو آمنة لزيارات المتابعة وتجديد الوصفات الطبية والمخاوف غير الطارئة. المواعيد الافتراضية متاحة في نفس أيام الزيارات الشخصية. ستحتاج إلى اتصال إنترنت مستقر وجهاز مزود بكاميرا وميكروفون."
+      },
+      "9": {
+        "question": "ماذا أفعل إذا نسيت جرعة دوائي؟",
+        "answer": "إذا نسيت جرعة، تناولها فور تذكرك — إلا إذا اقترب موعد الجرعة التالية، فتخطَّ الجرعة الفائتة واستمر في جدولك المعتاد. لا تضاعف الجرعة أبداً. إذا لم تكن متأكداً، استشر الصيدلاني أو طبيبك للحصول على إرشادات خاصة بدوائك."
+      },
+      "10": {
+        "question": "هل يمكنني إحضار أدويتي الخاصة إلى العيادة؟",
+        "answer": "نعم. نشجع المرضى على إحضار جميع الأدوية الحالية، بما فيها الأدوية التي لا تستلزم وصفة طبية والمكملات الغذائية، في كل زيارة. يساعد ذلك أطباءنا على إجراء مراجعة دقيقة للأدوية وتجنب التفاعلات الضارة وتحديث سجلاتك."
+      },
+      "11": {
+        "question": "هل الأدوية الجنيسة متاحة وهل هي آمنة؟",
+        "answer": "تحتوي الأدوية الجنيسة على نفس المكونات الفعالة والجرعة والقوة مقارنةً بنظيراتها ذات العلامات التجارية، وهي معتمدة من الجهات التنظيمية من حيث السلامة والفعالية. وعادةً ما تكون أقل تكلفة. يمكن لطبيبك أو صيدلانيك إرشادك إلى ما إذا كان البديل الجنيس مناسباً لعلاجك."
+      },
+      "12": {
+        "question": "ماذا أفعل في حالة طوارئ طبية؟",
+        "answer": "اتصل بخدمات الطوارئ (911 أو رقم الطوارئ المحلي) فوراً في الحالات التي تهدد الحياة كألم الصدر وصعوبة التنفس وأعراض السكتة الدماغية والنزيف الحاد أو فقدان الوعي. لا تقد سيارتك إلى المستشفى. قسم الطوارئ لدينا متاح على مدار الساعة للحالات الحرجة."
+      },
+      "13": {
+        "question": "ما هي علامات التحذير من السكتة الدماغية؟",
+        "answer": "تذكر اختصار FAST: تدلي الوجه، وضعف الذراع، وصعوبة الكلام، والوقت للاتصال بالطوارئ. تشمل العلامات الأخرى صداعاً شديداً مفاجئاً ومشاكل في الرؤية وفقدان التوازن. السكتة الدماغية حالة طارئة — كل دقيقة تُحسب. اتصل بخدمات الطوارئ فوراً."
+      },
+      "14": {
+        "question": "متى يجب أن أذهب إلى غرفة الطوارئ بدلاً من عيادة الرعاية العاجلة؟",
+        "answer": "اذهب إلى غرفة الطوارئ للحالات التي تهدد الحياة: ألم الصدر، وصعوبة التنفس، والحساسية الشديدة، والإصابات الكبرى، أو تغير مستوى الوعي. الرعاية العاجلة مناسبة للحالات غير الحرجة التي لا تحتمل الانتظار حتى موعد عادي، كالكسور البسيطة والالتهابات والحمى الشديدة. عند الشك، اتصل بنا وسنرشدك."
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "تسجيل الدخول",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "submit": "تسجيل الدخول",
+      "google": "متابعة بواسطة جوجل",
+      "noAccount": "ليس لديك حساب؟",
+      "signup": "إنشاء حساب",
+      "placeholders": {
+        "email": "أدخل بريدك الإلكتروني",
+        "password": "ادخل كلمة المرور"
+      },
+      "or": "أو",
+      "status": {
+        "loading": "جاري التحميل..."
+      },
+      "errors": {
+        "email_error": "يرجي إدخال بريد إلكتروني صالح",
+        "password_error": "يجب أن تحتوي كلمة المرور علي 6 أحرف علي الأقل"
+      }
+    },
+    "register": {
+      "title": "إنشاء حساب",
+      "fullName": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "phone": "رقم الهاتف",
+      "submit": "إنشاء حساب",
+      "haveAccount": "لديك حساب بالفعل؟",
+      "login": "تسجيل الدخول",
+      "placeholders": {
+        "fullName": "أدخل الاسم الكامل",
+        "email": "أدخل البريد الإلكتروني",
+        "password": "أدخل كلمة المرور",
+        "phone": "أدخل رقم الهاتف"
+      },
+      "errors": {
+        "email_error": "يرجى إدخال بريد إلكتروني صالح",
+        "password_error": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+        "fullName_error": "الاسم الكامل مطلوب",
+        "phone_error": "رقم الهاتف غير صالح"
+      }
+    }
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "services": "الخدمات",
+    "faq": "الأسئلة الشائعة",
+    "contact": "تواصل معنا"
+  }
+}
+</file>
+
+<file path="src/i18n/messages/en.json">
+{
+  "common": {
+    "title": "Medical Websites"
+  },
+  "faq": {
+    "hero": {
+      "badge": "Help Center",
+      "title": "Frequently Asked Questions",
+      "subtitle": "Everything you need to know about our service"
+    },
+    "list": {
+      "searchPlaceholder": "Search questions…",
+      "clearSearch": "Clear search",
+      "resultsCount": "{count} question found",
+      "resultsCountPlural": "{count} questions found",
+      "allCategories": "All",
+      "empty": {
+        "message": "No questions match your search. Try different keywords or clear the filters.",
+        "reset": "Reset filters"
+      }
+    },
+    "contact": {
+      "title": "Still have questions?",
+      "subtitle": "Can't find the answer you're looking for? Our support team is happy to help.",
+      "button": "Contact Us"
+    },
+    "categories": {
+      "General": "General",
+      "Appointments": "Appointments",
+      "Medications": "Medications",
+      "Emergency": "Emergency"
+    },
+    "items": {
+      "1": {
+        "question": "What services does your medical center provide?",
+        "answer": "We offer a comprehensive range of services including primary care, specialist consultations, diagnostic imaging, laboratory testing, preventive care, chronic disease management, and minor surgical procedures. Our multidisciplinary team ensures you receive coordinated, patient-centered care under one roof."
+      },
+      "2": {
+        "question": "What are your clinic's working hours?",
+        "answer": "Our clinic is open Saturday through Thursday from 8:00 AM to 9:00 PM, and Friday from 10:00 AM to 6:00 PM. Emergency services are available 24/7. Holiday hours may vary — please check our website or call reception for updates."
+      },
+      "3": {
+        "question": "Do I need a referral to see a specialist?",
+        "answer": "For most specialist consultations, a referral from your primary care physician is recommended but not always required. Some specialties such as dermatology and ophthalmology accept direct bookings. Contact our reception team and they will guide you to the right pathway."
+      },
+      "4": {
+        "question": "Is the clinic accessible for patients with disabilities?",
+        "answer": "Yes. Our facility is fully wheelchair accessible with dedicated parking spaces, ramps, wide corridors, accessible restrooms, and elevators. We also offer sign-language interpretation services upon prior request. Please inform us of any specific needs when booking your appointment."
+      },
+      "5": {
+        "question": "How can I book an appointment?",
+        "answer": "You can book an appointment through our online patient portal, by calling our reception at the number listed on the Contact page, or by visiting the clinic in person. Online booking is available 24/7 and you will receive an instant confirmation via email or SMS."
+      },
+      "6": {
+        "question": "How early should I arrive before my appointment?",
+        "answer": "We recommend arriving at least 15 minutes before your scheduled appointment, especially for first visits. This allows time for registration, insurance verification, and completing any required intake forms without feeling rushed."
+      },
+      "7": {
+        "question": "What is your cancellation and rescheduling policy?",
+        "answer": "We kindly ask that you cancel or reschedule at least 24 hours in advance so we can offer the slot to another patient. Cancellations made less than 24 hours before the appointment may incur a late-cancellation fee. You can manage your appointments through the patient portal or by calling reception."
+      },
+      "8": {
+        "question": "Do you offer telemedicine or virtual consultations?",
+        "answer": "Yes. We offer secure video consultations for follow-up visits, prescription renewals, and non-emergency concerns. Virtual appointments are available on the same days as in-person visits. You will need a stable internet connection and a device with a camera and microphone."
+      },
+      "9": {
+        "question": "What should I do if I miss a dose of my medication?",
+        "answer": "If you miss a dose, take it as soon as you remember — unless it is almost time for your next scheduled dose. In that case, skip the missed dose and continue your regular schedule. Never double up doses. If you are unsure, contact your pharmacist or physician for guidance specific to your medication."
+      },
+      "10": {
+        "question": "Can I bring my own medications from home to the clinic?",
+        "answer": "Yes. We encourage patients to bring all current medications, including over-the-counter drugs and supplements, to every visit. This helps our physicians perform an accurate medication review, avoid harmful drug interactions, and update your records."
+      },
+      "11": {
+        "question": "Are generic medications available and are they safe?",
+        "answer": "Generic medications contain the same active ingredients, dosage, and strength as their brand-name counterparts and are approved by regulatory authorities for safety and efficacy. They are typically more affordable. Your doctor or pharmacist can advise whether a generic alternative is appropriate for your treatment."
+      },
+      "12": {
+        "question": "What should I do in a medical emergency?",
+        "answer": "Call emergency services (911 or your local emergency number) immediately for life-threatening situations such as chest pain, difficulty breathing, stroke symptoms, severe bleeding, or loss of consciousness. Do not drive yourself to the hospital. Our emergency department is available 24/7 for critical cases."
+      },
+      "13": {
+        "question": "What are the warning signs of a stroke?",
+        "answer": "Remember the acronym FAST: Face drooping, Arm weakness, Speech difficulty, Time to call emergency services. Other signs include sudden severe headache, vision problems, and loss of balance. Stroke is a medical emergency — every minute counts. Call emergency services immediately."
+      },
+      "14": {
+        "question": "When should I go to the ER versus an urgent care clinic?",
+        "answer": "Visit the ER for life-threatening emergencies: chest pain, difficulty breathing, severe allergic reactions, major injuries, or altered consciousness. Urgent care is appropriate for non-life-threatening issues that cannot wait for a regular appointment, such as minor fractures, infections, or high fever. When in doubt, call us and we will advise you."
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Login",
+      "google": "Continue with Google",
+      "noAccount": "Don't have an account?",
+      "signup": "Sign up",
+      "placeholders": {
+        "email": "Enter your email",
+        "password": "Enter your password"
+      },
+      "or": "or",
+      "status": {
+        "loading": "Loading..."
+      },
+      "errors": {
+        "email_error": "Please enter a valid email address",
+        "password_error": "Password must be at least 6 characters"
+      }
+    },
+    "register": {
+      "title": "Create Account",
+      "fullName": "Full Name",
+      "email": "Email",
+      "password": "Password",
+      "phone": "Phone Number",
+      "submit": "Create Account",
+      "haveAccount": "Already have an account?",
+      "login": "Login",
+      "placeholders": {
+        "fullName": "Enter your full name",
+        "email": "Enter your email",
+        "password": "Enter your password",
+        "phone": "Enter your phone number"
+      },
+      "errors": {
+        "email_error": "Please enter a valid email address",
+        "password_error": "Password must be at least 6 characters",
+        "fullName_error": "Full name is required",
+        "phone_error": "Please enter a valid phone number"
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "faq": "FAQ",
+    "contact": "Contact"
+  }
+}
+</file>
+
+<file path="src/lib/types/faq/faq.d.ts">
+declare type FAQItem = {
+  id: number;
+  category: FAQCategory;
+};
+
+declare type FAQCategory =
+  | 'General'
+  | 'Appointments'
+  | 'Medications'
+  | 'Emergency';
 </file>
 
 <file path="package.json">
@@ -2029,6 +2543,69 @@ export default LoginPage
     "tailwindcss": "^4",
     "typescript": "^5"
   }
+}
+</file>
+
+<file path="src/app/[locale]/layout.tsx">
+import type { Metadata } from 'next';
+
+import Providers from '@/components/providers';
+import {
+  getTranslations,
+  setRequestLocale,
+} from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/navigation';
+import Navbar from '@/components/layout/navbar/navbar';
+
+type LayoutProps = {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+};
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: Omit<LayoutProps, 'children'>): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'common' });
+  return {
+    title: t('title'),
+    alternates: {
+      canonical: '/',
+      languages: {
+        en: '/en',
+        ar: '/ar',
+      },
+    },
+  };
+}
+
+export default async function RootLayout({ children, params }: LayoutProps) {
+  const { locale } = await params;
+
+  if (!routing.locales.includes(locale as never)) {
+    notFound();
+  }
+
+  // Enable static rendering
+  setRequestLocale(locale);
+
+  return (
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+      <body
+        className={`antialiased [@media(min-width:1920px)]:container [@media(min-width:1920px)]:mx-auto`}
+      >
+        <Providers locale={locale}>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+        </Providers>
+      </body>
+    </html>
+  );
 }
 </file>
 
@@ -2152,13 +2729,18 @@ export default LoginPage
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-
+  
   body {
     @apply bg-background text-foreground;
+  }
+  
+  button{
+    cursor: pointer;
   }
 
   html {

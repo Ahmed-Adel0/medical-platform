@@ -9,6 +9,7 @@ import { useForm } from 'react-hook-form'
 import Or from '@/components/shared/auth/Or'
 import GoogleBtn from '@/components/shared/auth/GoogleBtn'
 import useRegister from './hooks/useRegister'
+import { Link } from '@/i18n/navigation'
 
 function page() {
     const t = useTranslations('auth.register')
@@ -45,7 +46,7 @@ function page() {
                                     name="fullName"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>{t('fullName')}</FormLabel>
+                                            <FormLabel className='text-foreground'>{t('fullName')}</FormLabel>
                                             <FormControl>
                                                 <Input {...field} placeholder={t('placeholders.fullName')} />
                                             </FormControl>
@@ -64,7 +65,7 @@ function page() {
                                     name="phone"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>{t('phone')}</FormLabel>
+                                            <FormLabel className='text-foreground'>{t('phone')}</FormLabel>
                                             <FormControl>
                                                 <Input {...field} placeholder={t('placeholders.phone')} />
                                             </FormControl>
@@ -84,7 +85,7 @@ function page() {
                                 name="email"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>{t('email')}</FormLabel>
+                                        <FormLabel className='text-foreground'>{t('email')}</FormLabel>
                                         <FormControl>
                                             <Input {...field} placeholder={t('placeholders.email')} />
                                         </FormControl>
@@ -103,7 +104,7 @@ function page() {
                                 name="password"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>{t('password')}</FormLabel>
+                                        <FormLabel className='text-foreground'>{t('password')}</FormLabel>
                                         <FormControl>
                                             <Input type="password" {...field} placeholder={t('placeholders.password')} />
                                         </FormControl>
@@ -116,11 +117,17 @@ function page() {
                                 )}
                             />
 
-                            <Button type="submit" className="w-full">
-                                {t('submit')}
+                            <Button type="submit" className="w-full" disabled={loading}>
+                                {loading ? t('loading') : t('submit')}
                             </Button>
                             <Or />
                             <GoogleBtn disabled={loading} onClick={handleGoogleLogin} />
+                            <p className="text-center text-sm text-gray-600">
+                                {t('haveAccount') + ' '}
+                                <Link href='/login' className="text-blue-600 hover:underline">
+                                    {t('login')}
+                                </Link>
+                            </p>
                         </form>
                     </Form>
                 </div>

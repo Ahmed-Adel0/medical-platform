@@ -118,6 +118,7 @@
       "password": "Password",
       "phone": "Phone Number",
       "submit": "Create Account",
+      "loading": "loading",
       "haveAccount": "Already have an account?",
       "login": "Login",
       "placeholders": {
