@@ -6,6 +6,7 @@ export const registerSchema = z.object({
         .min(3, 'fullName_error'),
 
     email: z
+        .string()
         .email('email_error'),
 
     phone: z
@@ -22,7 +23,7 @@ export const registerSchema = z.object({
     role: z.enum(['patient', 'doctor']),
 })
     .refine((data) => data.password === data.confirmPassword, {
-        message: 'Passwords do not match',
+        message: 'confirmPassword_error',
         path: ['confirmPassword'],
     })
 

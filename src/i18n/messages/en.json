@@ -132,6 +132,7 @@
       "errors": {
         "email_error": "Please enter a valid email address",
         "password_error": "Password must be at least 6 characters",
+        "confirmPassword_error": "Passwords do not match",
         "fullName_error": "Full name is required",
         "phone_error": "Phone number is invalid"
       }
