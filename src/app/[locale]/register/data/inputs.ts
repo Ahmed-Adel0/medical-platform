@@ -1,4 +1,4 @@
-import { registerPayload } from './schema/register.schema'
+import { registerPayload } from '../schema/register.schema'
 
 type FieldName = keyof registerPayload
 

@@ -15,7 +15,7 @@ import Or from '@/components/shared/auth/Or'
 import GoogleBtn from '@/components/shared/auth/GoogleBtn'
 import useRegister from './hooks/useRegister'
 import { Link } from '@/i18n/navigation'
-import { registerFields } from './list'
+import { registerFields } from './data/inputs'
 import FormComponent from './_components/FormComponent'
 import { Form } from '@/components/ui/form'
 
