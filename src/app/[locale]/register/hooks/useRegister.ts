@@ -1,7 +1,7 @@
 'use client'
 import { useState } from "react"
+import { toast } from "sonner"
 import { registerPayload } from "../schema/register.schema"
-import { toast, Toaster } from "sonner"
 import { AuthState } from "../../login/types"
 
 function useRegister() {
@@ -14,39 +14,55 @@ function useRegister() {
     const isSuccess = state.status === 'success'
     const isError = state.status === 'error'
 
-    const signUpWithPassword = async ({
-        email,
-        password,
-    }: registerPayload) => {
-        if (!email || !password) {
-            toast.error('invalid')
-            return
-        }
+    const signUpWithPassword = async (data: registerPayload) => {
         try {
             setState({
                 status: 'loading',
-                message: 'Connecting provider...',
+                message: 'Creating account...',
             })
-            // await providerSignUp(providerName)
+
+            // API call here
+            // await api.register(data)
+
             setState({
                 status: 'success',
-                message: 'Provider login successful',
+                message: 'Account created successfully',
             })
-            toast.success('done')
+
+            toast.success('Account created successfully')
+
         } catch (error: any) {
-            toast.success('invalid', error)
+            setState({
+                status: 'error',
+                message: error?.message || 'Something went wrong',
+            })
+
+            toast.error(error?.message || 'Registration failed')
         }
     }
 
     const signUpWithProvider = async (providerName: string) => {
         try {
+            setState({
+                status: 'loading',
+                message: 'Redirecting...',
+            })
+
             // await providerLogin(providerName)
+
         } catch (error: any) {
-            toast.success('invalid', error)
+            toast.error(error?.message || 'Provider login failed')
         }
     }
 
-    return { signUpWithProvider, signUpWithPassword, isLoading, isSuccess, isError }
+    return {
+        signUpWithProvider,
+        signUpWithPassword,
+        isLoading,
+        isSuccess,
+        isError,
+        state,
+    }
 }
 
 export default useRegister

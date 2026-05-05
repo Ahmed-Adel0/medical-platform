@@ -45,16 +45,20 @@ function page() {
                                     name="fullName"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>{t('username')}</FormLabel>
+                                            <FormLabel>{t('fullName')}</FormLabel>
                                             <FormControl>
-                                                <Input {...field} placeholder={t('username')} />
+                                                <Input {...field} placeholder={t('placeholders.fullName')} />
                                             </FormControl>
-                                            <FormMessage />
+                                            {form.formState.errors.fullName && (
+                                                <p className="text-red-500 text-sm">
+                                                    {t(`errors.${form.formState.errors.fullName.message as any}`)}
+                                                </p>
+                                            )}
                                         </FormItem>
                                     )}
                                 />
 
-                                {/* Email */}
+                                {/* Phone */}
                                 <FormField
                                     control={form.control}
                                     name="phone"
@@ -62,9 +66,13 @@ function page() {
                                         <FormItem>
                                             <FormLabel>{t('phone')}</FormLabel>
                                             <FormControl>
-                                                <Input {...field} placeholder={t('phone')} />
+                                                <Input {...field} placeholder={t('placeholders.phone')} />
                                             </FormControl>
-                                            <FormMessage />
+                                            {form.formState.errors.phone && (
+                                                <p className="text-red-500 text-sm">
+                                                    {t(`errors.${form.formState.errors.phone.message as any}`)}
+                                                </p>
+                                            )}
                                         </FormItem>
                                     )}
                                 />
@@ -78,9 +86,13 @@ function page() {
                                     <FormItem>
                                         <FormLabel>{t('email')}</FormLabel>
                                         <FormControl>
-                                            <Input {...field} placeholder={t('email')} />
+                                            <Input {...field} placeholder={t('placeholders.email')} />
                                         </FormControl>
-                                        <FormMessage />
+                                        {form.formState.errors.email && (
+                                            <p className="text-red-500 text-sm">
+                                                {t(`errors.${form.formState.errors.email.message as any}`)}
+                                            </p>
+                                        )}
                                     </FormItem>
                                 )}
                             />
@@ -93,9 +105,13 @@ function page() {
                                     <FormItem>
                                         <FormLabel>{t('password')}</FormLabel>
                                         <FormControl>
-                                            <Input type="password" {...field} placeholder={t('password')} />
+                                            <Input type="password" {...field} placeholder={t('placeholders.password')} />
                                         </FormControl>
-                                        <FormMessage />
+                                        {form.formState.errors.password && (
+                                            <p className="text-red-500 text-sm">
+                                                {t(`errors.${form.formState.errors.password.message as any}`)}
+                                            </p>
+                                        )}
                                     </FormItem>
                                 )}
                             />
