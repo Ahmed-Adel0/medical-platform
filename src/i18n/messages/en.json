@@ -112,6 +112,9 @@
     "page-form-title": "Share Your Experience",
     "page-form-subtitle": "Your feedback helps us improve our services to deliver the best possible care",
     "form-button": "Write a Review",
+    "testimonial-empty": " No testimonials yet.",
+    "testimonial-sucess": "Your feedback has been submitted successfully.",
+    "testimonial-error": "Failed to submit your feedback. Please try again.",
     "validation": {
       "username-required": "Name is required",
       "username-min-required": "Name must be at least 3 characters",

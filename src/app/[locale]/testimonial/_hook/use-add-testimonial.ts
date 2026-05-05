@@ -1,27 +1,35 @@
 'use client';
 
+import { useRouter } from '@/i18n/navigation';
 import { addTestimonial } from '@/lib/actions/add-testimonial.action';
 import { supabaseBrowser } from '@/lib/api/client';
+import { TestimonialFormFields } from '@/lib/schema/testimonial.shema';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
 export const useAddTestimonial = () => {
+  // Translation
+  const t = useTranslations('testimonials');
+
   // Provider
   const queryClient = useQueryClient();
 
+  // Navigation
+  const router = useRouter();
+
   const { mutate, isPending, error } = useMutation({
-    mutationFn: (data: { name: string; rating: number; message: string }) =>
+    mutationFn: (data:TestimonialFormFields) =>
       addTestimonial(supabaseBrowser, data),
 
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['testimonials'] });
-         toast.success('success');
+      router.push('/');
+      toast.success(t('testimonial-sucess'));
     },
 
-    onError: (error: unknown) => {
-      if (error instanceof Error) {
-        console.error(error.message);
-      }
+    onError: () => {
+      toast.error(t('testimonial-error'));
     },
   });
   return {

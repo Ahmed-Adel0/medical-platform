@@ -8,7 +8,7 @@ export const testimonialSchema = (t: Translations) =>
       .min(3, t('validation.username-min-required'))
       .nonempty(t('validation.username-required'))
       .regex(
-        /^[A-Za-z]+(?:\s[A-Za-z]+){0,2}$/,
+        /^[\p{L}]+(?:\s[\p{L}]+){0,2}$/u,
         t('validation.username-regex-required'),
       ),
 

@@ -111,6 +111,9 @@
     "page-form-title": "شاركنا تجربتك",
     "page-form-subtitle": "رأيك يساعدنا على تطوير خدماتنا لتقديم أفضل رعاية ممكنة",
     "form-button": "أكتب مراجعة",
+    "testimonial-empty": "لا توجد أي آراء حتى الآن.",
+    "testimonial-sucess": "تم إرسال رأيك بنجاح.",
+    "testimonial-error": "فشل إرسال رأيك. من فضلك حاول مرة أخرى.",
     "validation": {
       "username-required": "الاسم مطلوب",
       "username-min-required": "يجب أن لا يقل الاسم عن 3 أحرف",
