@@ -116,6 +116,23 @@ function page() {
                                     </FormItem>
                                 )}
                             />
+                            <FormField
+                                control={form.control}
+                                name="confirmPassword"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel className='text-foreground'>{t('confirmPassword')}</FormLabel>
+                                        <FormControl>
+                                            <Input type="password" {...field} placeholder={t('placeholders.confirmPassword')} />
+                                        </FormControl>
+                                        {form.formState.errors.confirmPassword && (
+                                            <p className="text-red-500 text-sm">
+                                                {t(`errors.${form.formState.errors.confirmPassword.message as any}`)}
+                                            </p>
+                                        )}
+                                    </FormItem>
+                                )}
+                            />
 
                             <Button type="submit" className="w-full" disabled={loading}>
                                 {loading ? t('loading') : t('submit')}

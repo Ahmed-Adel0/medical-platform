@@ -29,7 +29,6 @@ function useRegister() {
             })
 
             toast.success('Account created successfully')
-
         } catch (error: any) {
             setState({
                 status: 'error',

@@ -116,22 +116,24 @@
       "fullName": "Full Name",
       "email": "Email",
       "password": "Password",
+      "confirmPassword": "Confirm Password",
       "phone": "Phone Number",
       "submit": "Create Account",
-      "loading": "loading",
       "haveAccount": "Already have an account?",
       "login": "Login",
+      "loading": "Loading",
       "placeholders": {
         "fullName": "Enter your full name",
         "email": "Enter your email",
         "password": "Enter your password",
+        "confirmPassword": "Re-enter your password",
         "phone": "Enter your phone number"
       },
       "errors": {
         "email_error": "Please enter a valid email address",
         "password_error": "Password must be at least 6 characters",
         "fullName_error": "Full name is required",
-        "phone_error": "Please enter a valid phone number"
+        "phone_error": "Phone number is invalid"
       }
     }
   },
