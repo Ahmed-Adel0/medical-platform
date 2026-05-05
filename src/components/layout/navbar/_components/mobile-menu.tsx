@@ -14,6 +14,7 @@ import { LanguageSwitcher } from './language-switcher';
 export function MobileMenu() {
   // Translations
   const t = useTranslations('nav');
+  const tAuth = useTranslations('auth');
 
   // Hooks
   const pathname = usePathname();
@@ -79,8 +80,19 @@ export function MobileMenu() {
               </ul>
             </div>
 
-            <div className='w-full px-6'>
-              <div className='w-full border-t-2 border-border py-3'>
+            <div className='w-full px-6 flex flex-col gap-4 pb-6'>
+              {/* Auth Buttons Section */}
+              <div className="flex flex-col gap-2">
+                <Button asChild variant="outline" className="w-full justify-center" onClick={() => setIsOpen(false)}>
+                  <Link href="/login">{tAuth('login.title')}</Link>
+                </Button>
+                <Button asChild className="w-full justify-center" onClick={() => setIsOpen(false)}>
+                  <Link href="/register">{tAuth('register.title')}</Link>
+                </Button>
+              </div>
+
+              {/* Language Switcher Section */}
+              <div className='w-full border-t border-border pt-4'>
                 <LanguageSwitcher />
               </div>
             </div>
