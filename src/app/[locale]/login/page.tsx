@@ -62,7 +62,11 @@ function LoginPage() {
                                                 {...field}
                                             />
                                         </FormControl>
-                                        <FormMessage />
+                                        {form.formState.errors.email && (
+                                            <p className="text-red-500 text-sm">
+                                                {t(form.formState.errors.email.message as any)}
+                                            </p>
+                                        )}
                                     </FormItem>
                                 )}
                             />
@@ -82,7 +86,11 @@ function LoginPage() {
                                                 {...field}
                                             />
                                         </FormControl>
-                                        <FormMessage />
+                                        {form.formState.errors.password && (
+                                            <p className="text-red-500 text-sm">
+                                                {t(form.formState.errors.password.message as any)}
+                                            </p>
+                                        )}
                                     </FormItem>
                                 )}
                             />
