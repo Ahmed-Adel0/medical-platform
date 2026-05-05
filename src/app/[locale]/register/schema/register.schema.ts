@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const RegisterSchema = z.object({
+export const registerSchema = z.object({
     fullName: z
         .string()
         .min(3, 'Full name must be at least 3 characters')
@@ -27,9 +27,9 @@ export const RegisterSchema = z.object({
         path: ['confirmPassword'],
     })
 
-export type RegisterPayload = z.infer<typeof RegisterSchema>
+export type registerPayload = z.infer<typeof registerSchema>
 
-export const registerDefaultValues: RegisterPayload = {
+export const registerDefaultValues: registerPayload = {
     fullName: '',
     email: '',
     phone: '',
