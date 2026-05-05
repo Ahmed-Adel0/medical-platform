@@ -17,7 +17,6 @@ import {
 } from '@/lib/schema/testimonial.shema';
 import { Textarea } from '@/components/ui/textarea';
 import { InteractiveRating } from './InteractiveRating';
-import { Button } from '@/components/ui/button';
 import { useAddTestimonial } from '../_hook/use-add-testimonial';
 import SubmitButton from './submit-button';
 export default function TestimonialForm() {
@@ -60,7 +59,7 @@ export default function TestimonialForm() {
     <section className="h-150 rounded-xl bg-white p-12 shadow-2xl">
       {/* Title */}
       <h1 className="mb-4 text-3xl font-semibold">{t('form-title')}</h1>
-
+      {/* Form */}
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}

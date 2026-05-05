@@ -1,6 +1,5 @@
 import { HandHeart, Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import React from 'react';
 import TestimonialFeatureItem from './testimonial-feature-item';
 import Image from 'next/image';
 

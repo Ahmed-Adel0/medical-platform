@@ -106,6 +106,12 @@
     "name-placeholder": "Enter your name",
     "review": "feedback",
     "review-placeholder": "Enter your detailed feedback",
+    "page-title": "Real Experiences",
+    "page-subtitle": "Our Patients' Trust Is Our Priority",
+    "page-description": "We are proud to provide outstanding healthcare that leaves a positive impact on our patients' lives. Here's what those who trusted MedTrust have to say.",
+    "page-form-title": "Share Your Experience",
+    "page-form-subtitle": "Your feedback helps us improve our services to deliver the best possible care",
+    "form-button": "Write a Review",
     "validation": {
       "username-required": "Name is required",
       "username-min-required": "Name must be at least 3 characters",
