@@ -1,23 +1,33 @@
+'use client'
 import { useTranslations } from 'next-intl'
-import React from 'react'
-import { useForm } from 'react-hook-form'
 import { registerDefaultValues, registerPayload, registerSchema } from './schema/register.schema'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { useForm } from 'react-hook-form'
+import Or from '@/components/shared/auth/Or'
+import GoogleBtn from '@/components/shared/auth/GoogleBtn'
+import useRegister from './hooks/useRegister'
 
 function page() {
     const t = useTranslations('auth.register')
-
+    const { signUpWithPassword, signUpWithProvider, isLoading } = useRegister()
     const form = useForm<registerPayload>({
         resolver: zodResolver(registerSchema),
         defaultValues: registerDefaultValues,
     })
 
+    const loading = form.formState.isSubmitting || isLoading
+
     const onSubmit = async (data: registerPayload) => {
+        signUpWithPassword(data)
         console.log(data)
     }
+
+    const handleGoogleLogin = () => {
+        signUpWithProvider('google')
+    };
 
     return (
         <main className='flex justify-center items-center min-h-screen sm:px-0 px-6'>
@@ -28,21 +38,37 @@ function page() {
                     {/* body of form */}
                     <Form {...form}>
                         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                            <div className='grid grid-cols-2 gap-2'>
+                                {/* FullName */}
+                                <FormField
+                                    control={form.control}
+                                    name="fullName"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>{t('username')}</FormLabel>
+                                            <FormControl>
+                                                <Input {...field} placeholder={t('username')} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
 
-                            {/* FullName */}
-                            <FormField
-                                control={form.control}
-                                name="fullName"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>{t('username')}</FormLabel>
-                                        <FormControl>
-                                            <Input {...field} placeholder={t('username')} />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
+                                {/* Email */}
+                                <FormField
+                                    control={form.control}
+                                    name="phone"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>{t('phone')}</FormLabel>
+                                            <FormControl>
+                                                <Input {...field} placeholder={t('phone')} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                            </div>
 
                             {/* Email */}
                             <FormField
@@ -77,6 +103,10 @@ function page() {
                             <Button type="submit" className="w-full">
                                 {t('submit')}
                             </Button>
+
+                            <Or />
+
+                            <GoogleBtn disabled={loading} onClick={handleGoogleLogin} />
                         </form>
                     </Form>
                 </div>

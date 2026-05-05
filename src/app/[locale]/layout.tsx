@@ -45,7 +45,6 @@ export default async function RootLayout({ children, params }: LayoutProps) {
   // Enable static rendering
   setRequestLocale(locale);
 
-
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body
