@@ -36,7 +36,7 @@ function LoginPage() {
     };
 
     return (
-        <main className='flex justify-center items-center min-h-screen sm:px-0 px-6'>
+        <main className='flex justify-center items-center min-h-[calc(100vh-64.8px)] sm:px-0 px-6'>
             <section className="w-full max-w-sm mx-auto flex flex-col justify-center">
                 <div className="space-y-5">
                     <h1 className="text-center text-2xl font-semibold">{t('title')}</h1>
