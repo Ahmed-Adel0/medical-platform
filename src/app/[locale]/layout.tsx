@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-
+import '@/app/globals.css';
 import Providers from '@/components/providers';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -16,7 +16,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({}: Omit<
+export async function generateMetadata({ }: Omit<
   LayoutProps,
   'children'
 >): Promise<Metadata> {
