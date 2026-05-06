@@ -1,5 +1,5 @@
 {
-  "Common": {
+  "common": {
     "title": "Medical Websites"
   },
   "faq": {
@@ -122,5 +122,40 @@
       "rating-required": "Rating is required",
       "message-required": "Feedback message is required"
     }
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Login",
+      "google": "Sign in with Google",
+      "noAccount": "Don't have an account?",
+      "signup": "Sign up",
+      "placeholders": {
+        "email": "Enter your email",
+        "password": "Enter your password"
+      },
+      "or": "or",
+      "status": {
+        "loading": "Loading..."
+      }
+    },
+    "register": {
+      "title": "Create Account",
+      "username": "Username",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create Account",
+      "haveAccount": "Already have an account?",
+      "login": "Login"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "faq": "FAQ",
+    "contact": "Contact"
   }
 }

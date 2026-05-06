@@ -13,7 +13,7 @@ export default function TestimonialFeatureItem({
 }: Props) {
   return (
     <div className="flex items-center gap-4 px-4 pt-4">
-      <div className="flex size-12 items-center justify-center rounded-xl bg-[#80c6f9] ">
+      <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#80c6f9] ">
         {icon}
       </div>
 

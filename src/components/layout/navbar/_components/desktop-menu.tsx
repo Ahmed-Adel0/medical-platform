@@ -1,0 +1,36 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { Link, usePathname } from '@/i18n/navigation';
+import { NAVIGATION_LINKS } from '@/lib/constants/navigation.constant';
+import { cn } from '@/lib/utils';
+
+export function DesktopMenu() {
+  // Translations
+  const t = useTranslations('nav');
+
+  // Hooks
+  const pathname = usePathname();
+
+  return (
+    <ul className="hidden md:flex items-center gap-6">
+      {NAVIGATION_LINKS.map((link) => {
+        const isActive = pathname === link.pathname;
+
+        return (
+          <li key={link.pathname}>
+            <Link
+              href={link.pathname}
+              className={cn(
+                'text-sm font-medium transition-colors hover:text-primary',
+                isActive ? 'text-primary' : 'text-muted-foreground'
+              )}
+            >
+              {t(link.labelKey)}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
