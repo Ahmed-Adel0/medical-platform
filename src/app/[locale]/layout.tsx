@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 
 import Providers from '@/components/providers';
-import {
-  getTranslations,
-  setRequestLocale,
-} from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/navigation';
 import Navbar from '@/components/layout/navbar/navbar';
@@ -18,11 +15,12 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: Omit<LayoutProps, 'children'>): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'common' });
+export async function generateMetadata({}: Omit<
+  LayoutProps,
+  'children'
+>): Promise<Metadata> {
+  const t = await getTranslations('common');
+
   return {
     title: t('title'),
     alternates: {
