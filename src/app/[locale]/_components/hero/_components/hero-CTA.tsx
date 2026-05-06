@@ -32,19 +32,19 @@ export default function HeroCTA({ primary, secondary }: Props) {
             variants={ctaVariants}
             initial="hidden"
             animate="visible"
-            onMouseMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                x.set(e.clientX - rect.left - rect.width / 2);
-                y.set(e.clientY - rect.top - rect.height / 2);
-            }}
-            onMouseLeave={() => {
-                x.set(0);
-                y.set(0);
-            }}
             className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto items-center lg:items-start"
             style={{ perspective: 1000 }}
         >
             <motion.button
+                onMouseMove={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    x.set(e.clientX - rect.left - rect.width / 2);
+                    y.set(e.clientY - rect.top - rect.height / 2);
+                }}
+                onMouseLeave={() => {
+                    x.set(0);
+                    y.set(0);
+                }}
                 style={{ rotateX, rotateY }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
