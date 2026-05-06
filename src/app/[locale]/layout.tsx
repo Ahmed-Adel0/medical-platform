@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/navigation';
 import Navbar from '@/components/layout/navbar/navbar';
+import Footer from '@/components/layout/footer/footer';
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -46,11 +47,12 @@ export default async function RootLayout({ children, params }: LayoutProps) {
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body
-        className={`antialiased [@media(min-width:1920px)]:container [@media(min-width:1920px)]:mx-auto`}
+        className={`antialiased flex flex-col min-h-screen [@media(min-width:1920px)]:container [@media(min-width:1920px)]:mx-auto`}
       >
         <Providers locale={locale}>
           <Navbar />
           <main className="flex-1">{children}</main>
+          <Footer />
         </Providers>
       </body>
     </html>
