@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input';
 import {
   TestimonialFormFields,
   testimonialSchema,
-} from '@/lib/schema/testimonial.shema';
+} from '@/lib/schema/testimonial.schema';
 import { Textarea } from '@/components/ui/textarea';
 import { InteractiveRating } from './InteractiveRating';
 import { useAddTestimonial } from '../_hook/use-add-testimonial';

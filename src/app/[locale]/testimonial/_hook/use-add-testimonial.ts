@@ -3,7 +3,7 @@
 import { useRouter } from '@/i18n/navigation';
 import { addTestimonial } from '@/lib/actions/add-testimonial.action';
 import { supabaseBrowser } from '@/lib/api/client';
-import { TestimonialFormFields } from '@/lib/schema/testimonial.shema';
+import { TestimonialFormFields } from '@/lib/schema/testimonial.schema';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
@@ -19,7 +19,7 @@ export const useAddTestimonial = () => {
   const router = useRouter();
 
   const { mutate, isPending, error } = useMutation({
-    mutationFn: (data:TestimonialFormFields) =>
+    mutationFn: (data: TestimonialFormFields) =>
       addTestimonial(supabaseBrowser, data),
 
     onSuccess: () => {
