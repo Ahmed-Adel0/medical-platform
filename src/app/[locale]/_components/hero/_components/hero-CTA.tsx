@@ -1,63 +1,68 @@
-'use client'
+"use client";
 
-import { motion, useMotionValue, useTransform } from 'framer-motion'
-import { Button } from '@/components/ui/button'
-import { ArrowRight } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { Link } from "@/i18n/navigation";
+import { motion, useMotionValue, useSpring, useTransform, Variants } from "framer-motion";
 
-function CTA() {
-    const t = useTranslations('hero')
+interface Props {
+    primary: string;
+    secondary: string;
+}
 
-    const x = useMotionValue(0)
-    const y = useMotionValue(0)
-
-    const rotateX = useTransform(y, [-50, 50], [10, -10])
-    const rotateY = useTransform(x, [-50, 50], [-10, 10])
-
-    const handleMouseMove = (e: React.MouseEvent) => {
-        const rect = (e.currentTarget as HTMLDivElement).getBoundingClientRect()
-
-        const xPos = e.clientX - rect.left - rect.width / 2
-        const yPos = e.clientY - rect.top - rect.height / 2
-
-        x.set(xPos)
-        y.set(yPos)
+const ctaVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.3 }
     }
+};
 
-    const handleMouseLeave = () => {
-        x.set(0)
-        y.set(0)
-    }
+export default function HeroCTA({ primary, secondary }: Props) {
+    const x = useMotionValue(0);
+    const y = useMotionValue(0);
+
+    const mouseX = useSpring(x, { stiffness: 150, damping: 15 });
+    const mouseY = useSpring(y, { stiffness: 150, damping: 15 });
+
+    const rotateX = useTransform(mouseY, [-100, 100], [15, -15]);
+    const rotateY = useTransform(mouseX, [-100, 100], [-15, 15]);
 
     return (
         <motion.div
-            style={{
-                rotateX,
-                rotateY,
-                transformPerspective: 800,
-                transformStyle: 'preserve-3d'
+            variants={ctaVariants}
+            initial="hidden"
+            animate="visible"
+            onMouseMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                x.set(e.clientX - rect.left - rect.width / 2);
+                y.set(e.clientY - rect.top - rect.height / 2);
             }}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            className="inline-block"
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-                duration: 0.5,
-                ease: 'easeOut',
-                delay: 0.4
+            onMouseLeave={() => {
+                x.set(0);
+                y.set(0);
             }}
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto items-center lg:items-start"
+            style={{ perspective: 1000 }}
         >
-            <Button
-                size='lg'
-                className='group rounded-2xl px-6 py-6 text-base font-semibold shadow-lg transition-all hover:scale-[1.03] hover:shadow-xl'
+            <motion.button
+                style={{ rotateX, rotateY }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 text-sm sm:text-base bg-sidebar-primary text-white rounded-2xl font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
             >
-                {t('button')}
+                {primary}
+            </motion.button>
 
-                <ArrowRight className='transition-transform duration-300 group-hover:translate-x-1' />
-            </Button>
+            <Link href='/services' className="w-full sm:w-auto">
+                <motion.button
+                    style={{ rotateX, rotateY }}
+                    whileHover={{ scale: 1.05, backgroundColor: "rgba(0,0,0,0.02)" }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 text-sm sm:text-base bg-transparent text-foreground border-2 border-border rounded-2xl font-bold transition-all"
+                >
+                    {secondary}
+                </motion.button>
+            </Link>
         </motion.div>
-    )
+    );
 }
-
-export default CTA
