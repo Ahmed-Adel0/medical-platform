@@ -11,8 +11,8 @@ function CTA() {
     const x = useMotionValue(0)
     const y = useMotionValue(0)
 
-    const rotateX = useTransform(y, [-50, 50], [8, -8])
-    const rotateY = useTransform(x, [-50, 50], [-8, 8])
+    const rotateX = useTransform(y, [-50, 50], [10, -10])
+    const rotateY = useTransform(x, [-50, 50], [-10, 10])
 
     const handleMouseMove = (e: React.MouseEvent) => {
         const rect = (e.currentTarget as HTMLDivElement).getBoundingClientRect()
@@ -34,7 +34,8 @@ function CTA() {
             style={{
                 rotateX,
                 rotateY,
-                transformPerspective: 600
+                transformPerspective: 800,
+                transformStyle: 'preserve-3d'
             }}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
@@ -44,18 +45,16 @@ function CTA() {
             transition={{
                 duration: 0.5,
                 ease: 'easeOut',
-                delay: 0.2
+                delay: 0.4
             }}
         >
             <Button
                 size='lg'
-                className='group rounded-2xl px-5 py-6 text-base font-semibold shadow-lg transition-all hover:scale-[1.02] hover:shadow-xl'
+                className='group rounded-2xl px-6 py-6 text-base font-semibold shadow-lg transition-all hover:scale-[1.03] hover:shadow-xl'
             >
                 {t('button')}
 
-                <ArrowRight
-                    className='transition-transform duration-300 group-hover:translate-x-1'
-                />
+                <ArrowRight className='transition-transform duration-300 group-hover:translate-x-1' />
             </Button>
         </motion.div>
     )

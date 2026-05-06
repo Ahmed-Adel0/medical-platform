@@ -1,31 +1,52 @@
 'use client'
-import { motion } from 'framer-motion'
+
+import { motion, Variants } from 'framer-motion'
 import { useTranslations } from 'next-intl'
+
+const container: Variants = {
+    hidden: {},
+    show: {
+        transition: {
+            staggerChildren: 0.15,
+            delayChildren: 0.1
+        }
+    }
+}
+
+const item: Variants = {
+    hidden: { opacity: 0, y: 18, filter: 'blur(6px)' },
+    show: {
+        opacity: 1,
+        y: 0,
+        filter: 'blur(0px)',
+        transition: {
+            duration: 0.7,
+            ease: 'easeInOut'
+        }
+    }
+}
 
 function HeroTitle() {
     const t = useTranslations('hero')
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-                duration: 0.6,
-                ease: 'easeOut'
-            }}
-            className='text-start'
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className='text-start space-y-2'
         >
-            <span className='text-primary font-medium'>
-                {t("title")}
-            </span>
+            <motion.span variants={item} className='text-primary font-medium block'>
+                {t('title')}
+            </motion.span>
 
-            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight'>
-                {t("name")}
-            </h1>
+            <motion.h1 variants={item} className='text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight'>
+                {t('name')}
+            </motion.h1>
 
-            <p className='text-muted-foreground text-base sm:text-lg max-w-xl'>
-                {t("description")}
-            </p>
+            <motion.p variants={item} className='text-muted-foreground text-base sm:text-lg max-w-xl'>
+                {t('description')}
+            </motion.p>
         </motion.div>
     )
 }
