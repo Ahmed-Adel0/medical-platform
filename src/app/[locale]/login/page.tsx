@@ -1,13 +1,13 @@
 'use client'
-import { LoginPayload, LoginSchema } from './schema'
+import { LoginPayload, LoginSchema } from './schemas/login.schema'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
 import useLogin from './hooks/useLogin'
-import GoogleBtn from './_components/GoogleBtn'
-import Or from './_components/Or'
+import GoogleBtn from '../../../components/shared/auth/GoogleBtn'
+import Or from '../../../components/shared/auth/Or'
 import { FormControl, FormField, FormItem, FormLabel, FormMessage, Form } from '@/components/ui/form'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
@@ -36,7 +36,7 @@ function LoginPage() {
     };
 
     return (
-        <main className='flex justify-center items-center min-h-screen sm:px-0 px-6'>
+        <main className='flex justify-center items-center min-h-[calc(100vh-64.8px)] sm:px-0 px-6'>
             <section className="w-full max-w-sm mx-auto flex flex-col justify-center">
                 <div className="space-y-5">
                     <h1 className="text-center text-2xl font-semibold">{t('title')}</h1>
@@ -62,7 +62,11 @@ function LoginPage() {
                                                 {...field}
                                             />
                                         </FormControl>
-                                        <FormMessage />
+                                        {form.formState.errors.email && (
+                                            <p className="text-red-500 text-sm">
+                                                {t(form.formState.errors.email.message as any)}
+                                            </p>
+                                        )}
                                     </FormItem>
                                 )}
                             />
@@ -82,7 +86,11 @@ function LoginPage() {
                                                 {...field}
                                             />
                                         </FormControl>
-                                        <FormMessage />
+                                        {form.formState.errors.password && (
+                                            <p className="text-red-500 text-sm">
+                                                {t(form.formState.errors.password.message as any)}
+                                            </p>
+                                        )}
                                     </FormItem>
                                 )}
                             />

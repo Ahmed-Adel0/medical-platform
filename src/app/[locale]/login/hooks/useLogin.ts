@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import { AuthState } from '../types'
-import { LoginPayload } from '../schema'
+import { LoginPayload } from '../schemas/login.schema'
+import { toast } from 'sonner'
 
 
 function useLogin() {
@@ -39,6 +40,7 @@ function useLogin() {
                 status: 'success',
                 message: 'Authentication successful',
             })
+            toast.success('Logged In')
         } catch (error) {
             const err =
                 error instanceof Error

@@ -1,14 +1,5 @@
-import { z } from 'zod'
+import z from "zod"
 
-export const LoginSchema = z.object({
-    email: z.string().email(),
-    password: z.string().min(6),
-})
-
-export type LoginPayload = z.infer<typeof LoginSchema>
-
-
-//-> will move latter
 export const UserSchema = z.object({
     id: z.string(),
     username: z.string(),
@@ -44,4 +35,5 @@ export const UserSchema = z.object({
     createdAt: z.string(),
     updatedAt: z.string(),
 })
+
 export type User = z.infer<typeof UserSchema>

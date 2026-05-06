@@ -129,7 +129,7 @@
       "email": "Email",
       "password": "Password",
       "submit": "Login",
-      "google": "Sign in with Google",
+      "google": "Continue with Google",
       "noAccount": "Don't have an account?",
       "signup": "Sign up",
       "placeholders": {
@@ -139,16 +139,37 @@
       "or": "or",
       "status": {
         "loading": "Loading..."
+      },
+      "errors": {
+        "email_error": "Please enter a valid email address",
+        "password_error": "Password must be at least 6 characters"
       }
     },
     "register": {
       "title": "Create Account",
-      "username": "Username",
+      "fullName": "Full Name",
       "email": "Email",
       "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "phone": "Phone Number",
       "submit": "Create Account",
       "haveAccount": "Already have an account?",
-      "login": "Login"
+      "login": "Login",
+      "loading": "Loading",
+      "placeholders": {
+        "fullName": "Enter your full name",
+        "email": "Enter your email",
+        "password": "Enter your password",
+        "confirmPassword": "Re-enter your password",
+        "phone": "Enter your phone number"
+      },
+      "errors": {
+        "email_error": "Please enter a valid email address",
+        "password_error": "Password must be at least 6 characters",
+        "confirmPassword_error": "Passwords do not match",
+        "fullName_error": "Full name is required",
+        "phone_error": "Phone number is invalid"
+      }
     }
   },
   "nav": {

@@ -1,4 +1,4 @@
-import { User } from "./schema";
+import { User } from "./schemas/login.schema";
 
 export const initialUserState: User = {
     id: "",
