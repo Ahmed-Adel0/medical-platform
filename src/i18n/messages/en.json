@@ -2,6 +2,12 @@
   "common": {
     "title": "Medical Websites"
   },
+  "hero": {
+    "name": "Dr. Ali Hamed",
+    "button": "Book now",
+    "title": "Professional Medical Care",
+    "description": "Specializing in providing modern medical care with expertise and full attention to patient comfort."
+  },
   "faq": {
     "hero": {
       "badge": "Help Center",

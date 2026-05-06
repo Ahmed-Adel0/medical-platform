@@ -1,10 +1,10 @@
 import { useTranslations } from 'next-intl';
+import Hero from './_components/hero/Hero';
 
 export default function Home() {
-  const t = useTranslations('common');
   return (
     <div>
-      <h1>{t('title')}</h1>
+      <Hero />
     </div>
   );
 }
