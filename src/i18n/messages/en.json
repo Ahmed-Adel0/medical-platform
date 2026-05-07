@@ -187,5 +187,31 @@
     "services": "Services",
     "faq": "FAQ",
     "contact": "Contact"
+  },
+  "footer": {
+    "brand": {
+      "name": "Medical",
+      "tagline": "Providing trusted, patient-centered healthcare with compassion and excellence since 2010."
+    },
+    "links": {
+      "quickLinksTitle": "Quick Links",
+      "legalTitle": "Legal",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "cookies": "Cookie Policy"
+    },
+    "contact": {
+      "title": "Contact Us",
+      "phone": "+966 50 123 4567",
+      "email": "info@medical.com",
+      "address": "123 Medical Street, Riyadh, KSA",
+      "hours": "Sat – Thu: 8 AM – 9 PM"
+    },
+    "social": {
+      "followUs": "Follow us on social media"
+    },
+    "bottom": {
+      "copyright": "© {year} Medical Platform. All rights reserved."
+    }
   }
 }
