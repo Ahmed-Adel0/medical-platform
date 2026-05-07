@@ -83,10 +83,13 @@ export function MobileMenu() {
             <div className='w-full px-6 flex flex-col gap-4 pb-6'>
               {/* Auth Buttons Section */}
               <div className="flex flex-col gap-2">
-                <Button asChild variant="outline" className="w-full justify-center" onClick={() => setIsOpen(false)}>
+                <Button asChild variant="outline" className="w-full justify-center rounded" onClick={() => setIsOpen(false)}>
                   <Link href="/login">{tAuth('login.title')}</Link>
                 </Button>
-                <Button asChild className="w-full justify-center" onClick={() => setIsOpen(false)}>
+                <Button
+                  onClick={() => setIsOpen(false)}
+                  className="w-full sm:w-auto px-6 py-2 text-sm sm:text-base bg-gradient-to-tl from-[#0449d2] to-[#71eaff] text-white rounded font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
+                >
                   <Link href="/register">{tAuth('register.title')}</Link>
                 </Button>
               </div>

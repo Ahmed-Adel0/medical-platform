@@ -1,5 +1,4 @@
 "use client";
-
 import { motion } from "framer-motion";
 import Image from "next/image";
 
@@ -9,10 +8,10 @@ export default function HeroImg({ src }: { src: string }) {
             initial={{ opacity: 0, scale: 0.99 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="relative w-full aspect-[4/5] max-w-[350px] sm:max-w-[450px] mx-auto group"
+            className="relative w-full aspect-[4/5] max-w-[350px] sm:max-w-[450px] mx-auto group z-20"
         >
             <div className="absolute inset-0 bg-blue-600/20 rounded-[2rem] sm:rounded-[3rem] blur-3xl group-hover:bg-blue-600/30 transition-colors duration-700" />
-            <div className="relative h-full w-full rounded-[1.75rem] sm:rounded-[2.5rem] overflow-hidden border-[8px] sm:border-[12px] border-white dark:border-zinc-900 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.2)]">
+            <div className="relative h-full w-full rounded-[1.75rem] sm:rounded-[2.5rem]">
                 <Image
                     src={src}
                     alt="Hero Doctor Image"
@@ -26,7 +25,6 @@ export default function HeroImg({ src }: { src: string }) {
                         target.style.backgroundColor = '#f1f5f9';
                     }}
                 />
-                <div className="absolute inset-0 bg-black/20" />
             </div>
         </motion.div>
     );
