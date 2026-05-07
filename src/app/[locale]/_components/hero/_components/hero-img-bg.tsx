@@ -1,5 +1,4 @@
 import { BriefcaseMedical, HeartPulse, Stethoscope } from 'lucide-react'
-import React from 'react'
 
 function HeroImgBg() {
     return (
@@ -13,7 +12,6 @@ function HeroImgBg() {
                     <div className="bg-white/90 w-30 h-20 rounded-full" />
                 </div>
             </div>
-
             {/* items */}
             <div className=' w-full h-full justify-center items-center relative'>
                 {/* Hear */}

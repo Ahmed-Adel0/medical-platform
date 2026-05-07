@@ -28,9 +28,11 @@ export default function Navbar() {
               <Button asChild variant="ghost">
                 <Link href="/login">{t('login.title')}</Link>
               </Button>
-              <Button asChild>
+              <button
+                className="w-full sm:w-auto px-6 py-2 text-sm sm:text-base bg-gradient-to-tl from-[#0449d2] to-[#71eaff] text-white rounded font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
+              >
                 <Link href="/register">{t('register.title')}</Link>
-              </Button>
+              </button>
             </div>
           </div>
           <MobileMenu />

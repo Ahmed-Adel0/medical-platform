@@ -1,5 +1,4 @@
 "use client";
-
 import { useTranslations } from "next-intl";
 import HeroTitle from "./_components/hero-title";
 import HeroCTA from "./_components/hero-CTA";
