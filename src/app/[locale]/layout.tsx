@@ -15,7 +15,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({}: Omit<
+export async function generateMetadata({ }: Omit<
   LayoutProps,
   'children'
 >): Promise<Metadata> {

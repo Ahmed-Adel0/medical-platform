@@ -22,10 +22,8 @@ import SubmitButton from './submit-button';
 export default function TestimonialForm() {
   // Translation
   const t = useTranslations('testimonials');
-
   // Hook
   const { addreview, error, isPending } = useAddTestimonial();
-
   // Form & Validation
   const form = useForm<TestimonialFormFields>({
     mode: 'all',

@@ -48,7 +48,7 @@ export default function HeroCTA({ primary, secondary }: Props) {
                 style={{ rotateX, rotateY }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 text-sm sm:text-base bg-sidebar-primary text-white rounded-2xl font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
+                className="w-full sm:w-auto px-6 sm:px-20 py-3 sm:py-4 text-sm sm:text-base bg-gradient-to-tl from-[#0449d2] to-[#71eaff] text-white rounded font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
             >
                 {primary}
             </motion.button>
@@ -56,9 +56,8 @@ export default function HeroCTA({ primary, secondary }: Props) {
             <Link href='/services' className="w-full sm:w-auto">
                 <motion.button
                     style={{ rotateX, rotateY }}
-                    whileHover={{ scale: 1.05, backgroundColor: "rgba(0,0,0,0.02)" }}
                     whileTap={{ scale: 0.95 }}
-                    className="w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 text-sm sm:text-base bg-transparent text-foreground border-2 border-border rounded-2xl font-bold transition-all"
+                    className="w-full sm:w-auto px-6 sm:px-20 py-3 sm:py-4 text-sm sm:text-base hover:scale-102 transition-all duration-300 bg-transparent text-white border-2 border-white rounded font-bold transition-all"
                 >
                     {secondary}
                 </motion.button>

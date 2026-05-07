@@ -46,19 +46,19 @@ export default function HeroTitle({ title, name, description }: Props) {
         >
             <motion.span
                 variants={itemVariants}
-                className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] text-blue-600 dark:text-blue-400 uppercase bg-blue-500/5 border border-blue-500/10 rounded-full"
+                className="inline-block mb-2 text-md font-bold tracking-[0.01em] uppercase text-sidebar-primary"
             >
                 {title}
             </motion.span>
             <motion.h1
                 variants={itemVariants}
-                className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-zinc-900 dark:text-white tracking-tight leading-[1.05] mb-6"
+                className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.05] mb-6"
             >
                 {name}
             </motion.h1>
             <motion.p
                 variants={itemVariants}
-                className="text-lg md:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium"
+                className="text-lg md:text-xl text-zinc-200 leading-relaxed font-medium"
             >
                 {description}
             </motion.p>

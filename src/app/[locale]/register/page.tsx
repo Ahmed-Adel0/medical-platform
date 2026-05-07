@@ -1,16 +1,13 @@
 'use client'
-
 import { useTranslations } from 'next-intl'
 import {
     registerDefaultValues,
     registerPayload,
     registerSchema
 } from './schema/register.schema'
-
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { Button } from '@/components/ui/button'
-
 import Or from '@/components/shared/auth/Or'
 import GoogleBtn from '@/components/shared/auth/GoogleBtn'
 import useRegister from './hooks/useRegister'
@@ -21,28 +18,22 @@ import { Form } from '@/components/ui/form'
 
 function RegisterPage() {
     const t = useTranslations('auth.register')
-
     const {
         signUpWithPassword,
         signUpWithProvider,
         isLoading
     } = useRegister()
-
     const form = useForm<registerPayload>({
         resolver: zodResolver(registerSchema),
         defaultValues: registerDefaultValues,
     })
-
     const loading = form.formState.isSubmitting || isLoading
-
     const onSubmit = async (data: registerPayload) => {
         await signUpWithPassword(data)
     }
-
     const handleGoogleRegister = () => {
         signUpWithProvider('google')
     }
-
     const getError = (error?: string) => {
         if (!error) return ''
         return t(`errors.${error}` as any)
