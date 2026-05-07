@@ -2,6 +2,15 @@
   "common": {
     "title": "Medical Websites"
   },
+  "hero": {
+    "name": "Dr. Ali Hamed",
+    "title": "Professional Medical Care",
+    "description": "Specializing in providing modern medical care with expertise and full attention to patient comfort.",
+    "cta": {
+      "primary": "Book now",
+      "secondary": "services"
+    }
+  },
   "faq": {
     "hero": {
       "badge": "Help Center",

@@ -6,7 +6,7 @@ import { heroContainer, heroDivider, heroFadeUp, heroIcon } from '@/lib/animatio
 
 
 export default function FAQHero() {
-    // Translations
+  // Translations
   const t = useTranslations('faq.hero');
 
   return (

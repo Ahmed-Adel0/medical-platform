@@ -4,7 +4,6 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-
 import useLogin from './hooks/useLogin'
 import GoogleBtn from '../../../components/shared/auth/GoogleBtn'
 import Or from '../../../components/shared/auth/Or'
@@ -20,7 +19,6 @@ function LoginPage() {
             password: ""
         }
     })
-
     const { signInWithPassword, signInWithProvider, state, isLoading } = useLogin()
     const loading = form.formState.isSubmitting || isLoading
 
@@ -44,7 +42,6 @@ function LoginPage() {
                     {state.status === 'error' && state.message && (
                         <p className="text-red-500 text-sm text-center">{state.message}</p>
                     )}
-
                     <Form {...form}>
                         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
 
