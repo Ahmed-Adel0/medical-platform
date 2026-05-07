@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 
 export function FooterContact() {
@@ -43,13 +44,13 @@ export function FooterContact() {
       <ul className="space-y-3">
         {contactItems.map(({ icon: Icon, label, href }) => (
           <li key={label}>
-            <a
+            <Link
               href={href}
               className="group flex items-start gap-3 text-sm text-muted-foreground transition-colors hover:text-sidebar-primary"
             >
               <Icon className="mt-0.5 h-4 w-4 shrink-0 text-sidebar-primary" />
               <span>{label}</span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

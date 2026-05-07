@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 
 import { 
@@ -32,16 +33,16 @@ export function FooterSocial() {
     >
       <span className="sr-only">{t('followUs')}</span>
       {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
-        <a
+        <Link
           key={label}
-          href={href}
+          href={href as '#'}
           aria-label={label}
           target="_blank"
           rel="noopener noreferrer"
           className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground transition-all duration-200 hover:border-sidebar-primary hover:bg-sidebar-primary hover:text-white hover:scale-110"
         >
           <Icon />
-        </a>
+        </Link>
       ))}
     </motion.div>
   );
