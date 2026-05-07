@@ -2,9 +2,9 @@ import { SupabaseClient } from '@supabase/supabase-js';
 import {
   AddTestimonialPayload,
   Testimonial,
-} from '../types/testimonials/testimonials';
+} from '@/lib/types/testimonials/testimonials';
 
-export const addTestimonial = async (
+export const addTestimonialAction = async (
   client: SupabaseClient,
   payload: AddTestimonialPayload,
 ): Promise<Testimonial> => {

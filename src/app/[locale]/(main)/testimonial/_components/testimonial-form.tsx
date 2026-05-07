@@ -14,11 +14,11 @@ import { Input } from '@/components/ui/input';
 import {
   TestimonialFormFields,
   testimonialSchema,
-} from '@/lib/schema/testimonial.schema';
+} from '@/lib/schema/testimonials/testimonial.schema';
 import { Textarea } from '@/components/ui/textarea';
-import { InteractiveRating } from './InteractiveRating';
-import { useAddTestimonial } from '../_hook/use-add-testimonial';
-import SubmitButton from './submit-button';
+import { InteractiveRating } from '@/components/shared/interactive-rating';
+import { useAddTestimonial } from '@/lib/hooks/testimonials';
+import SubmitButton from '@/components/shared/submit-button';
 export default function TestimonialForm() {
   // Translation
   const t = useTranslations('testimonials');
