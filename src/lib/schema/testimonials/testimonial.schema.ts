@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Translations } from '../types/global';
+import { Translations } from '@/lib/types/global';
 
 export const testimonialSchema = (t: Translations) =>
   z.object({

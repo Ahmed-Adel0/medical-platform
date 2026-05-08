@@ -1,10 +1,11 @@
-import { useTranslations } from 'next-intl';
 import Hero from './_components/hero/Hero';
+import { Testimonials } from './_components/testimonials';
 
 export default function Home() {
   return (
-    <div>
+    <main>
       <Hero />
-    </div>
+      <Testimonials />
+    </main>
   );
 }

@@ -1,9 +1,9 @@
 'use client';
 
 import { useRouter } from '@/i18n/navigation';
-import { addTestimonial } from '@/lib/actions/add-testimonial.action';
+import { addTestimonialAction } from '@/lib/actions/testimonials';
 import { supabaseBrowser } from '@/lib/api/client';
-import { TestimonialFormFields } from '@/lib/schema/testimonial.schema';
+import { TestimonialFormFields } from '@/lib/schema/testimonials/testimonial.schema';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
@@ -20,7 +20,7 @@ export const useAddTestimonial = () => {
 
   const { mutate, isPending, error } = useMutation({
     mutationFn: (data: TestimonialFormFields) =>
-      addTestimonial(supabaseBrowser, data),
+      addTestimonialAction(supabaseBrowser, data),
 
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['testimonials'] });

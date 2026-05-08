@@ -1,8 +1,8 @@
 import { SupabaseClient } from '@supabase/supabase-js';
 import { ApiResult, Testimonial } from '@/lib/types/testimonials/testimonials';
-import { fetchTestimonialsService } from '@/lib/services/fetch-all-testimonials.service';
+import { fetchTestimonialsService } from '@/lib/services/testimonials';
 
-export const getTestimonials = async (
+export const useGetTestimonials = async (
   client: SupabaseClient,
 ): Promise<ApiResult<Testimonial[]>> => {
   try {
