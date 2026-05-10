@@ -99,6 +99,7 @@
     }
   },
   "testimonials": {
+    "section-badge": "Patient Stories",
     "title": "Your feedback matters to us",
     "text": "Share your experience with MedTrust",
     "description": "At MedTrust, we believe your feedback is the cornerstone of improving the quality of our healthcare services. Share your story and help us serve you better.",
@@ -181,9 +182,20 @@
       }
     }
   },
+  "about": {
+    "page-title": "About Us",
+    "page-subtitle": "Learn more about our vision, mission, and the medical team.",
+    "intro-title": "Who We Are",
+    "intro-text": "We are a leading healthcare provider dedicated to delivering premium, evidence-based medical care. Our facility is equipped with state-of-the-art technology, and our team is committed to your health and well-being from diagnosis to recovery.",
+    "team-title": "Our Medical Team",
+    "team-subtitle": "Meet the experts behind our exceptional care.",
+    "read-more": "Read Full Profile",
+    "single-doctor-title": "About the Doctor",
+    "single-doctor-subtitle": "Discover the medical expertise and qualifications ensuring your best healthcare."
+  },
   "nav": {
     "home": "Home",
-    "about": "About",
+    "about": "About Doctor",
     "services": "Services",
     "faq": "FAQ",
     "contact": "Contact"
@@ -213,5 +225,30 @@
     "bottom": {
       "copyright": "© {year} Medical Platform. All rights reserved."
     }
+  },
+  "doctor": {
+    "section-badge": "Meet Your Doctor",
+    "section-title": "Expert Care You Can Trust",
+    "section-subtitle": "Led by a board-certified specialist committed to your recovery and wellbeing.",
+    "name": "Dr. Ali Hamed",
+    "specialty": "Orthopedic Surgery & Sports Medicine",
+    "bio": "A board-certified orthopedic surgeon with over 15 years of experience in sports medicine and joint reconstruction. Dedicated to personalized, evidence-based care that helps patients recover faster and live better.",
+    "license": "Medical License",
+    "experience": "Years of Experience",
+    "education-title": "Education & Training",
+    "education": {
+      "0": { "degree": "MD – Doctor of Medicine" },
+      "1": { "degree": "Fellowship in Orthopedic Surgery" },
+      "2": { "degree": "MSc Sports Medicine" }
+    },
+    "certifications-title": "Certifications",
+    "stats": {
+      "cases": "Cases Handled",
+      "surgeries": "Surgeries Performed",
+      "branches": "Clinic Branches"
+    },
+    "cta": "Book a Consultation",
+    "page-title": "Doctor Profile",
+    "page-subtitle": "Transparency, Expertise, and Trust"
   }
 }

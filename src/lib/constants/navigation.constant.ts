@@ -24,4 +24,4 @@ export const NAVIGATION_LINKS: NavigationLink[] = [
     pathname: '/contact',
     labelKey: 'contact',
   },
-];
+];
