@@ -3,7 +3,6 @@
 import React from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { useTranslations } from 'next-intl';
-import SubmitButton from '@/components/features/auth/submit-button';
 
 import {
   Form,
@@ -19,10 +18,15 @@ import {
   resetSchema,
 } from '@/lib/schema/forgot-password/reset-password';
 import { zodResolver } from '@hookform/resolvers/zod';
+import SubmitButton from '@/components/shared/submit-button';
+import { useRouter } from '@/i18n/navigation';
 
 export default function ResetPasswordForm() {
   // Translation
   const t = useTranslations('auth');
+
+  // Navigation
+  const router = useRouter();
 
   // Form
   const form = useForm({
@@ -41,6 +45,7 @@ export default function ResetPasswordForm() {
   // Function
   const onsubmit: SubmitHandler<ResetPasswordFormFields> = (data) => {
     console.log(data);
+    router.push('/login');
   };
 
   return (
@@ -118,11 +123,10 @@ export default function ResetPasswordForm() {
           <SubmitButton
             isSubmitting={form.formState.isSubmitting}
             isValid={form.formState.isValid}
-            text="reset-password.form.submit.reset"
+            text="auth.reset-password.form.submit.reset"
             error={error}
             isPending={isPending}
-            title="reset-password.form.submit.contact"
-            loading="forget-password.form.submit.loading"
+            loading="auth.forget-password.form.submit.loading"
           />
         </form>
       </Form>

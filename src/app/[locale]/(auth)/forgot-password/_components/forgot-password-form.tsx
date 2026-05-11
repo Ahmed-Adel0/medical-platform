@@ -48,7 +48,7 @@ export default function ForgotPasswordForm({
   const onsubmit: SubmitHandler<ForgotPasswordFormFields> = (data) => {
     emailState(data.email);
     console.log(data);
-    setStep(FORGOT_PASSWORD_STEPS.reset);
+    setStep(FORGOT_PASSWORD_STEPS.verify);
   };
 
   return (
