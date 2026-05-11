@@ -40,7 +40,6 @@ export default function VerifyPasswordForm({
   // Submit
   const onsubmit: SubmitHandler<VerifyResetFields> = (values) => {
     console.log(values);
-
     setStep(FORGOT_PASSWORD_STEPS.reset);
   };
 

@@ -8,6 +8,7 @@ import ResetPasswordForm from './reset-password-form';
 import VerifyPasswordForm from './verify-password-form';
 
 export default function ForgotPasswordLayout() {
+  // State
   const [step, setStep] = useState<ForgotPasswordStep>(
     FORGOT_PASSWORD_STEPS.email,
   );

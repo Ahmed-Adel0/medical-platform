@@ -1,13 +1,11 @@
 'use client';
 
 import { useContext, useId } from 'react';
-
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
 } from '@/components/ui/input-otp';
-
 import { UserEmail } from '@/components/providers/app/forget-password/email-provider';
 import { useTimer } from '../_hooks/use-timer';
 import { useTranslations } from 'next-intl';

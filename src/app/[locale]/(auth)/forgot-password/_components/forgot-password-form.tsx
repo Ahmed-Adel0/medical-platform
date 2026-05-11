@@ -32,7 +32,7 @@ export default function ForgotPasswordForm({
   // Context
   const { emailState } = useContext(UserEmail)!;
 
-  //   !todo Replace with API states when backend integration is ready
+  // !todo Replace with API states when backend integration is ready
   const error = null;
   const isPending = false;
 
