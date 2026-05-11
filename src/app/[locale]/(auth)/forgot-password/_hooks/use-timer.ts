@@ -2,57 +2,85 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-interface InitialSeconds {
+interface UseTimerProps {
   initialSeconds: number;
 }
 
-const STORAGE_KEY = 'timer';
+const STORAGE_KEY = 'otp_timer_end';
 
-export const useTimer = ({ initialSeconds }: InitialSeconds) => {
+export const useTimer = ({ initialSeconds }: UseTimerProps) => {
   const [timeLeft, setTimeLeft] = useState(initialSeconds);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  const startTimeRef = useRef<number | null>(null);
+  const getEndTime = () => {
+    if (typeof window === 'undefined') return 0;
+    return Number(localStorage.getItem(STORAGE_KEY)) || 0;
+  };
+
+  const setEndTime = (time: number) => {
+    localStorage.setItem(STORAGE_KEY, String(time));
+  };
 
   useEffect(() => {
-    const savedStartTime = Number(localStorage.getItem(STORAGE_KEY));
+    if (typeof window === 'undefined') return;
 
-    const startTime = savedStartTime || Date.now();
+    const startTimer = () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
 
-    startTimeRef.current = startTime;
+      let endTime = getEndTime();
+      const now = Date.now();
 
-    localStorage.setItem(STORAGE_KEY, startTime.toString());
+      if (!endTime || now >= endTime) {
+        endTime = now + initialSeconds * 1000;
+        setEndTime(endTime);
+      }
 
-    const updateTimer = () => {
-      if (!startTimeRef.current) return;
+      const update = () => {
+        const remaining = Math.ceil((endTime - Date.now()) / 1000);
 
-      const pastTime = Math.floor((Date.now() - startTimeRef.current) / 1000);
+        if (remaining <= 0) {
+          setTimeLeft(0);
+          if (intervalRef.current) clearInterval(intervalRef.current);
+          return;
+        }
 
-      const newTime = initialSeconds - pastTime;
+        setTimeLeft(remaining);
+      };
 
-      if (newTime <= 0) {
+      update();
+      intervalRef.current = setInterval(update, 1000);
+    };
+
+    startTimer();
+
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [initialSeconds]);
+
+  // 🔥 RESET FIX (IMPORTANT)
+  const resetTimer = () => {
+    const newEnd = Date.now() + initialSeconds * 1000;
+    setEndTime(newEnd);
+
+    setTimeLeft(initialSeconds);
+
+    if (intervalRef.current) clearInterval(intervalRef.current);
+
+    const update = () => {
+      const remaining = Math.ceil((newEnd - Date.now()) / 1000);
+
+      if (remaining <= 0) {
         setTimeLeft(0);
+        if (intervalRef.current) clearInterval(intervalRef.current);
         return;
       }
 
-      setTimeLeft(newTime);
+      setTimeLeft(remaining);
     };
 
-    updateTimer();
-
-    const interval = setInterval(updateTimer, 1000);
-
-    return () => clearInterval(interval);
-  }, [initialSeconds]);
-
-  // Reset timer
-  const resetTimer = () => {
-    const newStartTime = Date.now();
-
-    startTimeRef.current = newStartTime;
-
-    localStorage.setItem(STORAGE_KEY, newStartTime.toString());
-
-    setTimeLeft(initialSeconds);
+    update();
+    intervalRef.current = setInterval(update, 1000);
   };
 
   return {

@@ -9,11 +9,8 @@ import {
 } from '@/components/ui/input-otp';
 
 import { UserEmail } from '@/components/providers/app/forget-password/email-provider';
-
 import { useTimer } from '../_hooks/use-timer';
-
 import { useTranslations } from 'next-intl';
-
 import { toast } from 'sonner';
 
 interface InputOTPWithResendTimerDemoProps {
@@ -37,7 +34,7 @@ const InputOTPWithResendTimerDemo = ({
   const id = useId();
 
   const { resetTimer, timeLeft } = useTimer({
-    initialSeconds: 60,
+    initialSeconds: 10,
   });
 
   // TODO: Replace with resend OTP API request
@@ -87,20 +84,20 @@ const InputOTPWithResendTimerDemo = ({
       <div className="mx-auto py-6 text-center text-sm font-medium text-gray-500">
         {timeLeft > 0 ? (
           <>
-           {t('verifyPassword.request-another-code')}
+            {t('verifyPassword.request-another-code')}
             <span className={timeLeft < 6 ? 'text-red-500' : 'text-gray-500'}>
               {timeLeft}
             </span>
           </>
         ) : (
           <>
-         {t('verifyPassword.otp-notsend')}
+            {t('verifyPassword.otp-notsend')}
             <button
               type="button"
               onClick={resendOtp}
               className="text-blue-600 underline"
             >
-             {t('verifyPassword.otp-resend')}
+              {t('verifyPassword.otp-resend')}
             </button>
           </>
         )}

@@ -212,6 +212,7 @@
       "Contact": "Need help? <span>Contact us</span>",
       "loading": "Verifying...",
       "new-otp-sent": "a new OTP have been sent to your email.",
+      "otp-sent": " OTP have been sent to your email.",
       "otp-schema": "OTP must be 6 digits code",
       "request-another-code": "You can request another code in",
       "successfully-reset-toast": "Your Password has been successfully reset.",

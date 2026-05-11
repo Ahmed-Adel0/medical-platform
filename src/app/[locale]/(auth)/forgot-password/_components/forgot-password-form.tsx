@@ -21,6 +21,7 @@ import {
 } from '@/lib/schema/forgot-password/forgot-password';
 import SubmitButton from '@/components/shared/submit-button';
 import { UserEmail } from '@/components/providers/app/forget-password/email-provider';
+import { toast } from 'sonner';
 
 export default function ForgotPasswordForm({
   setStep,
@@ -48,6 +49,9 @@ export default function ForgotPasswordForm({
   const onsubmit: SubmitHandler<ForgotPasswordFormFields> = (data) => {
     emailState(data.email);
     console.log(data);
+      toast.success(t('verifyPassword.otp-sent'), {
+      duration: 3000,
+    });
     setStep(FORGOT_PASSWORD_STEPS.verify);
   };
 
