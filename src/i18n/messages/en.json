@@ -181,6 +181,27 @@
         "fullName_error": "Full name is required",
         "phone_error": "Phone number is invalid"
       }
+    },
+    "forget-password": {
+      "forgot-password": "forgot password?",
+      "forget-text": "worry not, we’ll send you instructions to help you reset it.",
+      "form": {
+        "email": {
+          "label": "Email",
+          "placeholder": "user@example.com"
+        },
+        "submit": {
+          "continue": "Continue",
+          "no-account": "Don’t have an account yet?  <span> Create one now! </span>",
+          "loading": "Loading..."
+        },
+        "schema": {
+          "email-required": "email is required",
+          "email-invalid": "Invalid email"
+        }
+      },
+      "forget-message": " token sent to your email",
+      "forget-error": "An error occurred while sending the OTP code."
     }
   },
   "about": {
