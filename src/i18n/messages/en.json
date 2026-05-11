@@ -141,6 +141,7 @@
       "submit": "Login",
       "google": "Continue with Google",
       "noAccount": "Don't have an account?",
+      "forget-password": "Forgot your password?",
       "signup": "Sign up",
       "placeholders": {
         "email": "Enter your email",
