@@ -58,7 +58,6 @@ export const useTimer = ({ initialSeconds }: UseTimerProps) => {
     };
   }, [initialSeconds]);
 
-  // 🔥 RESET FIX (IMPORTANT)
   const resetTimer = () => {
     const newEnd = Date.now() + initialSeconds * 1000;
     setEndTime(newEnd);
