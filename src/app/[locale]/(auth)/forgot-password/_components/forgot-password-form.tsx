@@ -21,6 +21,7 @@ import {
   forgotSchema,
 } from '@/lib/schema/forgot-password/forgot-password';
 import SubmitButton from '@/components/shared/submit-button';
+import { UserEmail } from '@/components/providers/app/forget-password/email-provider';
 
 export default function ForgotPasswordForm({
   setStep,
@@ -31,8 +32,9 @@ export default function ForgotPasswordForm({
   // Context
   const { emailState } = useContext(UserEmail)!;
 
-  // Hook
-  //   const { error, forgot, isPending } = useForgot();
+  //   !todo Replace with API states when backend integration is ready
+  const error = null;
+  const isPending = false;
 
   // Form
   const form = useForm<ForgotPasswordFormFields>({
