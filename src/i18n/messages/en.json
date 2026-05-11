@@ -141,6 +141,7 @@
       "submit": "Login",
       "google": "Continue with Google",
       "noAccount": "Don't have an account?",
+      "forget-password": "Forgot your password?",
       "signup": "Sign up",
       "placeholders": {
         "email": "Enter your email",
@@ -180,6 +181,72 @@
         "fullName_error": "Full name is required",
         "phone_error": "Phone number is invalid"
       }
+    },
+    "forget-password": {
+      "forgot-password": "forgot password?",
+      "forget-text": "worry not, we’ll send you instructions to help you reset it.",
+      "form": {
+        "email": {
+          "label": "Email",
+          "placeholder": "user@example.com"
+        },
+        "submit": {
+          "continue": "Continue",
+          "no-account": "Don’t have an account yet?  <span> Create one now! </span>",
+          "loading": "Loading..."
+        },
+        "schema": {
+          "email-required": "email is required",
+          "email-invalid": "Invalid email"
+        }
+      },
+      "forget-message": " token sent to your email",
+      "forget-error": "An error occurred while sending the OTP code."
+    },
+    "verifyPassword": {
+      "title": "Enter the OTP Code",
+      "description": "We have sent a 6-digit code to",
+      "edit": "Edit",
+      "resendOtp": "Send a new code",
+      "submit": "Verify OTP",
+      "Contact": "Need help? <span>Contact us</span>",
+      "loading": "Verifying...",
+      "new-otp-sent": "a new OTP have been sent to your email.",
+      "otp-sent": " OTP have been sent to your email.",
+      "otp-schema": "OTP must be 6 digits code",
+      "request-another-code": "You can request another code in",
+      "successfully-reset-toast": "Your Password has been successfully reset.",
+      "otp-notsend": "  Didn’t receive the code?",
+      "otp-resend": " Resend",
+      "empty": "your OTP is required"
+    },
+    "reset-password": {
+      "token": "token",
+      "placeholder-token": "enter your token",
+      "create-new-password": "create a new password",
+      "reset-text": "Set a strong password to secure your account.",
+      "form": {
+        "password": {
+          "old-password": "Password",
+          "new-password": "Confirm Password"
+        },
+        "submit": {
+          "reset": "Reset Password",
+          "contact": "Need help? <span> Contact us </span>"
+        },
+        "schema": {
+          "password-required": "your password is required",
+          "password-min": "Password must be at least 8 characters long.",
+          "password-uppercase": "Password must contain at least one uppercase letter.",
+          "password-lowercase": "Password must contain at least one lowercase letter.",
+          "password-number": "Password must contain at least one number.",
+          "password-character": "Password must contain at least one special character.",
+          "confirmpassword-required": "your Confirm Password is required",
+          "password-match": "Passwords do not match"
+        }
+      },
+      "reset-message": " Your password has been successfully updated",
+      "reset-error": "Something went wrong. Please try again."
     }
   },
   "about": {

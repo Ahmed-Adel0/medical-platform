@@ -88,7 +88,7 @@ export function MobileMenu() {
                 </Button>
                 <Button
                   onClick={() => setIsOpen(false)}
-                  className="w-full sm:w-auto px-6 py-2 text-sm sm:text-base bg-gradient-to-tl from-[#0449d2] to-[#71eaff] text-white rounded font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
+                  className="w-full sm:w-auto px-6 py-2 text-sm sm:text-base bg-linear-to-tl from-[#0449d2] to-[#71eaff] text-white rounded font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
                 >
                   <Link href="/register">{tAuth('register.title')}</Link>
                 </Button>
