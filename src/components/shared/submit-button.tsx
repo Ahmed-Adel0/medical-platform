@@ -27,7 +27,7 @@ export default function SubmitButton({
   loading,
 }: SubmitButtonProps) {
   // Translation
-  const t = useTranslations('testimonials');
+  const t = useTranslations('');
 
   return (
     <div className="mt-0 flex flex-col gap-6 pt-9">
@@ -35,27 +35,25 @@ export default function SubmitButton({
       <div>
         <Button
           disabled={isPending || (!isValid && isSubmitting)}
-          className="w-full rounded-xl py-6 text-base bg-[#0059BB] hover:bg-[#044387] cursor-pointer"
+          className="w-full cursor-pointer rounded-xl bg-[#0059BB] py-6 text-base hover:bg-[#044387]"
         >
-          {isPending ? t(loading) : t(text)}   <SendHorizontal/>
+          {isPending ? t(loading) : t(text)} <SendHorizontal />
         </Button>
 
         {/* Optional Title */}
         {title && (
           <div className="mt-9 text-center">
-            <p className="border-t-2 border-zinc-200 py-4 pt-5 text-center text-sm font-medium text-zinc-800 first-letter:capitalize dark:border-zinc-600 dark:text-zinc-50">
+            <p className="border-t-2 border-zinc-200 py-4 pt-5 text-center text-sm font-medium text-gray-600 first-letter:capitalize">
               {t.rich(title, {
                 span: (chunk: React.ReactNode) =>
                   link ? (
                     <Link href={link}>
-                      <span className="text-maroon-700 dark:text-softpink-300 text-sm font-bold">
+                      <span className="text-sm font-bold text-blue-600 hover:underline">
                         {chunk}
                       </span>
                     </Link>
                   ) : (
-                    <span className="text-maroon-700 dark:text-softpink-300 text-sm font-bold">
-                      {chunk}
-                    </span>
+                    <span className="text-black text-sm font-bold">{chunk}</span>
                   ),
               })}
             </p>

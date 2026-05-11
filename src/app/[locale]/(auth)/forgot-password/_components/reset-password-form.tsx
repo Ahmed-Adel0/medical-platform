@@ -34,6 +34,10 @@ export default function ResetPasswordForm() {
     },
   });
 
+  //   !todo Replace with API states when backend integration is ready
+  const error = null;
+  const isPending = false;
+
   // Function
   const onsubmit: SubmitHandler<ResetPasswordFormFields> = (data) => {
     console.log(data);

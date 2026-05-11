@@ -140,8 +140,8 @@ export default function TestimonialForm() {
             isSubmitting={form.formState.isSubmitting}
             isValid={form.formState.isValid}
             isPending={isPending}
-            loading="submitting"
-            text="submit-button"
+            loading="testimonials.submitting"
+            text="testimonials.submit-button"
           />
         </form>
       </Form>

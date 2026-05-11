@@ -5,6 +5,7 @@ import { FORGOT_PASSWORD_STEPS } from '@/lib/constants/forgot.constant';
 import { ForgotPasswordStep } from '@/lib/types/forgot-password/forgot-password';
 import { useState } from 'react';
 import ForgotPasswordForm from './forgot-password-form';
+import ResetPasswordForm from './reset-password-form';
 
 
 export default function ForgotPasswordLayout() {
@@ -18,7 +19,7 @@ export default function ForgotPasswordLayout() {
     },
 
     [FORGOT_PASSWORD_STEPS.reset]: {
-      form: <ResetPasswordForm  />,
+      form: <ResetPasswordForm />,
     },
   };
 

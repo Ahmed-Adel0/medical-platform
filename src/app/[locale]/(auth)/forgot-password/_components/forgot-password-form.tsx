@@ -13,7 +13,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { toast } from 'sonner';
 import { ForgotPasswordFormProps } from '@/lib/types/forgot-password/forgot-password';
 import { FORGOT_PASSWORD_STEPS } from '@/lib/constants/forgot.constant';
 import {
@@ -102,8 +101,8 @@ export default function ForgotPasswordForm({
             isValid={form.formState.isValid}
             isPending={isPending}
             loading="forget-password.form.submit.loading"
-            text="forget-password.form.submit.continue"
-            title="forget-password.form.submit.no-account"
+            text="auth.forget-password.form.submit.continue"
+            title="auth.forget-password.form.submit.no-account"
             link="/register"
           />
         </form>
