@@ -8,9 +8,8 @@ import {
 } from '@/components/ui/form'
 
 import { Input } from '@/components/ui/input'
-import { registerPayload } from '@/app/[locale]/register/schema/register.schema'
-
 import type { Control } from 'react-hook-form'
+import { registerPayload } from '../schema/register.schema'
 
 type Props = {
     control: Control<registerPayload>
