@@ -32,7 +32,7 @@ export default function HeroCTA({ primary, secondary }: Props) {
             variants={ctaVariants}
             initial="hidden"
             animate="visible"
-            className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto items-center lg:items-start"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto items-center lg:items-start mt-14 sm:mt-0"
             style={{ perspective: 1000 }}
         >
             <Link href="#" className="w-full sm:w-auto">
@@ -49,7 +49,7 @@ export default function HeroCTA({ primary, secondary }: Props) {
                     style={{ rotateX, rotateY }}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="w-full sm:w-auto px-6 sm:px-20 py-3 sm:py-4 text-sm sm:text-base bg-gradient-to-tl from-[#0449d2] to-[#71eaff] text-white rounded font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
+                    className="w-full sm:w-auto px-10 sm:px-16 py-3 sm:py-4 text-sm sm:text-base bg-gradient-to-r from-[#0449d2] to-[#71eaff] text-white rounded-full font-bold shadow-lg shadow-blue-700/30 transition-all hover:opacity-90"
                 >
                     {primary}
                 </motion.button>
@@ -59,7 +59,8 @@ export default function HeroCTA({ primary, secondary }: Props) {
                 <motion.button
                     style={{ rotateX, rotateY }}
                     whileTap={{ scale: 0.95 }}
-                    className="w-full sm:w-auto px-6 sm:px-20 py-3 sm:py-4 text-sm sm:text-base hover:scale-102 transition-all duration-300 bg-transparent text-white border-2 border-white rounded font-bold transition-all"
+                    whileHover={{ scale: 1.05 }}
+                    className="w-full sm:w-auto px-10 sm:px-16 py-3 sm:py-4 text-sm sm:text-base bg-transparent text-white border-2 border-white rounded-full font-bold transition-all hover:bg-white/10"
                 >
                     {secondary}
                 </motion.button>
