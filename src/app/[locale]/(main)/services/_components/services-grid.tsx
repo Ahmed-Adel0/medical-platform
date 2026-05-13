@@ -1,7 +1,5 @@
 import { getTranslations } from 'next-intl/server';
 import { SERVICES } from '@/lib/constants/services.constant';
-import { Link } from '@/i18n/navigation';
-import { Button } from '@/components/ui/button';
 
 export default async function ServicesGrid() {
   const t = await getTranslations('services');
@@ -15,24 +13,11 @@ export default async function ServicesGrid() {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-20 max-w-3xl mx-auto">
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase text-[#0449d2] bg-blue-50 border border-blue-100 mb-5">
-            {t('section-badge')}
-          </span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
-            {t('section-title')}
-          </h1>
-          <p className="text-xl text-slate-500 leading-relaxed">
-            {t('section-subtitle')}
-          </p>
-        </div>
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {SERVICES.map(async (service, index) => {
+          {await Promise.all(SERVICES.map(async (service, index) => {
             const tItems = await getTranslations('services.items');
-            const tDoctor = await getTranslations('doctor');
             const Icon = service.icon;
 
             return (
@@ -79,7 +64,7 @@ export default async function ServicesGrid() {
                 </div>
               </div>
             );
-          })}
+          }))}
         </div>
       </div>
     </section>
