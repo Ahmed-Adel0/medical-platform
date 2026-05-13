@@ -16,6 +16,8 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Checkbox } from '@/components/ui/checkbox'
+import useWhatsApp from './hooks/useWhatsApp'
+
 
 function Booking() {
     const t = useTranslations('booking')
@@ -39,6 +41,9 @@ function Booking() {
         },
     ]
 
+    const { sendToWhatsApp } = useWhatsApp()
+
+
     const form = useForm<BookingType>({
         resolver: zodResolver(bookingSchema),
         defaultValues: {
@@ -54,10 +59,11 @@ function Booking() {
 
     const onSubmit = async (data: BookingType) => {
         console.log(data)
+        sendToWhatsApp(data)
     }
 
     return (
-        <Section className="py-20 px-8 flex justify-center items-center bg-muted-foreground/5">
+        <Section id='booking' className="py-20 px-8 flex justify-center items-center bg-muted-foreground/5">
             <div className="max-w-5xl w-full">
                 <div className="w-full flex justify-center mb-5 text-3xl">
                     <h1>{t('title')}</h1>

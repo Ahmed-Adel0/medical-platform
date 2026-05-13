@@ -41,7 +41,7 @@ export default function TestimonialsCarousel({
   return (
     <Section id="testimonials" className="pt-6">
       {/* use Static Color because wait design system */}
-      <div className="my-6 w-full rounded-3xl bg-[#EAF4FB] px-2 py-10 sm:my-11 sm:px-4 sm:py-20 md:p-10">
+      <div className="my-6 w-full sm:rounded-3xl bg-[#EAF4FB] px-2 py-10 sm:my-11 sm:px-4 sm:py-20 md:p-10">
         <div className="container mx-auto w-full max-w-76 sm:max-w-100 md:max-w-none">
           <Carousel
             plugins={[plugin]}

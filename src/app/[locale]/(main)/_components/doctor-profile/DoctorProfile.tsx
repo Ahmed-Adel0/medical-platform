@@ -1,5 +1,4 @@
-import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+"use client"
 import { Button } from '@/components/ui/button';
 import { DOCTOR_PROFILE, DOCTOR_STATS } from '@/lib/constants/doctor.constant';
 import { EducationItem } from '@/lib/types/doctor/doctor';
@@ -9,9 +8,15 @@ import DoctorBio from './_components/doctor-bio';
 import DoctorStatsGrid from './_components/doctor-stats';
 import DoctorEducation from './_components/doctor-education';
 import DoctorCertifications from './_components/doctor-certifications';
+import { useTranslations } from 'next-intl';
 
-export default async function DoctorProfile() {
-  const t = await getTranslations('doctor');
+export const scrollToSection = () => {
+  const el = document.getElementById("booking");
+  el?.scrollIntoView({ behavior: "smooth" });
+};
+
+export default function DoctorProfile() {
+  const t = useTranslations('doctor');
 
   // Merge static education (institution + year) with translated degrees from i18n
   const education: EducationItem[] = DOCTOR_PROFILE.education.map((item, index) => ({
@@ -81,12 +86,25 @@ export default async function DoctorProfile() {
               asChild
               className="self-start h-auto inline-flex items-center gap-2 px-7 py-3 text-sm font-bold text-white rounded-full bg-gradient-to-r from-[#0449d2] to-[#71eaff] shadow-lg shadow-blue-700/30 hover:opacity-90 hover:text-white transition-opacity border-none"
             >
-              <Link href="#">
+              <Button
+                onClick={scrollToSection}
+                className="flex items-center gap-2"
+              >
                 {t('cta')}
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
                 </svg>
-              </Link>
+              </Button>
             </Button>
           </div>
         </div>
