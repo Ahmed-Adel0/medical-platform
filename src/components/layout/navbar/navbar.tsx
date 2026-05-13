@@ -29,7 +29,7 @@ export default function Navbar() {
                 <Link href="/login">{t('login.title')}</Link>
               </Button>
               <button
-                className="w-full sm:w-auto px-6 py-2 text-sm sm:text-base bg-gradient-to-tl from-[#0449d2] to-[#71eaff] text-white rounded font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
+                className="w-full sm:w-auto px-5 py-2 text-sm bg-gradient-to-r from-[#0449d2] to-[#71eaff] text-white rounded-full font-bold shadow-lg shadow-blue-700/30 transition-all hover:opacity-90"
               >
                 <Link href="/register">{t('register.title')}</Link>
               </button>
