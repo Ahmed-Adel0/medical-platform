@@ -3,7 +3,6 @@
 import * as React from "react"
 import { OTPInput, OTPInputContext } from "input-otp"
 import { Dot } from "lucide-react"
-
 import { cn } from "@/lib/utils"
 
 const InputOTP = React.forwardRef<
@@ -26,7 +25,7 @@ const InputOTPGroup = React.forwardRef<
   React.ElementRef<"div">,
   React.ComponentPropsWithoutRef<"div">
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn( "flex items-center gap-1 sm:gap-3", className)} {...props} />
+  <div ref={ref} className={cn("flex items-center gap-1 sm:gap-3", className)} {...props} />
 ))
 InputOTPGroup.displayName = "InputOTPGroup"
 

@@ -10,6 +10,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import Autoplay from 'embla-carousel-autoplay';
 import { Testimonial } from '@/lib/types/testimonials/testimonials';
 import { TestimonialCard } from './testimonial-card';
+import Section from '@/components/shared/section';
 
 type TestimonialsCarouselProps = {
   feedback: Testimonial[] | null;
@@ -19,7 +20,7 @@ export default function TestimonialsCarousel({
   feedback,
 }: TestimonialsCarouselProps) {
   // Translation
-  const t =  useTranslations('testimonials');
+  const t = useTranslations('testimonials');
 
   // Translation
   const locale = useLocale();
@@ -38,7 +39,7 @@ export default function TestimonialsCarousel({
   );
 
   return (
-    <section id="testimonials" className="pt-6  lg:px-20">
+    <Section id="testimonials" className="pt-6">
       {/* use Static Color because wait design system */}
       <div className="my-6 w-full rounded-3xl bg-[#EAF4FB] px-2 py-10 sm:my-11 sm:px-4 sm:py-20 md:p-10">
         <div className="container mx-auto w-full max-w-76 sm:max-w-100 md:max-w-none">
@@ -66,7 +67,7 @@ export default function TestimonialsCarousel({
               ) : (
                 <CarouselItem className="flex w-full items-center justify-center py-10">
                   <p className="text-muted-foreground text-lg">
-                   {t('testimonial-empty')}
+                    {t('testimonial-empty')}
                   </p>
                 </CarouselItem>
               )}
@@ -74,6 +75,6 @@ export default function TestimonialsCarousel({
           </Carousel>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

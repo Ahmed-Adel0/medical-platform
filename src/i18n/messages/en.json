@@ -304,9 +304,15 @@
     "experience": "Years of Experience",
     "education-title": "Education & Training",
     "education": {
-      "0": { "degree": "MD – Doctor of Medicine" },
-      "1": { "degree": "Fellowship in Orthopedic Surgery" },
-      "2": { "degree": "MSc Sports Medicine" }
+      "0": {
+        "degree": "MD – Doctor of Medicine"
+      },
+      "1": {
+        "degree": "Fellowship in Orthopedic Surgery"
+      },
+      "2": {
+        "degree": "MSc Sports Medicine"
+      }
     },
     "certifications-title": "Certifications",
     "stats": {
@@ -317,5 +323,30 @@
     "cta": "Book a Consultation",
     "page-title": "Doctor Profile",
     "page-subtitle": "Transparency, Expertise, and Trust"
+  },
+  "booking": {
+    "title": " Book Your Appointment",
+    "details": {
+      "name": "Full Name",
+      "phone": "Phone Number",
+      "email": "Email Address",
+      "service": "Select Service",
+      "date": "Select Date",
+      "Time": "Select Time",
+      "note": "Write Your Notes"
+    },
+    "errors": {
+      "name_error": "please enter a 3 characters at least",
+      "phone_error": "please enter a valid phone number",
+      "email_error": "please enter a valid email address",
+      "service_error": "please choose 1 at least",
+      "date_error": "please enter a valid date",
+      "time_error": "please enter a valid time"
+    },
+    "placeholders": {
+      "email_placeholder": "enter yor email",
+      "name_placeholder": "enter yor name"
+    },
+    "confirm": "Confirm Booking"
   }
 }

@@ -103,12 +103,14 @@ function LoginPage() {
               />
 
               {/* Forgot Password */}
-              <Link
-                href="/forgot-password"
-                className="mt-2 flex justify-end text-end text-sm font-extralight text-blue-600 hover:underline"
-              >
-                {t('forget-password')}
-              </Link>
+              <div className='mt-2 flex justify-end text-end text-sm font-extralight text-blue-600'>
+                <Link
+                  href="/forgot-password"
+                  className="hover:underline"
+                >
+                  {t('forget-password')}
+                </Link>
+              </div>
 
               <Button
                 className="mt-2 w-full cursor-pointer disabled:opacity-50"
