@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import SectionHeader from '@/components/shared/section-header';
-import FaqList from '../faq/_components/faq-list';
+import FaqList from '../../faq/_components/faq-list';
 
 export default async function HomeFAQ() {
   const t = await getTranslations('faq.hero');
