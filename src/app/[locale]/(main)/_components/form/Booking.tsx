@@ -57,7 +57,7 @@ function Booking() {
     }
 
     return (
-        <Section className="py-20 pt-0 px-8 flex justify-center items-center">
+        <Section className="py-20 px-8 flex justify-center items-center bg-muted-foreground/5">
             <div className="max-w-5xl w-full">
                 <div className="w-full flex justify-center mb-5 text-3xl">
                     <h1>{t('title')}</h1>

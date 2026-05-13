@@ -27,7 +27,9 @@ export default async function Testimonials() {
       <TestimonialsCarousel feedback={result.data} />
 
       {/*  Feedback */}
-      <StartFeedback />
+      <div className='px-4'>
+        <StartFeedback />
+      </div>
     </section>
   );
 }
