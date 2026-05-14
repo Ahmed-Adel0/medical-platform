@@ -26,7 +26,7 @@ export function FloatingCTA() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const phoneNumber = '966501234567'; // Format without '+'
+  const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER; // Format without '+'
   const message = encodeURIComponent(t('whatsappMessage') || 'Hello, I would like to inquire about your services.');
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 
