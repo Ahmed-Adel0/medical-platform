@@ -345,6 +345,7 @@
       "email_placeholder": "أدخل بريدك الإلكتروني",
       "name_placeholder": "أدخل اسمك"
     },
-    "confirm": "تأكيد الحجز"
+    "confirm": "تأكيد الحجز",
+    "loading": "جاري التحميل..."
   }
 }

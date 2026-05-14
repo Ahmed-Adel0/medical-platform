@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Checkbox } from '@/components/ui/checkbox'
 import useWhatsApp from './hooks/useWhatsApp'
+import { Loader2 } from 'lucide-react'
 
 
 function Booking() {
@@ -42,7 +43,6 @@ function Booking() {
     ]
 
     const { sendToWhatsApp } = useWhatsApp()
-
 
     const form = useForm<BookingType>({
         resolver: zodResolver(bookingSchema),
@@ -298,9 +298,19 @@ function Booking() {
                                 </FormItem>
                             )}
                         />
-
-                        <Button type="submit" className="w-full py-6">
-                            {t('confirm')}
+                        <Button
+                            type="submit"
+                            disabled={form.formState.isSubmitting}
+                            className="w-full py-6"
+                        >
+                            {form.formState.isSubmitting ? (
+                                <>
+                                    {t('loading')}
+                                    < Loader2 className="animate-spin" />
+                                </>
+                            ) : (
+                                t('confirm')
+                            )}
                         </Button>
                     </form>
                 </Form>

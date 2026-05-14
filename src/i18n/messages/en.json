@@ -347,6 +347,7 @@
       "email_placeholder": "enter yor email",
       "name_placeholder": "enter yor name"
     },
-    "confirm": "Confirm Booking"
+    "confirm": "Confirm Booking",
+    "loading": "Loading..."
   }
 }
