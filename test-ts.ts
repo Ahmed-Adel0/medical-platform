@@ -1,0 +1,1 @@
+import en from './src/i18n/messages/en.json'; type T = keyof typeof en; const a: T = 'services';
