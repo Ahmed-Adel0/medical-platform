@@ -24,7 +24,7 @@ export default function DoctorBio({
         <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
           {name}
         </h2>
-        <p className="mt-1 text-base sm:text-lg font-medium text-[#71eaff]">
+        <p className="mt-4 text-base sm:text-lg font-medium text-[#71eaff]">
           {specialty}
         </p>
       </div>

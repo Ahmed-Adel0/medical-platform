@@ -349,5 +349,42 @@
     },
     "confirm": "Confirm Booking",
     "loading": "Loading..."
+  },
+  "services": {
+    "section-badge": "Our Premium Services",
+    "section-title": "Comprehensive Care for All Your Needs",
+    "section-subtitle": "We provide a wide range of specialties and medical services for your family's health.",
+    "page-title": "Medical Services",
+    "page-subtitle": "We are here to provide the best possible healthcare",
+    "cta": "Discover More",
+    "view-all": "View All Services",
+    "feature-1": "Latest medical devices and technologies",
+    "feature-2": "Accurate and comprehensive follow-up after treatment",
+    "items": {
+      "1": {
+        "title": "Orthopedic Surgery",
+        "description": "Advanced treatment for all bone and joint problems and sports injuries with the latest tech."
+      },
+      "2": {
+        "title": "Physical Therapy",
+        "description": "Specialized rehabilitation programs to help you regain movement and activity quickly."
+      },
+      "3": {
+        "title": "Sports Medicine",
+        "description": "Comprehensive care for athletes including injury prevention and performance enhancement."
+      },
+      "4": {
+        "title": "Joint Replacement",
+        "description": "High-precision joint replacement surgeries to ensure restoration of quality of life."
+      },
+      "5": {
+        "title": "Spine Care",
+        "description": "Advanced non-surgical and surgical solutions for back and neck pain and spine issues."
+      },
+      "6": {
+        "title": "Check-ups",
+        "description": "Comprehensive screening programs for early detection of diseases and overall health."
+      }
+    }
   }
 }
