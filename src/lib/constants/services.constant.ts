@@ -1,9 +1,9 @@
-import { 
-  Stethoscope, 
-  Activity, 
-  Bone, 
-  Users, 
-  Settings, 
+import {
+  Stethoscope,
+  Activity,
+  Bone,
+  Users,
+  Settings,
   HeartPulse,
   Brain,
   Zap

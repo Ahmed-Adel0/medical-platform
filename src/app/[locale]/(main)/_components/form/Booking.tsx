@@ -18,29 +18,12 @@ import { Textarea } from '@/components/ui/textarea'
 import { Checkbox } from '@/components/ui/checkbox'
 import useWhatsApp from './hooks/useWhatsApp'
 import { Loader2 } from 'lucide-react'
+import { SERVICES } from '@/lib/constants/services.constant'
 
 
 function Booking() {
     const t = useTranslations('booking')
-
-    const services = [
-        {
-            id: 'haircut',
-            label: 'Hair Cut',
-        },
-        {
-            id: 'beard',
-            label: 'Beard Trim',
-        },
-        {
-            id: 'skincare',
-            label: 'Skin Care',
-        },
-        {
-            id: 'massage',
-            label: 'Massage',
-        },
-    ]
+    const sTranslation = useTranslations('services.items')
 
     const { sendToWhatsApp } = useWhatsApp()
 
@@ -228,9 +211,9 @@ function Booking() {
                                     </FormLabel>
 
                                     <div className="grid md:grid-cols-2 gap-3 mt-3">
-                                        {services.map((service) => (
+                                        {SERVICES.map((s) => (
                                             <FormField
-                                                key={service.id}
+                                                key={s.id}
                                                 control={form.control}
                                                 name="service"
                                                 render={({ field }) => {
@@ -238,19 +221,18 @@ function Booking() {
                                                         <FormItem className="flex items-center gap-3 border rounded-xl p-4 leading-none cursor-pointer">
                                                             <FormControl className="flex items-center justify-center">
                                                                 <Checkbox
-                                                                    checked={field.value?.includes(service.id)}
+                                                                    checked={field.value?.includes(s.id)}
                                                                     onCheckedChange={(checked) => {
                                                                         return checked
-                                                                            ? field.onChange([...field.value, service.id])
+                                                                            ? field.onChange([...field.value, s.id])
                                                                             : field.onChange(
-                                                                                field.value?.filter((value) => value !== service.id)
+                                                                                field.value?.filter((value) => value !== s.id)
                                                                             )
                                                                     }}
                                                                 />
                                                             </FormControl>
-
                                                             <FormLabel className="font-normal cursor-pointer leading-none">
-                                                                {service.label}
+                                                                {sTranslation(`${s.id}.title`)}
                                                             </FormLabel>
                                                         </FormItem>
                                                     )
