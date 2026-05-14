@@ -13,7 +13,7 @@ export default async function RootLayout({ children }: Props) {
     <NextIntlClientProvider>
       <ReactQueryProvider>
         <Toaster />
-       <UserEmailProvider>{children}</UserEmailProvider>
+        <UserEmailProvider>{children}</UserEmailProvider>
       </ReactQueryProvider>
     </NextIntlClientProvider>
   );

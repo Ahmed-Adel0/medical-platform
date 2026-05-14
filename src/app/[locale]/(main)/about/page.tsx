@@ -30,8 +30,8 @@ export default async function AboutCenterPage() {
     return (
       <main className="min-h-screen bg-gradient-to-br from-[#0c0c2e] via-[#0e1a4a] to-[#03033b] pt-24 pb-16">
         <div className="container mx-auto px-4 xl:px-20 text-center mb-8 lg:mb-12">
-           <h1 className="text-3xl lg:text-4xl font-bold text-white mb-4">{t('single-doctor-title')}</h1>
-           <p className="text-blue-100/70 max-w-2xl mx-auto text-lg">{t('single-doctor-subtitle')}</p>
+          <h1 className="text-3xl lg:text-4xl font-bold text-white mb-4">{t('single-doctor-title')}</h1>
+          <p className="text-blue-100/70 max-w-2xl mx-auto text-lg">{t('single-doctor-subtitle')}</p>
         </div>
         <DoctorPageContent
           name={d('name')}
@@ -89,10 +89,10 @@ export default async function AboutCenterPage() {
             subtitle={t('team-subtitle')}
             theme="dark"
           />
-          
-          <DoctorsGrid 
-            doctors={doctors} 
-            readMoreLabel={t('read-more')} 
+
+          <DoctorsGrid
+            doctors={doctors}
+            readMoreLabel={t('read-more')}
           />
         </div>
       </section>
