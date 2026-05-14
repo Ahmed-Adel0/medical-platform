@@ -1,6 +1,8 @@
 {
   "common": {
-    "title": "Medical Websites"
+    "title": "Medical Websites",
+    "contactUs": "Contact Us",
+    "whatsappMessage": "Hello, I would like to inquire about your services."
   },
   "hero": {
     "name": "Dr. Ali Hamed",

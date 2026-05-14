@@ -4,16 +4,17 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 
 type Props = {
-  params: {
+  params: Promise<{
     locale: string;
-  };
+  }>;
 };
 
 export async function generateMetadata(
   { params }: Props
 ): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations<'services'>({
-    locale: params.locale,
+    locale,
     namespace: 'services',
   });
 
@@ -24,7 +25,8 @@ export async function generateMetadata(
 }
 
 export default async function ServicesPage({ params }: Props) {
-  setRequestLocale(params.locale);
+  const { locale } = await params;
+  setRequestLocale(locale);
 
   return (
     <main>
