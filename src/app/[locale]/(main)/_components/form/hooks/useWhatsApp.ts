@@ -1,6 +1,6 @@
 import { BookingType } from '../booking.schema';
 
-const phoneNumber = "201234567890";
+const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
 function useWhatsApp() {
 
