@@ -42,3 +42,12 @@ export interface SocialLink {
   href: string;
   label: string;
 }
+//
+
+export interface ReviewItem {
+  id: string;
+  created_at: string;
+  name: string;
+  rating: number;
+  message: string;
+}

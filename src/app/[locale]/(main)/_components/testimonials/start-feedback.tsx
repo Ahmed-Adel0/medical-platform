@@ -25,7 +25,7 @@ export default function StartFeedback() {
           {t('page-form-subtitle')}
         </p>
       </div>
-      <Link href={'/testimonial'}>
+      <Link href={'/testimonial'} className='hidden'>
         <Button className="px-8 py-5 rounded-full bg-white text-primary font-bold hover:bg-white/90 hover:text-primary shadow-lg shadow-black/10 transition-all hover:scale-105">
           {t('form-button')}
         </Button>

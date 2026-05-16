@@ -10,7 +10,7 @@ import {
     Mail,
     Clock
 } from 'lucide-react';
-import { DoctorStatic, DoctorStats, NavigationLink, SocialLink } from './data.types';
+import { DoctorStatic, DoctorStats, NavigationLink, ReviewItem, SocialLink } from './data.types';
 
 import {
     FacebookIcon,
@@ -133,6 +133,58 @@ const faqItem: FAQItem[] = [
     { id: 14, category: 'Emergency' },
 ];
 
+const reviews = [
+    {
+        id: 'aa3a3d24-8ebc-4c2b-9979-ad756206bed6',
+        created_at: '2026-05-13T12:36:35.640717+00:00',
+        name: 'Abdelrahman Mohamed',
+        rating: 5,
+        message: 'best one'
+    },
+    {
+        id: '3457ca91-40f4-4733-b3a3-ef9a8bf36285',
+        created_at: '2026-05-08T21:04:21.152183+00:00',
+        name: 'Ahmed Adel',
+        rating: 3,
+        message: 'Thank you'
+    },
+    {
+        id: 'df86d0ac-431b-4529-9fe5-a821f50a997f',
+        created_at: '2026-05-05T15:37:08.333809+00:00',
+        name: 'Yara',
+        rating: 5,
+        message: 'Professional staff and amazing care. Thank you for your service! 👏👏'
+    },
+    {
+        id: '97c733b9-1f0c-47b9-8e1d-aa88217c57b8',
+        created_at: '2026-05-05T15:35:16.558437+00:00',
+        name: 'marwan',
+        rating: 4,
+        message: 'I’m very satisfied with the service, everything was handled perfectly'
+    },
+    {
+        id: '042ab473-a23e-4825-b35d-b5d3a4523a38',
+        created_at: '2026-05-05T15:34:38.01061+00:00',
+        name: 'yasmina',
+        rating: 5,
+        message: 'Excellent service and fast response. Really appreciate the support ❤'
+    },
+    {
+        id: '7fb7a194-ae19-4ea2-af5e-d796ce678496',
+        created_at: '2026-05-05T15:34:02.199278+00:00',
+        name: 'Asmaa',
+        rating: 5,
+        message: 'Great experience, the team was very helpful and caring. Highly recommended'
+    },
+    {
+        id: 'd98b20a1-a37f-4914-8254-6084d699670d',
+        created_at: '2026-05-05T15:33:19.806321+00:00',
+        name: 'Hady Wahba',
+        rating: 4,
+        message: 'Thank you for your service! Everything was smooth and professional ❤'
+    }
+] as ReviewItem[]
+
 /** Only non-translatable / static data lives here */
 const doctor_profile: DoctorStatic = {
     image: '/assets/images/doctor.png',
@@ -168,7 +220,8 @@ export const data = {
     "doctor": {
         doctor_profile,
         doctor_stats,
-        "members": []
+        "members": [],
+        reviews,
     },
     services,
     "faq": {

@@ -12,8 +12,8 @@ export default async function Testimonials() {
   const t = await getTranslations('testimonials');
 
   // Fetch
-  const supabase = await createClient();
-  const result = await useGetTestimonials(supabase);
+  // const supabase = await createClient();
+  // const result = await useGetTestimonials(supabase);
 
   return (
     <Section>
@@ -29,7 +29,7 @@ export default async function Testimonials() {
 
 
       {/* Testimonials Carousel */}
-      <TestimonialsCarousel feedback={result.data} />
+      <TestimonialsCarousel />
 
       {/*  Feedback */}
       <div className='w-full'>
