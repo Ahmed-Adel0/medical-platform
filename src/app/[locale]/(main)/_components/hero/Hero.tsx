@@ -7,7 +7,8 @@ import HeroMainBg from "./_components/hero-main-bg";
 import HeroImgBg from "./_components/hero-img-bg";
 
 export default function Hero() {
-    const t = useTranslations("hero");
+    const t = useTranslations("doctor");
+    const h = useTranslations("hero");
 
     return (
         <section className="relative lg:h-[calc(100vh-64px)] min-h-[calc(100vh-64px)] w-full flex justify-center overflow-hidden bg-gradient-to-br from-primary/20 to-background/80">
@@ -27,8 +28,8 @@ export default function Hero() {
                             description={t("description")}
                         />
                         <HeroCTA
-                            primary={t("cta.primary")}
-                            secondary={t("cta.secondary")}
+                            primary={h("cta.primary")}
+                            secondary={h("cta.secondary")}
                         />
                     </div>
 

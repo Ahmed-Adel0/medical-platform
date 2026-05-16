@@ -1,7 +1,5 @@
 "use client"
 import { Button } from '@/components/ui/button';
-import { DOCTOR_PROFILE, DOCTOR_STATS } from '@/lib/constants/doctor.constant';
-import { EducationItem } from '@/lib/types/doctor/doctor';
 import SectionHeader from '@/components/shared/section-header';
 import DoctorAvatar from './_components/doctor-avatar';
 import DoctorBio from './_components/doctor-bio';
@@ -9,6 +7,8 @@ import DoctorStatsGrid from './_components/doctor-stats';
 import DoctorEducation from './_components/doctor-education';
 import DoctorCertifications from './_components/doctor-certifications';
 import { useTranslations } from 'next-intl';
+import { data } from '../../../../../../public/data/data';
+import { EducationItem } from '../../../../../../public/data/data.types';
 
 export const scrollToSection = () => {
   const el = document.getElementById("booking");
@@ -17,9 +17,10 @@ export const scrollToSection = () => {
 
 export default function DoctorProfile() {
   const t = useTranslations('doctor');
+  const { doctor_profile, doctor_stats } = data.doctor
 
   // Merge static education (institution + year) with translated degrees from i18n
-  const education: EducationItem[] = DOCTOR_PROFILE.education.map((item, index) => ({
+  const education: EducationItem[] = doctor_profile.education.map((item, index) => ({
     ...item,
     degree: t(`education.${index}.degree`),
   }));
@@ -49,11 +50,11 @@ export default function DoctorProfile() {
           {/* LEFT – Avatar + Stats */}
           <div className="flex flex-col items-center lg:items-start gap-8">
             <DoctorAvatar
-              image={DOCTOR_PROFILE.image}
+              image={doctor_profile.image}
               name={t('name')}
             />
             <DoctorStatsGrid
-              stats={DOCTOR_STATS}
+              stats={doctor_stats}
               casesLabel={t('stats.cases')}
               surgeriesLabel={t('stats.surgeries')}
               branchesLabel={t('stats.branches')}
@@ -66,8 +67,8 @@ export default function DoctorProfile() {
               name={t('name')}
               specialty={t('specialty')}
               bio={t('bio')}
-              licenseNumber={DOCTOR_PROFILE.licenseNumber}
-              yearsOfExperience={DOCTOR_PROFILE.yearsOfExperience}
+              licenseNumber={doctor_profile.licenseNumber}
+              yearsOfExperience={doctor_profile.yearsOfExperience}
               licenseLabel={t('license')}
               experienceLabel={t('experience')}
             />
@@ -78,7 +79,7 @@ export default function DoctorProfile() {
             />
 
             <DoctorCertifications
-              certifications={DOCTOR_PROFILE.certifications}
+              certifications={doctor_profile.certifications}
               title={t('certifications-title')}
             />
 

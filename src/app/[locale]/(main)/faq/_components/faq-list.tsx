@@ -7,15 +7,15 @@ import { useTranslations } from 'next-intl';
 import { CategoryBadge } from './faq-category-badge';
 import { AccordionItem } from './faq-accordion-items';
 import Empty from '@/components/shared/empty';
-import { FAQ_CATEGORIES, faqItem } from '@/lib/constants/faq.constant';
 import { container, faqList, itemVar } from '@/lib/animations/faq-animation';
+import { data } from '../../../../../../public/data/data';
 
 export default function FaqList() {
   // Translation
   const t = useTranslations('faq.list');
   const tCat = useTranslations('faq.categories');
   const tItems = useTranslations('faq.items');
-
+  const { faq_categories, faqItem } = data.faq
   // State
   const [activeCategory, setActiveCategory] = useState<FAQCategory | 'All'>(
     'All',
@@ -81,7 +81,7 @@ export default function FaqList() {
             />
           </motion.div>
 
-          {FAQ_CATEGORIES.map((cat) => (
+          {faq_categories.map((cat) => (
             <motion.div key={cat} variants={itemVar}>
               <CategoryBadge
                 label={tCat(cat)}

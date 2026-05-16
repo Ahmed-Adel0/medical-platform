@@ -1,14 +1,11 @@
 {
   "common": {
-    "title": "Medical Websites",
+    "title": "Medical",
     "description": "Providing trusted, patient-centered healthcare with compassion and excellence.",
     "contactUs": "Contact Us",
     "whatsappMessage": "Hello, I would like to inquire about your services."
   },
   "hero": {
-    "name": "Dr. Ali Hamed",
-    "title": "Professional Medical Care",
-    "description": "Specializing in providing modern medical care with expertise and full attention to patient comfort.",
     "cta": {
       "primary": "Book now",
       "secondary": "services"
@@ -300,9 +297,11 @@
   },
   "doctor": {
     "section-badge": "Meet Your Doctor",
+    "name": "Dr. Ali Hamed",
+    "title": "Professional Medical Care",
+    "description": "Specializing in providing modern medical care with expertise and full attention to patient comfort.",
     "section-title": "Expert Care You Can Trust",
     "section-subtitle": "Led by a board-certified specialist committed to your recovery and wellbeing.",
-    "name": "Dr. Ali Hamed",
     "specialty": "Orthopedic Surgery & Sports Medicine",
     "bio": "A board-certified orthopedic surgeon with over 15 years of experience in sports medicine and joint reconstruction. Dedicated to personalized, evidence-based care that helps patients recover faster and live better.",
     "license": "Medical License",

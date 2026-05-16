@@ -1,10 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
-import { DOCTOR_PROFILE } from '@/lib/constants/doctor.constant';
-import { EducationItem } from '@/lib/types/doctor/doctor';
 import DoctorPageHero from './_components/doctor-page-hero';
 import DoctorPageContent from './_components/doctor-page-content';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
+import { EducationItem } from '../../../../../../public/data/data.types';
+import { doctor_profile } from '../../../../../../public/data/data';
 
 type Props = {
   params: Promise<{
@@ -36,7 +36,7 @@ export async function generateMetadata(
       siteName: title,
       images: [
         {
-          url: DOCTOR_PROFILE.image, // Use the doctor's actual image
+          url: doctor_profile.image, // Use the doctor's actual image
           width: 800,
           height: 800,
           alt: title,
@@ -49,7 +49,7 @@ export async function generateMetadata(
       card: 'summary_large_image',
       title,
       description,
-      images: [DOCTOR_PROFILE.image],
+      images: [doctor_profile.image],
     },
   };
 }
@@ -67,7 +67,7 @@ export default async function DoctorProfilePage(
   const t = await getTranslations('doctor');
 
   // Merge static education entries with translated degree names
-  const education: EducationItem[] = DOCTOR_PROFILE.education.map((item, index) => ({
+  const education: EducationItem[] = doctor_profile.education.map((item, index) => ({
     ...item,
     degree: t(`education.${index}.degree`),
   }));
@@ -78,7 +78,7 @@ export default async function DoctorProfilePage(
         title={t('page-title')}
         subtitle={t('page-subtitle')}
       />
-      
+
       <ScrollReveal delay={0.1}>
         <DoctorPageContent
           name={t('name')}

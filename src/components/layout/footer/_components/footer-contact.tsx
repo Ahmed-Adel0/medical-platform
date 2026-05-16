@@ -4,32 +4,11 @@ import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { data } from '../../../../../public/data/data';
 
 export function FooterContact() {
   const t = useTranslations('footer.contact');
-
-  const contactItems = [
-    {
-      icon: Phone,
-      label: t('phone'),
-      href: 'tel:+966501234567',
-    },
-    {
-      icon: Mail,
-      label: t('email'),
-      href: 'mailto:info@medical.com',
-    },
-    {
-      icon: MapPin,
-      label: t('address'),
-      href: '#',
-    },
-    {
-      icon: Clock,
-      label: t('hours'),
-      href: '#',
-    },
-  ];
+  const { contactItems } = data.footer
 
   return (
     <motion.div
@@ -49,7 +28,7 @@ export function FooterContact() {
               className="group flex items-start gap-3 text-sm text-muted-foreground transition-colors hover:text-sidebar-primary"
             >
               <Icon className="mt-0.5 h-4 w-4 shrink-0 text-sidebar-primary" />
-              <span>{label}</span>
+              <span>{t(label)}</span>
             </Link>
           </li>
         ))}

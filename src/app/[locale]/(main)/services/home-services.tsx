@@ -1,12 +1,13 @@
 import { getTranslations } from 'next-intl/server';
-import { SERVICES } from '@/lib/constants/services.constant';
 import { Link } from '@/i18n/navigation';
 import SectionHeader from '@/components/shared/section-header';
 import { ServiceCard } from '@/components/shared/cards/service-card';
 import { ArrowRight } from 'lucide-react';
+import { data } from '../../../../../public/data/data';
 
 export default async function HomeServices() {
   const t = await getTranslations('services');
+  const { services } = data
 
   return (
     <section className="relative py-20 md:py-24 overflow-hidden bg-muted/30">
@@ -29,7 +30,7 @@ export default async function HomeServices() {
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.map(async (service) => {
+          {services.map(async (service) => {
             const tItems = await getTranslations('services.items');
             return (
               <ServiceCard
@@ -38,7 +39,6 @@ export default async function HomeServices() {
                 title={tItems(`${service.id}.title` as any)}
                 description={tItems(`${service.id}.description` as any)}
                 icon={service.icon}
-                href={`/services/${service.id}`}
               />
             );
           })}

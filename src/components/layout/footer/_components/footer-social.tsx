@@ -3,25 +3,30 @@
 import { motion } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+import { SocialLink } from '../../../../../public/data/data.types';
 
-import { 
-  FacebookIcon, 
-  XIcon, 
-  InstagramIcon, 
-  YoutubeIcon, 
-  LinkedinIcon 
+// استيراد الأيقونات الحقيقية
+import {
+  FacebookIcon,
+  XIcon,
+  InstagramIcon,
+  YoutubeIcon,
+  LinkedinIcon
 } from '@/components/shared/social-icons';
+import { data } from '../../../../../public/data/data';
 
-const SOCIAL_LINKS = [
-  { icon: FacebookIcon,  href: '#', label: 'Facebook'  },
-  { icon: XIcon,         href: '#', label: 'X'         },
-  { icon: InstagramIcon, href: '#', label: 'Instagram' },
-  { icon: YoutubeIcon,   href: '#', label: 'YouTube'   },
-  { icon: LinkedinIcon,  href: '#', label: 'LinkedIn'  },
-];
+const iconMap: Record<string, React.ComponentType> = {
+  Facebook: FacebookIcon,
+  X: XIcon,
+  Instagram: InstagramIcon,
+  YouTube: YoutubeIcon,
+  LinkedIn: LinkedinIcon,
+};
 
 export function FooterSocial() {
   const t = useTranslations('footer.social');
+
+  const { social_links } = data.footer;
 
   return (
     <motion.div
@@ -32,18 +37,23 @@ export function FooterSocial() {
       className="flex items-center gap-3"
     >
       <span className="sr-only">{t('followUs')}</span>
-      {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
-        <Link
-          key={label}
-          href={href as '#'}
-          aria-label={label}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground transition-all duration-200 hover:border-sidebar-primary hover:bg-sidebar-primary hover:text-white hover:scale-110"
-        >
-          <Icon />
-        </Link>
-      ))}
+      {social_links.map((link: SocialLink) => {
+        const IconComponent = iconMap[link.iconName];
+
+        return (
+          <Link
+            key={link.label}
+            href={link.href as '#'}
+            aria-label={link.label}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground transition-all duration-200 hover:border-sidebar-primary hover:bg-sidebar-primary hover:text-white hover:scale-110"
+          >
+            {/* ريندر للأيقونة لو موجودة في الماب */}
+            {IconComponent ? <IconComponent /> : null}
+          </Link>
+        );
+      })}
     </motion.div>
   );
 }
