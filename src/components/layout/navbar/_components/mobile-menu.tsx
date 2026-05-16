@@ -10,6 +10,7 @@ import { mobileMenuVariants } from '@/lib/animations/navbar-animation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { LanguageSwitcher } from './language-switcher';
+import { ModeToggle } from '@/components/shared/mode-toggle';
 
 export function MobileMenu() {
   // Translations
@@ -88,15 +89,16 @@ export function MobileMenu() {
                 </Button>
                 <Button
                   onClick={() => setIsOpen(false)}
-                  className="w-full sm:w-auto px-6 py-2 text-sm sm:text-base bg-linear-to-tl from-[#0449d2] to-[#71eaff] text-white rounded font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
+                  className="w-full sm:w-auto px-6 py-2 text-sm sm:text-base bg-linear-to-tl from-primary to-secondary text-white rounded font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
                 >
                   <Link href="/register">{tAuth('register.title')}</Link>
                 </Button>
               </div>
 
-              {/* Language Switcher Section */}
-              <div className='w-full border-t border-border pt-4'>
+              {/* Language Switcher & Theme Toggle Section */}
+              <div className='w-full border-t border-border pt-4 flex items-center justify-between'>
                 <LanguageSwitcher />
+                <ModeToggle />
               </div>
             </div>
           </motion.div>

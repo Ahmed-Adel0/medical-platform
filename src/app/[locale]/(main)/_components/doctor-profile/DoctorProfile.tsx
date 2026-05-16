@@ -25,11 +25,12 @@ export default function DoctorProfile() {
   }));
 
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#0c0c2e] via-[#0e1a4a] to-[#03033b] py-20 sm:py-28">
+    <section className="relative w-full overflow-hidden bg-gradient-to-br from-background via-muted/20 to-background py-20 md:py-24">
+
       {/* Background blobs */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[-10%] start-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/10 blur-[100px]" />
-        <div className="absolute bottom-[-10%] end-[-10%] w-[40%] h-[40%] rounded-full bg-cyan-400/10 blur-[100px]" />
+        <div className="absolute top-[-10%] start-[-10%] w-[40%] h-[40%] rounded-full bg-primary/8 blur-[100px]" />
+        <div className="absolute bottom-[-10%] end-[-10%] w-[40%] h-[40%] rounded-full bg-secondary/15 blur-[100px]" />
       </div>
 
       <div className="container mx-auto px-4 xl:px-20 relative z-10">
@@ -38,7 +39,7 @@ export default function DoctorProfile() {
           badge={t('section-badge')}
           title={t('section-title')}
           subtitle={t('section-subtitle')}
-          theme="dark"
+          theme="light"
           className="mb-16"
         />
 
@@ -83,29 +84,25 @@ export default function DoctorProfile() {
 
             {/* CTA Button */}
             <Button
-              asChild
-              className="self-start h-auto inline-flex items-center gap-2 px-7 py-3 text-sm font-bold text-white rounded-full bg-gradient-to-r from-[#0449d2] to-[#71eaff] shadow-lg shadow-blue-700/30 hover:opacity-90 hover:text-white transition-opacity border-none"
+              onClick={scrollToSection}
+              className="self-start h-auto inline-flex items-center gap-2 px-8 py-4 text-base font-bold text-white rounded-full bg-gradient-to-r from-primary to-secondary shadow-lg shadow-blue-700/30 hover:opacity-90 hover:text-white transition-all border-none animate-cta-pulse"
             >
-              <Button
-                onClick={scrollToSection}
-                className="flex items-center gap-2"
+              {t('cta')}
+              <svg
+                className="w-5 h-5 rtl:rotate-180"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
               >
-                {t('cta')}
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                  />
-                </svg>
-              </Button>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
             </Button>
+
           </div>
         </div>
       </div>

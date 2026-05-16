@@ -36,6 +36,7 @@ export default function TestimonialTitle() {
           src="/assets/images/clincal.png"
           alt="clinc"
           fill
+          sizes="(max-width: 768px) 100vw, 50vw"
           className="rounded-xl object-cover"
         />
       </div>

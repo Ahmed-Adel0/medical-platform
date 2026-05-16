@@ -8,7 +8,7 @@ interface DoctorEducationProps {
 export default function DoctorEducation({ education, title }: DoctorEducationProps) {
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-semibold uppercase tracking-widest text-[#71eaff]">
+      <h3 className="text-sm font-semibold uppercase tracking-widest text-secondary">
         {title}
       </h3>
       <ul className="space-y-3">
@@ -18,7 +18,7 @@ export default function DoctorEducation({ education, title }: DoctorEducationPro
             className="flex gap-3 items-start p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm"
           >
             {/* Timeline dot */}
-            <div className="mt-1 flex-shrink-0 w-2 h-2 rounded-full bg-gradient-to-br from-[#0449d2] to-[#71eaff]" />
+            <div className="mt-1 flex-shrink-0 w-2 h-2 rounded-full bg-gradient-to-br from-primary to-secondary" />
             <div>
               {/* degree comes from i18n via parent */}
               <p className="text-sm font-semibold text-white">{item.degree}</p>

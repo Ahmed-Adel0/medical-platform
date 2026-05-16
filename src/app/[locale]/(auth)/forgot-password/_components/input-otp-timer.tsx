@@ -93,7 +93,7 @@ const InputOTPWithResendTimerDemo = ({
             <button
               type="button"
               onClick={resendOtp}
-              className="text-blue-600 underline"
+              className="text-primary underline"
             >
               {t('verifyPassword.otp-resend')}
             </button>

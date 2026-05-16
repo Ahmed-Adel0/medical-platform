@@ -15,6 +15,7 @@ import { Link } from '@/i18n/navigation'
 import { registerFields } from './data/inputs'
 import FormComponent from './_components/FormComponent'
 import { Form } from '@/components/ui/form'
+import { UserPlus } from 'lucide-react'
 
 function RegisterPage() {
     const t = useTranslations('auth.register')
@@ -40,21 +41,34 @@ function RegisterPage() {
     }
 
     return (
-        <main className='flex justify-center items-center min-h-[calc(100vh-64.8px)] px-6 sm:px-0'>
-            <section className='w-full max-w-sm mx-auto flex flex-col justify-center'>
-                <div className='space-y-5'>
+        <main className="relative flex justify-center items-center min-h-[calc(100vh-64.8px)] px-4 py-8 overflow-hidden">
+            {/* Decorative background */}
+            <div className="absolute inset-0 pointer-events-none">
+                <div className="absolute top-[-20%] end-[-10%] w-96 h-96 rounded-full bg-primary/8 blur-[140px]" />
+                <div className="absolute bottom-[-20%] start-[-10%] w-96 h-96 rounded-full bg-secondary/15 blur-[140px]" />
+            </div>
 
-                    <h1 className='text-center text-2xl font-semibold'>
-                        {t('title')}
-                    </h1>
+            <section className="relative z-10 w-full max-w-md mx-auto flex flex-col justify-center">
+                {/* Card */}
+                <div className="bg-card border border-border/60 rounded-3xl shadow-2xl shadow-primary/5 p-8 sm:p-10 space-y-7">
+
+                    {/* Header */}
+                    <div className="text-center space-y-2">
+                        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mb-2">
+                            <UserPlus className="text-primary" size={24} />
+                        </div>
+                        <h1 className="text-2xl font-bold text-foreground">
+                            {t('title')}
+                        </h1>
+                    </div>
+
                     <Form {...form}>
                         <form
                             onSubmit={form.handleSubmit(onSubmit)}
-                            className='space-y-4'
+                            className='space-y-5'
                         >
                             {/* GRID FIELDS */}
-                            <div className="grid grid-cols-2 gap-2">
-
+                            <div className="grid grid-cols-2 gap-3">
                                 {registerFields(t).map((field) => (
                                     <div
                                         key={field.name}
@@ -71,13 +85,12 @@ function RegisterPage() {
                                         />
                                     </div>
                                 ))}
-
                             </div>
 
                             {/* SUBMIT */}
                             <Button
                                 type='submit'
-                                className='w-full'
+                                className='w-full h-11 font-bold rounded-xl bg-gradient-to-r from-primary to-[#0ea5e9] hover:opacity-90 shadow-md shadow-primary/20 transition-all duration-200 hover:scale-[1.01]'
                                 disabled={loading}
                             >
                                 {loading ? t('loading') : t('submit')}
@@ -90,11 +103,11 @@ function RegisterPage() {
                                 onClick={handleGoogleRegister}
                             />
 
-                            <p className='text-center text-sm text-gray-600'>
+                            <p className='text-center text-sm text-muted-foreground pt-2 border-t border-border'>
                                 {t('haveAccount')}{' '}
                                 <Link
                                     href='/login'
-                                    className='text-blue-600 hover:underline'
+                                    className='text-primary font-semibold hover:underline underline-offset-4'
                                 >
                                     {t('login')}
                                 </Link>
@@ -102,7 +115,6 @@ function RegisterPage() {
 
                         </form>
                     </Form>
-
                 </div>
             </section>
         </main>

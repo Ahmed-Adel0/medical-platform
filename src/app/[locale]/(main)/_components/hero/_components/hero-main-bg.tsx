@@ -41,7 +41,7 @@ function HeroMainBg() {
                         strokeOpacity="0.05"
                     />
                     <circle cx="60" cy="60" r="4" stroke="#00C2FF" strokeWidth="0.5" fill="none" strokeOpacity="0.15" />
-                    <circle cx="60" cy="60" r="1.5" fill="#00C2FF" fillOpacity="0.1" />
+                    <circle cx="60" cy="60" r="1.5" className="fill-primary" fillOpacity="0.1" />
                     <circle cx="20" cy="20" r="3" stroke="#FFFFFF" strokeWidth="0.3" fill="none" strokeOpacity="0.1" />
                     <circle cx="20" cy="20" r="1" fill="#FFFFFF" fillOpacity="0.08" />
                     <circle cx="100" cy="100" r="3" stroke="#FFFFFF" strokeWidth="0.3" fill="none" strokeOpacity="0.1" />

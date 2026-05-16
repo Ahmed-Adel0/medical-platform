@@ -7,7 +7,8 @@ export default async function HomeFAQ() {
   const t = await getTranslations('faq.hero');
 
   return (
-    <Section className="py-15 bg-white">
+    <Section className="bg-background">
+
       <div className="container mx-auto px-4">
         <SectionHeader
           badge={t('badge')}

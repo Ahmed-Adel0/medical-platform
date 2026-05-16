@@ -1,7 +1,9 @@
 import ServicesHero from './_components/services-hero';
 import ServicesGrid from './_components/services-grid';
-import { setRequestLocale, getTranslations } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
+import { ScrollReveal } from '@/components/shared/scroll-reveal';
 
 type Props = {
   params: Promise<{
@@ -21,6 +23,28 @@ export async function generateMetadata(
   return {
     title: t('page-title'),
     description: t('page-subtitle'),
+    openGraph: {
+      title: t('page-title'),
+      description: t('page-subtitle'),
+      url: `https://medical-platform.com/${locale}/services`,
+      siteName: t('page-title'),
+      images: [
+        {
+          url: '/services-og.jpg',
+          width: 1200,
+          height: 630,
+          alt: t('page-title'),
+        },
+      ],
+      locale: locale,
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: t('page-title'),
+      description: t('page-subtitle'),
+      images: ['/services-og.jpg'],
+    },
   };
 }
 
@@ -31,7 +55,9 @@ export default async function ServicesPage({ params }: Props) {
   return (
     <main>
       <ServicesHero />
-      <ServicesGrid />
+      <ScrollReveal>
+        <ServicesGrid />
+      </ScrollReveal>
     </main>
   );
 }

@@ -32,14 +32,14 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   const isDark = theme === 'dark';
 
-  const accent = isDark ? '#71eaff' : '#2980CE';
-  const accentClass = isDark ? 'text-[#71eaff]' : 'text-[#2980CE]';
+  const badgeText = isDark ? 'text-white' : 'text-brand-primary';
   const badgeBg = isDark
-    ? 'bg-[#71eaff]/10 border border-[#71eaff]/20'
-    : 'bg-[#2980CE]/10 border border-[#2980CE]/20';
+    ? 'bg-white/10 border border-white/20'
+    : 'bg-brand-primary/10 border border-brand-primary/20';
   const titleColor = isDark ? 'text-white' : 'text-foreground';
-  const subtitleColor = isDark ? 'text-white/70' : 'text-foreground/80';
-  const descriptionColor = isDark ? 'text-white/50' : 'text-muted-foreground';
+  const subtitleColor = isDark ? 'text-white/80' : 'text-muted-foreground';
+  const descriptionColor = isDark ? 'text-white/60' : 'text-muted-foreground/80';
+
 
   return (
     <div
@@ -52,14 +52,15 @@ export default function SectionHeader({
       {badge && (
         <span
           className={cn(
-            'inline-block text-xs font-semibold uppercase tracking-widest rounded-full px-4 py-1.5',
-            accentClass,
+            'inline-block text-xs font-bold uppercase tracking-widest rounded-full mb-5 px-4 py-1.5',
+            badgeText,
             badgeBg
           )}
         >
           {badge}
         </span>
       )}
+
 
       {/* Main title — always same scale across all sections */}
       <Tag
@@ -73,7 +74,7 @@ export default function SectionHeader({
 
       {/* Subtitle — always same scale */}
       {subtitle && (
-        <p className={cn('text-base sm:text-lg font-medium max-w-xl', subtitleColor)}>
+        <p className={cn('text-base sm:text-lg font-medium max-w-xl mt-2', subtitleColor)}>
           {subtitle}
         </p>
       )}

@@ -31,19 +31,19 @@ export const TestimonialCard = ({
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
       >
-        <div className="flex size-16 items-center justify-center rounded-full border-2 border-white bg-linear-to-br from-[#2980CE] to-[#6DD5FA] text-2xl font-bold text-white shadow-lg min-[400px]:size-20 min-[400px]:border-4 sm:size-28 md:size-24">
+        <div className="flex size-16 items-center justify-center rounded-full border-2 border-background bg-gradient-to-br from-primary to-[#0ea5e9] text-2xl font-bold text-white shadow-lg min-[400px]:size-20 min-[400px]:border-4 sm:size-28 md:size-24">
           {testimonial.name?.charAt(0).toUpperCase()}
         </div>
       </div>
 
       {/* Card */}
       <div
-        className="relative flex flex-1 flex-col rounded-xl bg-white px-3 pt-12 pb-3 min-[400px]:rounded-2xl sm:rounded-3xl sm:pt-16 md:pt-12 lg:rounded-[32px]"
+        className="relative flex flex-1 flex-col rounded-xl bg-card px-3 pt-12 pb-3 min-[400px]:rounded-2xl sm:rounded-3xl sm:pt-16 md:pt-12 lg:rounded-[32px] border border-border/60 shadow-sm"
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
       >
         {/* Name */}
-        <h3 className="mb-3 text-center text-base font-semibold text-[#27272A] min-[400px]:mb-4 min-[400px]:text-sm sm:mb-6 sm:text-lg md:mb-4">
+        <h3 className="mb-3 text-center text-base font-semibold text-foreground min-[400px]:mb-4 min-[400px]:text-sm sm:mb-6 sm:text-lg md:mb-4">
           {testimonial.name}
         </h3>
 
@@ -53,12 +53,12 @@ export const TestimonialCard = ({
         </div>
 
         {/* Message */}
-        <p className="wrap-break-words mb-2 flex-1 text-center leading-relaxed font-medium whitespace-normal text-[#27272A] min-[400px]:mb-3 sm:mb-4 lg:mb-7">
+        <p className="wrap-break-words mb-2 flex-1 text-center leading-relaxed font-medium whitespace-normal text-foreground min-[400px]:mb-3 sm:mb-4 lg:mb-7">
           {testimonial.message}
         </p>
 
         {/* Date */}
-        <p className="text-center text-[10px] text-gray-400 min-[400px]:text-xs sm:text-sm">
+        <p className="text-center text-[10px] text-muted-foreground min-[400px]:text-xs sm:text-sm">
           {formattedDate}
         </p>
       </div>

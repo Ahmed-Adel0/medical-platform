@@ -5,6 +5,8 @@ import SectionHeader from '@/components/shared/section-header';
 import TestimonialsCarousel from './testimonial-carousel';
 import StartFeedback from './start-feedback';
 
+import Section from '@/components/shared/section';
+
 export default async function Testimonials() {
   // Translation
   const t = await getTranslations('testimonials');
@@ -14,22 +16,27 @@ export default async function Testimonials() {
   const result = await useGetTestimonials(supabase);
 
   return (
-    <section className="py-8">
+    <Section>
+
       {/* Title */}
       <SectionHeader
         badge={t('section-badge')}
         title={t('page-title')}
         subtitle={t('page-subtitle')}
         theme="light"
+        className="mb-12"
       />
+
 
       {/* Testimonials Carousel */}
       <TestimonialsCarousel feedback={result.data} />
 
       {/*  Feedback */}
-      <div className='px-4'>
+      <div className='w-full'>
         <StartFeedback />
       </div>
-    </section>
+
+    </Section>
+
   );
 }

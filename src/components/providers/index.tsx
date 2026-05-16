@@ -3,6 +3,8 @@ import { Toaster } from '../ui/sonner';
 import ReactQueryProvider from './components/react-query-provider';
 import UserEmailProvider from './app/forget-password/email-provider';
 
+import { ThemeProvider } from '../theme-provider';
+
 type Props = {
   children: React.ReactNode;
   locale: string;
@@ -11,10 +13,12 @@ type Props = {
 export default async function RootLayout({ children }: Props) {
   return (
     <NextIntlClientProvider>
-      <ReactQueryProvider>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ReactQueryProvider>
         <Toaster />
         <UserEmailProvider>{children}</UserEmailProvider>
-      </ReactQueryProvider>
+        </ReactQueryProvider>
+      </ThemeProvider>
     </NextIntlClientProvider>
   );
 }

@@ -10,12 +10,12 @@ export default function Hero() {
     const t = useTranslations("hero");
 
     return (
-        <section className="relative lg:h-[calc(95vh-64px)] min-h-[calc(95vh-64px)] w-full flex justify-center overflow-hidden bg-gradient-to-br from-[#342d9e] to-[#03033b]">
+        <section className="relative lg:h-[calc(100vh-64px)] min-h-[calc(100vh-64px)] w-full flex justify-center overflow-hidden bg-gradient-to-br from-primary/20 to-background/80">
             <HeroMainBg />
             {/* Background */}
             <div className="absolute inset-0 z-0">
-                <div className="absolute top-[-15%] left-[-15%] w-[50%] h-[50%] rounded-full bg-blue-500/10 blur-[120px]" />
-                <div className="absolute bottom-[-15%] right-[-15%] w-[50%] h-[50%] rounded-full bg-indigo-500/10 blur-[120px]" />
+                <div className="absolute top-[-15%] left-[-15%] w-[50%] h-[50%] rounded-full bg-muted0/10 blur-[120px]" />
+                <div className="absolute bottom-[-15%] right-[-15%] w-[50%] h-[50%] rounded-full bg-primary/10 blur-[120px]" />
             </div>
 
             <div className="container mx-autosm:px-6 relative z-10 xl:px-20 px-4">

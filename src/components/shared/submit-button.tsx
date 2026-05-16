@@ -35,7 +35,7 @@ export default function SubmitButton({
       <div>
         <Button
           disabled={isPending || (!isValid && isSubmitting)}
-          className="w-full cursor-pointer rounded-xl bg-[#0059BB] py-6 text-base hover:bg-[#044387]"
+          className="w-full cursor-pointer rounded-xl bg-primary py-6 text-base hover:bg-[#044387]"
         >
           {isPending ? t(loading) : t(text)} <SendHorizontal />
         </Button>
@@ -48,7 +48,7 @@ export default function SubmitButton({
                 span: (chunk: React.ReactNode) =>
                   link ? (
                     <Link href={link}>
-                      <span className="text-sm font-bold text-blue-600 hover:underline">
+                      <span className="text-sm font-bold text-primary hover:underline">
                         {chunk}
                       </span>
                     </Link>

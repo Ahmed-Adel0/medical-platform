@@ -11,22 +11,25 @@ export default function StartFeedback() {
 
   return (
     <motion.section
-      initial={{ scale: 0.95, opacity: 0, width: '75%', borderRadius: '30px', backgroundColor: '#62aeff' }}
-      whileInView={{ scale: 1, opacity: 1, width: '100%', borderRadius: 0, backgroundColor: '#0059BB' }}
-      // viewport={{ once: true, amount: 0.3 }}
+      initial={{ scale: 0.95, opacity: 0, borderRadius: '24px' }}
+      whileInView={{ scale: 1, opacity: 1, borderRadius: '0px' }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="mx-auto flex h-60 flex-col items-center justify-center space-y-4 shadow-2xl"
+      className="mx-auto flex h-64 flex-col items-center justify-center space-y-5 bg-gradient-to-r from-primary via-[#0284c7] to-[#0ea5e9] shadow-2xl shadow-primary/30"
     >
-      <ClipboardPenLine className="size-8 text-white" />
-      <h2 className="text-2xl font-bold text-white">{t('page-form-title')}</h2>
-      <p className="px-2 text-center text-[#bed9f4]">
-        {t('page-form-subtitle')}
-      </p>
+      <div className="flex items-center justify-center w-12 h-12 rounded-full bg-white/15 border border-white/20">
+        <ClipboardPenLine className="size-6 text-white" />
+      </div>
+      <div className="text-center space-y-1.5 px-4">
+        <h2 className="text-2xl font-bold text-white">{t('page-form-title')}</h2>
+        <p className="text-white/75 text-sm max-w-sm mx-auto">
+          {t('page-form-subtitle')}
+        </p>
+      </div>
       <Link href={'/testimonial'}>
-        <Button className="w-32 cursor-pointer rounded-md bg-white py-5 text-base font-medium text-[#0059BB] hover:bg-blue-100 hover:text-black">
+        <Button className="px-8 py-5 rounded-full bg-white text-primary font-bold hover:bg-white/90 hover:text-primary shadow-lg shadow-black/10 transition-all hover:scale-105">
           {t('form-button')}
         </Button>
       </Link>
-    </motion.section >
+    </motion.section>
   );
 }

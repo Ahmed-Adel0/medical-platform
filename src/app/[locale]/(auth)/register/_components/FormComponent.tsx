@@ -36,7 +36,7 @@ export default function FormComponent({
             name={name}
             render={({ field }) => (
                 <FormItem>
-                    <FormLabel className='text-foreground'>
+                    <FormLabel className='text-muted-foreground font-medium text-sm'>
                         {label}
                     </FormLabel>
 
@@ -45,11 +45,13 @@ export default function FormComponent({
                             {...field}
                             type={type}
                             placeholder={placeholder}
+                            className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
                         />
                     </FormControl>
 
                     {error && (
-                        <p className="text-red-500 text-sm">
+                        <p className="text-xs text-destructive flex items-center gap-1 mt-1">
+                            <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
                             {getError(error)}
                         </p>
                     )}

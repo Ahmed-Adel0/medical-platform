@@ -1,8 +1,58 @@
 import { getTranslations } from 'next-intl/server';
+import type { Metadata } from 'next';
 import { DOCTOR_PROFILE } from '@/lib/constants/doctor.constant';
 import { EducationItem } from '@/lib/types/doctor/doctor';
 import DoctorPageHero from './_components/doctor-page-hero';
 import DoctorPageContent from './_components/doctor-page-content';
+import { ScrollReveal } from '@/components/shared/scroll-reveal';
+
+type Props = {
+  params: Promise<{
+    id: string;
+    locale: string;
+  }>;
+};
+
+export async function generateMetadata(
+  { params }: Props
+): Promise<Metadata> {
+  const { id, locale } = await params;
+  const t = await getTranslations<'doctor'>({
+    locale,
+    namespace: 'doctor',
+  });
+
+  // In a real app, you would fetch doctor details using `id`
+  const title = t('name');
+  const description = t('specialty');
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url: `https://medical-platform.com/${locale}/doctors/${id}`,
+      siteName: title,
+      images: [
+        {
+          url: DOCTOR_PROFILE.image, // Use the doctor's actual image
+          width: 800,
+          height: 800,
+          alt: title,
+        },
+      ],
+      locale: locale,
+      type: 'profile',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [DOCTOR_PROFILE.image],
+    },
+  };
+}
 
 export default async function DoctorProfilePage(
   props: { params: Promise<{ id: string; locale: string }> }
@@ -23,27 +73,29 @@ export default async function DoctorProfilePage(
   }));
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-[#0c0c2e] via-[#0e1a4a] to-[#03033b]">
+    <main className="min-h-screen bg-gradient-to-br from-background via-background/90 to-background/80">
       <DoctorPageHero
         title={t('page-title')}
         subtitle={t('page-subtitle')}
       />
       
-      <DoctorPageContent
-        name={t('name')}
-        specialty={t('specialty')}
-        bio={t('bio')}
-        licenseLabel={t('license')}
-        experienceLabel={t('experience')}
-        education={education}
-        educationTitle={t('education-title')}
-        certificationsTitle={t('certifications-title')}
-        statsLabels={{
-          cases: t('stats.cases'),
-          surgeries: t('stats.surgeries'),
-          branches: t('stats.branches'),
-        }}
-      />
+      <ScrollReveal delay={0.1}>
+        <DoctorPageContent
+          name={t('name')}
+          specialty={t('specialty')}
+          bio={t('bio')}
+          licenseLabel={t('license')}
+          experienceLabel={t('experience')}
+          education={education}
+          educationTitle={t('education-title')}
+          certificationsTitle={t('certifications-title')}
+          statsLabels={{
+            cases: t('stats.cases'),
+            surgeries: t('stats.surgeries'),
+            branches: t('stats.branches'),
+          }}
+        />
+      </ScrollReveal>
     </main>
   );
 }

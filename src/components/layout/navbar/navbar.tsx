@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { LanguageSwitcher } from './_components/language-switcher';
 import { Button } from '@/components/ui/button';
 import { useTranslations } from 'next-intl';
+import { ModeToggle } from '@/components/shared/mode-toggle';
 
 export default function Navbar() {
   const t = useTranslations('auth');
@@ -21,7 +22,8 @@ export default function Navbar() {
         <div className="flex items-center gap-2 md:gap-4">
           <DesktopMenu />
           <div className='hidden md:flex items-center gap-2'>
-            {/* Desktop Language Switcher & Auth Buttons */}
+            {/* Desktop Language Switcher, Theme Toggle & Auth Buttons */}
+            <ModeToggle />
             <LanguageSwitcher />
             <div className="flex items-center gap-2 ms-2 border-s border-border ps-4">
               {/* Auth Buttons */}
@@ -29,8 +31,9 @@ export default function Navbar() {
                 <Link href="/login">{t('login.title')}</Link>
               </Button>
               <button
-                className="w-full sm:w-auto px-5 py-2 text-sm bg-gradient-to-r from-[#0449d2] to-[#71eaff] text-white rounded-full font-bold shadow-lg shadow-blue-700/30 transition-all hover:opacity-90"
+                className="w-full sm:w-auto px-5 py-2 text-sm bg-gradient-to-r from-primary to-secondary text-white rounded-full font-bold shadow-lg shadow-blue-700/30 transition-all hover:opacity-90 animate-cta-pulse"
               >
+
                 <Link href="/register">{t('register.title')}</Link>
               </button>
             </div>
