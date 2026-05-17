@@ -1,132 +1,90 @@
 'use client'
+import { toast } from "sonner"
+import { LoginPayload } from "../schemas/login.schema"
+import { supabaseBrowser } from "@/lib/api/client"
+import { useMutation } from "@tanstack/react-query"
+import { useRouter } from "@/i18n/navigation"
+import { useTranslations } from "next-intl"
 
-import { useState } from 'react'
-import { AuthState } from '../types'
-import { LoginPayload } from '../schemas/login.schema'
-import { toast } from 'sonner'
+const mapLoginResponseToKey = (statusOrMessage: string, isSuccess = false): string => {
+    if (isSuccess) {
+        return 'success.logged_in';
+    }
+    const msg = statusOrMessage.toLowerCase();
 
+    if (msg.includes('invalid login credentials') || msg.includes('invalid email or password')) {
+        return 'errors.invalid_credentials';
+    }
+    if (msg.includes('email_not_confirmed') || msg.includes('confirm your email')) {
+        return 'errors.email_not_confirmed';
+    }
+    if (msg.includes('network') || msg.includes('fetch')) {
+        return 'errors.network_error';
+    }
+
+    return 'errors.generic_login_error';
+};
 
 function useLogin() {
-    const [state, setState] = useState<AuthState>({
-        status: 'idle',
-        message: '',
-    })
+    const router = useRouter()
+    const t = useTranslations("auth.login")
 
-    const isLoading = state.status === 'loading'
-    const isSuccess = state.status === 'success'
-    const isError = state.status === 'error'
+    const signInWithPassword = useMutation({
+        mutationFn: async ({ email, password }: LoginPayload) => {
+            const { data, error } = await supabaseBrowser.auth.signInWithPassword({
+                email,
+                password,
+            });
 
-    const signInWithPassword = async ({
-        email,
-        password,
-    }: LoginPayload) => {
-        if (!email || !password) {
-            setState({
-                status: 'error',
-                message: 'Email or password missing',
-            })
+            if (error) throw error;
+            return data;
+        },
+        onSuccess: () => {
+            const successKey = mapLoginResponseToKey('', true);
+            toast.success(t(successKey as any));
 
-            return
+            router.push('/');
+            router.refresh();
+        },
+        onError: (error: any) => {
+            console.error("Supabase Login Error:", error);
+            const translationKey = mapLoginResponseToKey(error?.message || '');
+            toast.error(t(translationKey as any));
+        },
+    });
+
+    const signInWithProvider = (provider: string) => { }
+
+    const signOut = useMutation({
+        mutationFn: async () => {
+            const { error } = await supabaseBrowser.auth.signOut();
+            if (error) throw error;
+        },
+        onSuccess: () => {
+            toast.success(t('success.logged_out' as any));
+            router.push('/login');
+            router.refresh();
+        },
+        onError: (error: any) => {
+            console.error("Logout Error:", error);
+            toast.error(t('errors.generic_logout_error' as any));
         }
-
-        try {
-            setState({
-                status: 'loading',
-                message: 'Signing in...',
-            })
-            // const res = await loginApi({ email, password })
-            // dispatch(login(res.data))
-            setState({
-                status: 'success',
-                message: 'Authentication successful',
-            })
-            toast.success('Logged In')
-        } catch (error) {
-            const err =
-                error instanceof Error
-                    ? error.message
-                    : 'Something went wrong'
-
-            setState({
-                status: 'error',
-                message: err,
-            })
-        }
-    }
-
-    const signInWithProvider = async (providerName: string) => {
-        try {
-            setState({
-                status: 'loading',
-                message: 'Connecting provider...',
-            })
-
-            // await providerLogin(providerName)
-
-            setState({
-                status: 'success',
-                message: 'Provider login successful',
-            })
-        } catch (error) {
-            const err =
-                error instanceof Error
-                    ? error.message
-                    : 'Provider login failed'
-
-            setState({
-                status: 'error',
-                message: err,
-            })
-        }
-    }
-
-    const signOut = async () => {
-        try {
-            setState({
-                status: 'loading',
-                message: 'Logging out...',
-            })
-
-            // await logoutApi()
-
-            // dispatch(logout())
-
-            setState({
-                status: 'idle',
-                message: '',
-            })
-        } catch (error) {
-            const err =
-                error instanceof Error
-                    ? error.message
-                    : 'Failed to logout'
-
-            setState({
-                status: 'error',
-                message: err,
-            })
-        }
-    }
-
-    const reset = () => {
-        setState({
-            status: 'idle',
-            message: '',
-        })
-    }
+    });
 
     return {
-        //-> response
-        state,
-        //-> stats
-        isLoading,
-        isSuccess,
-        isError,
-        //-> functions
-        signInWithPassword,
+        signInWithPassword: signInWithPassword.mutate,
+        signOut: signOut.mutate,
         signInWithProvider,
-        signOut,
-        reset,
+
+        isLoading: signInWithPassword.isPending,
+        isSuccess: signInWithPassword.isSuccess,
+        isError: signInWithPassword.isError,
+
+        errorMessage: signInWithPassword.error
+            ? t(mapLoginResponseToKey(signInWithPassword.error.message) as any)
+            : null,
+
+        isLoggingOut: signInWithPassword.isPending,
     }
 }
 

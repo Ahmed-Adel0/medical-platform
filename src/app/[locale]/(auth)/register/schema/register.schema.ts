@@ -15,12 +15,12 @@ export const registerSchema = z.object({
 
     password: z
         .string()
-        .min(8, 'password_error'),
+        .min(9, 'password_error'),
 
     confirmPassword: z
         .string(),
 
-    role: z.enum(['patient', 'doctor']),
+    role: z.enum(['PATIENT', 'DOCTOR', 'ADMIN']),
 })
     .refine((data) => data.password === data.confirmPassword, {
         message: 'confirmPassword_error',
@@ -35,5 +35,5 @@ export const registerDefaultValues: registerPayload = {
     phone: '',
     password: '',
     confirmPassword: '',
-    role: 'patient',
+    role: 'PATIENT', //-> default
 }
