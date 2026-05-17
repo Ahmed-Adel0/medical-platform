@@ -31,7 +31,7 @@ function RegisterPage() {
     })
     const loading = form.formState.isSubmitting || isLoading
     const onSubmit = async (data: registerPayload) => {
-        // await signUpWithPassword(data)
+        await signUpWithPassword(data)
         console.log(data)
     }
     const handleGoogleRegister = () => {

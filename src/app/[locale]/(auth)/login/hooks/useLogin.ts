@@ -62,7 +62,7 @@ function useLogin() {
         },
         onSuccess: () => {
             toast.success(t('success.logged_out' as any));
-            router.push('/login');
+            router.push('/');
             router.refresh();
         },
         onError: (error: any) => {
