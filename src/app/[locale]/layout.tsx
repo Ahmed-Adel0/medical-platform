@@ -50,7 +50,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <body
         className={`${alexandria.variable} font-sans antialiased flex flex-col min-h-screen [@media(min-width:1920px)]:container [@media(min-width:1920px)]:mx-auto`}
       >

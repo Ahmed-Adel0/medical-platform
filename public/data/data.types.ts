@@ -1,4 +1,7 @@
-// ─── Doctor Profile Types ────────────────────────────────────────────────────
+export interface NavigationLink {
+  pathname: string;
+  labelKey: string;
+}
 
 /** Static / non-translatable doctor data stored in the constant */
 export interface DoctorStatic {
@@ -30,4 +33,21 @@ export interface DoctorStats {
   cases: number;
   surgeries: number;
   branches: number;
+}
+
+// 
+
+export interface SocialLink {
+  iconName: string;
+  href: string;
+  label: string;
+}
+//
+
+export interface ReviewItem {
+  id: string;
+  created_at: string;
+  name: string;
+  rating: number;
+  message: string;
 }

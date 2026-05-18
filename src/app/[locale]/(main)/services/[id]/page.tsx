@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
-import { SERVICES } from '@/lib/constants/services.constant';
 import { notFound } from 'next/navigation';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
+import { data } from '../../../../../../public/data/data';
 
 type Props = {
   params: Promise<{
@@ -11,9 +11,11 @@ type Props = {
   }>;
 };
 
+const { services } = data;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, locale } = await params;
-  const serviceExists = SERVICES.some((s) => s.id === id);
+  const serviceExists = services.some((s) => s.id === id);
   if (!serviceExists) return {};
 
   const t = await getTranslations<'services.items'>({ locale, namespace: 'services.items' });
@@ -46,11 +48,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [`/services/${id}-og.jpg`],
     },
   };
-}
+};
 
 export default async function ServiceDetailsPage({ params }: Props) {
   const { id, locale } = await params;
-  const service = SERVICES.find((s) => s.id === id);
+  const service = services.find((s) => s.id === id);
 
   if (!service) {
     notFound();
@@ -75,7 +77,7 @@ export default async function ServiceDetailsPage({ params }: Props) {
               <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
                 {tItems(`${id}.description` as any)}
               </p>
-              
+
               <div className="border-t border-border pt-8 mt-8">
                 <h3 className="text-xl font-bold text-foreground mb-6">{t('page-title')}</h3>
                 <ul className="space-y-3">
@@ -95,4 +97,4 @@ export default async function ServiceDetailsPage({ params }: Props) {
       </div>
     </main>
   );
-}
+};

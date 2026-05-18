@@ -1,39 +1,40 @@
-import z from "zod"
+import { z } from "zod";
 
-export const UserSchema = z.object({
-    id: z.string(),
+// profiles
+const BaseUserFields = z.object({
+    id: z.string().uuid(),
     username: z.string(),
     email: z.string().email(),
+    status: z.enum(['PENDING', 'ACTIVE', 'SUSPENDED']),
+    createdAt: z.string().datetime(),
+});
 
-    firstName: z.string(),
-    lastName: z.string(),
-
-    role: z.enum(['USER', 'ADMIN', 'MODERATOR']),
-
-    permissions: z.array(z.string()),
-
-    status: z.enum(['PENDING', 'SUCCESS', 'ERROR']),
-    verified: z.boolean(),
-
-    authProvider: z.enum(['EMAIL', 'GOOGLE']),
-
-    preferences: z.object({
-        language: z.string(),
-        darkMode: z.boolean(),
-        notifications: z.object({
-            email: z.boolean(),
-            push: z.boolean(),
-            sms: z.boolean(),
-        }),
+const PatientUserSchema = BaseUserFields.extend({
+    role: z.literal('PATIENT'),
+    patientProfile: z.object({
+        dateOfBirth: z.string(),
+        bloodType: z.string(),
+        medicalHistory: z.array(z.string()),
     }),
+});
 
-    security: z.object({
-        twoFactorEnabled: z.boolean(),
-        failedLoginAttempts: z.number(),
+const DoctorUserSchema = BaseUserFields.extend({
+    role: z.literal('DOCTOR'),
+    doctorProfile: z.object({
+        licenseNumber: z.string(),
+        specialty: z.string(),
+        experienceYears: z.number(),
     }),
+});
 
-    createdAt: z.string(),
-    updatedAt: z.string(),
-})
+const AdminUserSchema = BaseUserFields.extend({
+    role: z.literal('ADMIN'),
+});
 
-export type User = z.infer<typeof UserSchema>
+export const UserSchema = z.discriminatedUnion('role', [
+    PatientUserSchema,
+    DoctorUserSchema,
+    AdminUserSchema,
+]);
+
+export type User = z.infer<typeof UserSchema>;

@@ -18,16 +18,15 @@ import { Textarea } from '@/components/ui/textarea'
 import { Checkbox } from '@/components/ui/checkbox'
 import useWhatsApp from './hooks/useWhatsApp'
 import { Loader2, CalendarDays, Clock, User, Mail, Phone, StickyNote, Stethoscope, CheckCircle2 } from 'lucide-react'
-import { SERVICES } from '@/lib/constants/services.constant'
 import SectionHeader from '@/components/shared/section-header'
-
+import { data } from '../../../../../../public/data/data'
 
 function Booking() {
     const t = useTranslations('booking')
     const sTranslation = useTranslations('services.items')
 
     const { sendToWhatsApp } = useWhatsApp()
-
+    const { services } = data
     const form = useForm<BookingType>({
         resolver: zodResolver(bookingSchema),
         defaultValues: {
@@ -73,14 +72,14 @@ function Booking() {
                             className="space-y-8"
                         >
                             {/* ── Personal Info ───────────────────────────────── */}
-                            <div>
+                            <div >
                                 <h3 className="flex items-center gap-2 text-base font-semibold text-foreground mb-5 pb-3 border-b border-border">
                                     <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary">
                                         <User size={15} />
                                     </span>
                                     {t('details.name')}
                                 </h3>
-                                <div className="grid md:grid-cols-2 gap-5">
+                                <div className="grid md:grid-cols-2 gap-5 w-full h-full">
                                     {/* Name */}
                                     <FormField
                                         control={form.control}
@@ -109,34 +108,6 @@ function Booking() {
                                         )}
                                     />
 
-                                    {/* Email */}
-                                    <FormField
-                                        control={form.control}
-                                        name="email"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                                <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                                                    <Mail size={13} className="text-primary" />
-                                                    {t('details.email')}
-                                                </FormLabel>
-                                                <FormControl>
-                                                    <Input
-                                                        placeholder={t('placeholders.email_placeholder')}
-                                                        autoComplete="email"
-                                                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
-                                                        {...field}
-                                                    />
-                                                </FormControl>
-                                                {form.formState.errors.email && (
-                                                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
-                                                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
-                                                        {t(form.formState.errors.email.message as any)}
-                                                    </p>
-                                                )}
-                                            </FormItem>
-                                        )}
-                                    />
-
                                     {/* Phone */}
                                     <FormField
                                         control={form.control}
@@ -159,6 +130,34 @@ function Booking() {
                                                     <p className="text-xs text-destructive mt-1 flex items-center gap-1">
                                                         <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
                                                         {t(form.formState.errors.phone.message as any)}
+                                                    </p>
+                                                )}
+                                            </FormItem>
+                                        )}
+                                    />
+
+                                    {/* Email */}
+                                    <FormField
+                                        control={form.control}
+                                        name="email"
+                                        render={({ field }) => (
+                                            <FormItem className='col-span-2'>
+                                                <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
+                                                    <Mail size={13} className="text-primary" />
+                                                    {t('details.email')}
+                                                </FormLabel>
+                                                <FormControl>
+                                                    <Input
+                                                        placeholder={t('placeholders.email_placeholder')}
+                                                        autoComplete="email"
+                                                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
+                                                        {...field}
+                                                    />
+                                                </FormControl>
+                                                {form.formState.errors.email && (
+                                                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                                                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
+                                                        {t(form.formState.errors.email.message as any)}
                                                     </p>
                                                 )}
                                             </FormItem>
@@ -197,7 +196,7 @@ function Booking() {
                                         control={form.control}
                                         name="time"
                                         render={({ field }) => (
-                                            <FormItem className="md:col-span-2">
+                                            <FormItem>
                                                 <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
                                                     <Clock size={13} className="text-primary" />
                                                     {t('details.Time')}
@@ -205,7 +204,7 @@ function Booking() {
                                                 <FormControl>
                                                     <Input
                                                         type="time"
-                                                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all md:max-w-xs"
+                                                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
                                                         {...field}
                                                     />
                                                 </FormControl>
@@ -235,7 +234,7 @@ function Booking() {
                                     render={() => (
                                         <FormItem>
                                             <div className="grid sm:grid-cols-2 gap-3">
-                                                {SERVICES.map((s) => (
+                                                {services.map((s) => (
                                                     <FormField
                                                         key={s.id}
                                                         control={form.control}
@@ -245,8 +244,8 @@ function Booking() {
                                                             return (
                                                                 <FormItem
                                                                     className={`flex items-center gap-3 border rounded-xl p-4 leading-none cursor-pointer transition-all duration-200 ${isChecked
-                                                                            ? 'border-primary/60 bg-primary/5 shadow-sm shadow-primary/10'
-                                                                            : 'border-border/60 hover:border-primary/30 hover:bg-muted/40'
+                                                                        ? 'border-primary/60 bg-primary/5 shadow-sm shadow-primary/10'
+                                                                        : 'border-border/60 hover:border-primary/30 hover:bg-muted/40'
                                                                         }`}
                                                                 >
                                                                     <FormControl className="flex items-center justify-center">

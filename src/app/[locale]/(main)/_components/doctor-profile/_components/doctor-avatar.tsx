@@ -7,7 +7,7 @@ interface DoctorAvatarProps {
 
 export default function DoctorAvatar({ image, name }: DoctorAvatarProps) {
   return (
-    <div className='flex justify-center w-full'>  
+    <div className='flex justify-center w-full'>
       <div className="relative mx-auto lg:mx-0 w-56 h-56 sm:w-64 sm:h-64">
         {/* Glow ring */}
         <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/40 to-secondary/30 blur-2xl scale-110" />

@@ -5,18 +5,18 @@ import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
-import { NAVIGATION_LINKS } from '@/lib/constants/navigation.constant';
 import { mobileMenuVariants } from '@/lib/animations/navbar-animation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { LanguageSwitcher } from './language-switcher';
 import { ModeToggle } from '@/components/shared/mode-toggle';
+import { data } from '../../../../../public/data/data';
 
 export function MobileMenu() {
   // Translations
   const t = useTranslations('nav');
   const tAuth = useTranslations('auth');
-
+  const { navigation_links } = data
   // Hooks
   const pathname = usePathname();
 
@@ -60,7 +60,7 @@ export function MobileMenu() {
 
               {/* Links List */}
               <ul className="flex flex-col gap-4 px-6">
-                {NAVIGATION_LINKS.map((link) => {
+                {navigation_links.map((link) => {
                   const isActive = pathname === link.pathname;
 
                   return (

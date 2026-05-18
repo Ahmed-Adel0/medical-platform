@@ -1,10 +1,10 @@
 import { getTranslations } from 'next-intl/server';
-import { SERVICES } from '@/lib/constants/services.constant';
 import { ServiceCard } from '@/components/shared/cards/service-card';
+import { data } from '../../../../../../public/data/data';
 
 export default async function ServicesGrid() {
   const t = await getTranslations('services');
-
+  const { services } = data
   return (
     <section className="relative py-24 bg-muted/50 overflow-hidden">
       {/* Decorative background blobs */}
@@ -17,18 +17,17 @@ export default async function ServicesGrid() {
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {await Promise.all(SERVICES.map(async (service, index) => {
+          {await Promise.all(services.map(async (service, index) => {
             const tItems = await getTranslations('services.items');
 
             return (
-              <ServiceCard 
+              <ServiceCard
                 key={service.id}
                 id={service.id}
                 title={tItems(`${service.id}.title` as any)}
                 description={tItems(`${service.id}.description` as any)}
                 icon={service.icon}
                 index={index}
-                href={`/services/${service.id}`}
                 features={[t('feature-1'), t('feature-2')]}
               />
             );

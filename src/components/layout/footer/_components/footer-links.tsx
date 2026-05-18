@@ -3,17 +3,13 @@
 import { motion } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import { NAVIGATION_LINKS } from '@/lib/constants/navigation.constant';
+import { data } from '../../../../../public/data/data';
 
 export function FooterLinks() {
   const t = useTranslations('footer.links');
   const tNav = useTranslations('nav');
 
-  const legalLinks = [
-    { href: '/privacy' as const, labelKey: 'privacy' as const },
-    { href: '/terms' as const,   labelKey: 'terms'   as const },
-    { href: '/cookies' as const, labelKey: 'cookies' as const },
-  ];
+  const { navigation_links, footer } = data
 
   return (
     <div className="grid grid-cols-2 gap-8">
@@ -28,7 +24,7 @@ export function FooterLinks() {
           {t('quickLinksTitle')}
         </h3>
         <ul className="space-y-2.5">
-          {NAVIGATION_LINKS.map((link) => (
+          {navigation_links.map((link) => (
             <li key={link.pathname}>
               <Link
                 href={link.pathname as '/'}
@@ -52,7 +48,7 @@ export function FooterLinks() {
           {t('legalTitle')}
         </h3>
         <ul className="space-y-2.5">
-          {legalLinks.map((link) => (
+          {footer.legalLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}

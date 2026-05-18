@@ -24,7 +24,7 @@ export const resetSchema = (t: Translations) =>
         .string()
         .nonempty(t('reset-password.form.schema.confirmpassword-required')),
     })
-    .refine((data) => data.newPassword === data.newPassword, {
+    .refine((data) => data.newPassword === data.confirmPassword, {
       message: t('reset-password.form.schema.password-match'),
       path: ['newPassword'],
     });

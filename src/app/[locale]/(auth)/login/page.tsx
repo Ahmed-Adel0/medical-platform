@@ -17,6 +17,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Mail, Lock, AlertCircle } from 'lucide-react';
+import Container from '@/components/shared/auth/Container';
 
 function LoginPage() {
   const form = useForm<LoginPayload>({
@@ -26,19 +27,12 @@ function LoginPage() {
       password: '',
     },
   });
-  const { signInWithPassword, signInWithProvider, state, isLoading } =
-    useLogin();
+  const { signInWithPassword, signInWithProvider, isLoading, errorMessage } = useLogin();
   const loading = form.formState.isSubmitting || isLoading;
-
   const t = useTranslations('auth.login');
 
   const onSubmit = async (data: LoginPayload) => {
-    console.log(data);
     signInWithPassword(data);
-  };
-
-  const handleGoogleLogin = () => {
-    signInWithProvider('google');
   };
 
   return (
@@ -51,7 +45,7 @@ function LoginPage() {
 
       <section className="relative z-10 mx-auto flex w-full max-w-md flex-col">
         {/* Card */}
-        <div className="bg-card border border-border/60 rounded-3xl shadow-2xl shadow-primary/5 p-8 sm:p-10 space-y-7">
+        <Container>
 
           {/* Header */}
           <div className="text-center space-y-2">
@@ -62,10 +56,10 @@ function LoginPage() {
           </div>
 
           {/* Error Banner */}
-          {state.status === 'error' && state.message && (
+          {errorMessage && (
             <div className="flex items-start gap-3 px-4 py-3 rounded-xl bg-destructive/8 border border-destructive/20 text-destructive text-sm">
               <AlertCircle size={16} className="mt-0.5 shrink-0" />
-              <span>{state.message}</span>
+              <span>{errorMessage}</span>
             </div>
           )}
 
@@ -130,7 +124,7 @@ function LoginPage() {
               />
 
               {/* Forgot Password */}
-              <div className="flex justify-end">
+              <div className="flex justify-start">
                 <Link
                   href="/forgot-password"
                   className="text-sm font-medium text-primary hover:underline underline-offset-4 transition-colors"
@@ -150,7 +144,7 @@ function LoginPage() {
           </Form>
 
           <Or />
-          <GoogleBtn disabled={loading} onClick={handleGoogleLogin} />
+          <GoogleBtn disabled={loading} onClick={() => signInWithProvider()} />
 
           <p className="text-center text-sm text-muted-foreground pt-2 border-t border-border">
             {t('noAccount') + ' '}
@@ -158,7 +152,7 @@ function LoginPage() {
               {t('signup')}
             </Link>
           </p>
-        </div>
+        </Container>
       </section>
     </main>
   );

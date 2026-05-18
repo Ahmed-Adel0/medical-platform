@@ -1,4 +1,4 @@
-import { EducationItem } from '@/lib/types/doctor/doctor';
+import { EducationItem } from "../../../../../../../public/data/data.types";
 
 interface DoctorEducationProps {
   education: EducationItem[];

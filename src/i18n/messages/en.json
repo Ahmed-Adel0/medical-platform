@@ -1,14 +1,11 @@
 {
   "common": {
-    "title": "Medical Websites",
+    "title": "Medical",
     "description": "Providing trusted, patient-centered healthcare with compassion and excellence.",
     "contactUs": "Contact Us",
     "whatsappMessage": "Hello, I would like to inquire about your services."
   },
   "hero": {
-    "name": "Dr. Ali Hamed",
-    "title": "Professional Medical Care",
-    "description": "Specializing in providing modern medical care with expertise and full attention to patient comfort.",
     "cta": {
       "primary": "Book now",
       "secondary": "services"
@@ -139,6 +136,16 @@
     }
   },
   "auth": {
+    "user": {
+      "name": "name",
+      "welcome": "welcome",
+      "guest": "Guest",
+      "profile": {
+        "PATIENT": "Patient",
+        "ADMIN": "Admin",
+        "DOCTOR": "Doctor"
+      }
+    },
     "login": {
       "title": "Login",
       "email": "Email",
@@ -158,7 +165,16 @@
       },
       "errors": {
         "email_error": "Please enter a valid email address",
-        "password_error": "Password must be at least 6 characters"
+        "password_error": "Password must be at least 6 characters",
+        "invalid_credentials": "Email or password is incorrect",
+        "email_not_confirmed": "Please confirm your email address first",
+        "network_error": "Network error, please check your connection",
+        "generic_login_error": "Failed to login, please try again later",
+        "generic_logout_error": "Failed to logout, please try again"
+      },
+      "success": {
+        "logged_in": "Logged in successfully! Welcome back.",
+        "logged_out": "Logged out successfully."
       }
     },
     "register": {
@@ -181,10 +197,16 @@
       },
       "errors": {
         "email_error": "Please enter a valid email address",
-        "password_error": "Password must be at least 6 characters",
+        "password_error": "Password must be at least 9 characters",
         "confirmPassword_error": "Passwords do not match",
         "fullName_error": "Full name is required",
-        "phone_error": "Phone number is invalid"
+        "phone_error": "Phone number is invalid",
+        "email_taken": "This email is already registered in our system",
+        "network_error": "Network error occurred, please check your connection and try again",
+        "generic_register_error": "Failed to create account, please try again later"
+      },
+      "success": {
+        "account_created": "Account created successfully! Redirecting to login page..."
       }
     },
     "forget-password": {
@@ -300,9 +322,11 @@
   },
   "doctor": {
     "section-badge": "Meet Your Doctor",
+    "name": "Dr. Ali Hamed",
+    "title": "Professional Medical Care",
+    "description": "Specializing in providing modern medical care with expertise and full attention to patient comfort.",
     "section-title": "Expert Care You Can Trust",
     "section-subtitle": "Led by a board-certified specialist committed to your recovery and wellbeing.",
-    "name": "Dr. Ali Hamed",
     "specialty": "Orthopedic Surgery & Sports Medicine",
     "bio": "A board-certified orthopedic surgeon with over 15 years of experience in sports medicine and joint reconstruction. Dedicated to personalized, evidence-based care that helps patients recover faster and live better.",
     "license": "Medical License",

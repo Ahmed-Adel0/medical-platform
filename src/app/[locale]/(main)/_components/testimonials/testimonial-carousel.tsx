@@ -11,16 +11,16 @@ import Autoplay from 'embla-carousel-autoplay';
 import { Testimonial } from '@/lib/types/testimonials/testimonials';
 import { TestimonialCard } from './testimonial-card';
 import Section from '@/components/shared/section';
+import { data } from '../../../../../../public/data/data';
 
 type TestimonialsCarouselProps = {
   feedback: Testimonial[] | null;
 };
 
-export default function TestimonialsCarousel({
-  feedback,
-}: TestimonialsCarouselProps) {
+export default function TestimonialsCarousel() {
   // Translation
   const t = useTranslations('testimonials');
+  const { reviews } = data.doctor
 
   // Translation
   const locale = useLocale();
@@ -37,6 +37,8 @@ export default function TestimonialsCarousel({
       }),
     [],
   );
+
+  const feedback = reviews
 
   return (
     <Section id="testimonials" className="pt-6">

@@ -1,11 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
-import { DOCTOR_PROFILE } from '@/lib/constants/doctor.constant';
-import { EducationItem } from '@/lib/types/doctor/doctor';
 import SectionHeader from '@/components/shared/section-header';
 import DoctorsGrid from './_components/doctors-grid';
 import DoctorPageContent from './_components/doctor-page-content';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
+import { data } from '../../../../../public/data/data';
+import { EducationItem } from '../../../../../public/data/data.types';
 
 type Props = {
   params: Promise<{
@@ -53,20 +53,11 @@ export async function generateMetadata(
 export default async function AboutCenterPage() {
   const t = await getTranslations('about');
   const d = await getTranslations('doctor');
+  const { doctor_profile, members } = data.doctor
 
-  // Currently simulating the list of doctors with our single doctor profile.
-  // In the future, this will be an array fetched from a database or a larger constant.
-  const doctors = [
-    {
-      id: 'ali-hamed', // This links to /doctors/ali-hamed
-      name: d('name'),
-      specialty: d('specialty'),
-      image: DOCTOR_PROFILE.image,
-    }
-  ];
-
+  const doctors = members
   // Merge static education entries with translated degree names for the full profile view
-  const education: EducationItem[] = DOCTOR_PROFILE.education.map((item, index) => ({
+  const education: EducationItem[] = doctor_profile.education.map((item, index) => ({
     ...item,
     degree: d(`education.${index}.degree`),
   }));
