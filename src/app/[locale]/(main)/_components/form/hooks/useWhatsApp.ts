@@ -14,7 +14,7 @@ function useWhatsApp() {
 📱 رقم الهاتف: ${data.phone}
 
 🛎️ الخدمة:
-${data.service.map(s => `• ${s}`).join("\n")}
+• ${data.service}
 
 📅 التاريخ: ${data.date}
 ⏰ الوقت: ${data.time}

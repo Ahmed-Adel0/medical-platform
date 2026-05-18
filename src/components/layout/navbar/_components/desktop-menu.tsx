@@ -18,15 +18,20 @@ export function DesktopMenu() {
         const isActive = pathname === link.pathname;
 
         return (
-          <li key={link.pathname}>
+          <li key={link.pathname} className="relative py-2">
             <Link
               href={link.pathname}
               className={cn(
-                'text-sm font-medium transition-colors hover:text-primary',
-                isActive ? 'text-primary' : 'text-muted-foreground'
+                'text-[15px] font-medium transition-all duration-200 relative',
+                isActive 
+                  ? 'text-primary font-semibold' 
+                  : 'text-foreground/70 hover:text-primary'
               )}
             >
               {t(link.labelKey)}
+              {isActive && (
+                <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-primary rounded-full" />
+              )}
             </Link>
           </li>
         );

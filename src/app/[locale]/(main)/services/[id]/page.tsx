@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
-import { data } from '../../../../../../public/data/data';
+import * as LucideIcons from 'lucide-react';
 
 type Props = {
   params: Promise<{
@@ -11,7 +11,6 @@ type Props = {
   }>;
 };
 
-const { services } = data;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, locale } = await params;
@@ -60,14 +59,14 @@ export default async function ServiceDetailsPage({ params }: Props) {
 
   const t = await getTranslations('services');
   const tItems = await getTranslations('services.items');
-  const Icon = service.icon;
+  const Icon = (LucideIcons[service.icon as keyof typeof LucideIcons] || LucideIcons.Stethoscope) as React.ComponentType<any>;
 
   return (
     <main className="min-h-screen bg-muted/50 pt-24 pb-16">
       <div className="container mx-auto px-4 xl:px-20">
         <ScrollReveal>
           <div className="bg-white rounded-3xl p-8 lg:p-12 border border-border shadow-sm flex flex-col md:flex-row gap-10 items-start">
-            <div className="w-20 h-20 lg:w-24 lg:h-24 rounded-3xl bg-gradient-to-br from-muted to-muted/50 border border-border flex items-center justify-center text-primary shadow-sm flex-shrink-0">
+            <div className="w-20 h-20 lg:w-24 lg:h-24 rounded-3xl bg-gradient-to-br from-muted to-muted/50 border border-border flex items-center justify-center text-foreground shadow-sm flex-shrink-0">
               <Icon size={40} />
             </div>
             <div className="flex-1 space-y-6">

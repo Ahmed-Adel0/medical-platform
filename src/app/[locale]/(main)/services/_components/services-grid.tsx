@@ -6,11 +6,11 @@ export default async function ServicesGrid() {
   const t = await getTranslations('services');
   const { services } = data
   return (
-    <section className="relative py-24 bg-muted/50 overflow-hidden">
+    <section className="relative py-24 bg-slate-50/50 dark:bg-slate-950/20 overflow-hidden">
       {/* Decorative background blobs */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-10 start-0 w-96 h-96 bg-secondary/30 rounded-full blur-[120px] opacity-40" />
-        <div className="absolute bottom-10 end-0 w-96 h-96 bg-secondary/30 rounded-full blur-[120px] opacity-40" />
+        <div className="absolute top-10 start-0 w-96 h-96 bg-primary/5 rounded-full blur-[120px] opacity-40" />
+        <div className="absolute bottom-10 end-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[120px] opacity-40" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
@@ -31,7 +31,7 @@ export default async function ServicesGrid() {
                 features={[t('feature-1'), t('feature-2')]}
               />
             );
-          }))}
+          })}
         </div>
       </div>
     </section>

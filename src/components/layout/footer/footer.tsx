@@ -5,9 +5,9 @@ import { FooterBottom } from './_components/footer-bottom';
 
 export default function Footer() {
   return (
-    <footer className="dark bg-slate-950 text-foreground border-t border-border">
+    <footer className="bg-secondary/5 text-foreground border-t border-border/50">
       {/* Top accent line */}
-      <div className="h-1 w-full bg-linear-to-r from-sidebar-primary via-sidebar-primary/80 to-slate-950" />
+      <div className="h-1 w-full bg-linear-to-r from-primary/50 via-secondary/50 to-transparent" />
 
       <div className="container mx-auto px-4 py-12">
         {/* Main grid */}

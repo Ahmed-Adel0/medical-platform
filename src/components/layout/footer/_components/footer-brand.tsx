@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 
 export function FooterBrand() {
   const t = useTranslations('footer.brand');
@@ -18,12 +19,13 @@ export function FooterBrand() {
     >
       {/* Logo */}
       <Link href="/" className="flex items-center gap-2 w-fit group">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sidebar-primary shadow-md transition-transform group-hover:scale-110">
-          <Heart className="h-5 w-5 text-white fill-white" />
-        </span>
-        <span className="text-xl font-bold text-foreground">
-          {t('name')}
-        </span>
+        <Image
+          src="/assets/images/logo.png"
+          alt="Logo"
+          width={120}
+          height={40}
+          className="h-10 w-auto object-contain"
+        />
       </Link>
 
       {/* Tagline */}

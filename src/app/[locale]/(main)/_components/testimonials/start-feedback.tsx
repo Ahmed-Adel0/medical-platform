@@ -14,7 +14,7 @@ export default function StartFeedback() {
       initial={{ scale: 0.95, opacity: 0, borderRadius: '24px' }}
       whileInView={{ scale: 1, opacity: 1, borderRadius: '0px' }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="mx-auto flex h-64 flex-col items-center justify-center space-y-5 bg-gradient-to-r from-primary via-[#0284c7] to-[#0ea5e9] shadow-2xl shadow-primary/30"
+      className="mx-auto flex h-64 flex-col items-center justify-center space-y-5 bg-gradient-to-r from-accent via-[#0284c7] to-secondary shadow-2xl shadow-accent/30"
     >
       <div className="flex items-center justify-center w-12 h-12 rounded-full bg-white/15 border border-white/20">
         <ClipboardPenLine className="size-6 text-white" />

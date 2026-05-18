@@ -373,16 +373,20 @@
       "time_error": "please enter a valid time"
     },
     "placeholders": {
-      "email_placeholder": "enter yor email",
-      "name_placeholder": "enter yor name"
+      "email_placeholder": "enter your email",
+      "name_placeholder": "enter your name",
+      "service_placeholder": "Select a service..."
     },
     "confirm": "Confirm Booking",
     "loading": "Loading..."
   },
   "services": {
-    "section-badge": "Our Premium Services",
-    "section-title": "Comprehensive Care for All Your Needs",
-    "section-subtitle": "We provide a wide range of specialties and medical services for your family's health.",
+    "section-badge": "Services",
+    "section-title": "Top services we offer",
+    "section-title-start": "Top ",
+    "section-title-highlight": "services",
+    "section-title-end": " we offer",
+    "section-subtitle": "Our platform offers a wide range of top-notch services tailored to your medical needs, ensuring accessibility, convenience, and absolute quality.",
     "page-title": "Medical Services",
     "page-subtitle": "We are here to provide the best possible healthcare",
     "cta": "Discover More",

@@ -4,7 +4,7 @@ interface SectionHeaderProps {
   /** Optional badge pill — shown above the title */
   badge?: string;
   /** Main heading text */
-  title: string;
+  title: string | React.ReactNode;
   /** Subtitle rendered beneath the title */
   subtitle?: string;
   /** Longer description paragraph beneath the subtitle */
@@ -32,13 +32,13 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   const isDark = theme === 'dark';
 
-  const badgeText = isDark ? 'text-white' : 'text-brand-primary';
+  const badgeText = isDark ? 'text-white' : 'text-accent';
   const badgeBg = isDark
     ? 'bg-white/10 border border-white/20'
-    : 'bg-brand-primary/10 border border-brand-primary/20';
+    : 'bg-accent/10 border border-accent/20';
   const titleColor = isDark ? 'text-white' : 'text-foreground';
   const subtitleColor = isDark ? 'text-white/80' : 'text-muted-foreground';
-  const descriptionColor = isDark ? 'text-white/60' : 'text-muted-foreground/80';
+  const descriptionColor = isDark ? 'text-white/60' : 'text-accent/80';
 
 
   return (

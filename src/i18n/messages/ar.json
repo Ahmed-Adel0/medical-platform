@@ -372,15 +372,19 @@
     },
     "placeholders": {
       "email_placeholder": "أدخل بريدك الإلكتروني",
-      "name_placeholder": "أدخل اسمك"
+      "name_placeholder": "أدخل اسمك",
+      "service_placeholder": "اختر الخدمة..."
     },
     "confirm": "تأكيد الحجز",
     "loading": "جاري التحميل..."
   },
   "services": {
-    "section-badge": "خدماتنا المتميزة",
-    "section-title": "رعاية طبية شاملة لجميع احتياجاتك",
-    "section-subtitle": "نقدم باقة واسعة من التخصصات والخدمات الطبية لضمان صحة عائلتك.",
+    "section-badge": "الخدمات",
+    "section-title": "أبرز الخدمات التي نقدمها",
+    "section-title-start": "أبرز ",
+    "section-title-highlight": "الخدمات",
+    "section-title-end": " التي نقدمها",
+    "section-subtitle": "نقدم مجموعة واسعة من أفضل الخدمات الطبية المصممة خصيصاً لتلبية احتياجاتك، مما يضمن سهولة الوصول والراحة والجودة العالية.",
     "page-title": "الخدمات الطبية",
     "page-subtitle": "نحن هنا لتقديم أفضل رعاية صحية ممكنة",
     "cta": "اكتشف المزيد",

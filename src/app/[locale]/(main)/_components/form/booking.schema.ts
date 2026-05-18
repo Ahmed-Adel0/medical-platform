@@ -15,7 +15,7 @@ export const bookingSchema = z.object({
     ),
 
     service: z
-        .array(z.string())
+        .string()
         .min(1, 'errors.service_error'),
 
     date: z

@@ -15,7 +15,7 @@ import { bookingSchema, BookingType } from './booking.schema'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import { Checkbox } from '@/components/ui/checkbox'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import useWhatsApp from './hooks/useWhatsApp'
 import { Loader2, CalendarDays, Clock, User, Mail, Phone, StickyNote, Stethoscope, CheckCircle2 } from 'lucide-react'
 import SectionHeader from '@/components/shared/section-header'
@@ -33,7 +33,7 @@ function Booking() {
             name: '',
             email: '',
             phone: '',
-            service: [],
+            service: '',
             date: '',
             time: '',
             note: '',
@@ -46,11 +46,11 @@ function Booking() {
     }
 
     return (
-        <Section id='booking' className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-secondary/10">
+        <Section id='booking' className="relative overflow-hidden bg-gradient-to-br from-accent/5 via-background to-secondary/10">
 
             {/* Decorative background blobs */}
             <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-[-10%] start-[-5%] w-80 h-80 rounded-full bg-primary/10 blur-[120px]" />
+                <div className="absolute top-[-10%] start-[-5%] w-80 h-80 rounded-full bg-secondary/20 blur-[120px]" />
                 <div className="absolute bottom-[-10%] end-[-5%] w-96 h-96 rounded-full bg-secondary/20 blur-[120px]" />
             </div>
 
@@ -65,7 +65,7 @@ function Booking() {
                 />
 
                 {/* Form Card */}
-                <div className="bg-card/80 backdrop-blur-md border border-border/60 rounded-3xl shadow-2xl shadow-primary/5 p-6 sm:p-8 lg:p-10">
+                <div className="bg-card/80 backdrop-blur-md border border-border/60 rounded-3xl shadow-2xl shadow-accent/5 p-6 sm:p-8 lg:p-10">
                     <Form {...form}>
                         <form
                             onSubmit={form.handleSubmit(onSubmit)}
@@ -74,7 +74,7 @@ function Booking() {
                             {/* ── Personal Info ───────────────────────────────── */}
                             <div >
                                 <h3 className="flex items-center gap-2 text-base font-semibold text-foreground mb-5 pb-3 border-b border-border">
-                                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary">
+                                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-foreground">
                                         <User size={15} />
                                     </span>
                                     {t('details.name')}
@@ -87,14 +87,14 @@ function Booking() {
                                         render={({ field }) => (
                                             <FormItem>
                                                 <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                                                    <User size={13} className="text-primary" />
+                                                    <User size={13} className="text-foreground" />
                                                     {t('details.name')}
                                                 </FormLabel>
                                                 <FormControl>
                                                     <Input
                                                         placeholder={t('placeholders.name_placeholder')}
                                                         autoComplete="name"
-                                                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
+                                                        className="h-11 bg-background border-border/70 focus-visible:ring-accent/30 focus-visible:border-accent transition-all"
                                                         {...field}
                                                     />
                                                 </FormControl>
@@ -115,14 +115,14 @@ function Booking() {
                                         render={({ field }) => (
                                             <FormItem>
                                                 <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                                                    <Phone size={13} className="text-primary" />
+                                                    <Phone size={13} className="text-foreground" />
                                                     {t('details.phone')}
                                                 </FormLabel>
                                                 <FormControl>
                                                     <Input
                                                         placeholder="+20 100 000 0000"
                                                         autoComplete="tel"
-                                                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
+                                                        className="h-11 bg-background border-border/70 focus-visible:ring-accent/30 focus-visible:border-accent transition-all"
                                                         {...field}
                                                     />
                                                 </FormControl>
@@ -171,13 +171,13 @@ function Booking() {
                                         render={({ field }) => (
                                             <FormItem>
                                                 <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                                                    <CalendarDays size={13} className="text-primary" />
+                                                    <CalendarDays size={13} className="text-foreground" />
                                                     {t('details.date')}
                                                 </FormLabel>
                                                 <FormControl>
                                                     <Input
                                                         type="date"
-                                                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
+                                                        className="h-11 bg-background border-border/70 focus-visible:ring-accent/30 focus-visible:border-accent transition-all"
                                                         {...field}
                                                     />
                                                 </FormControl>
@@ -198,7 +198,7 @@ function Booking() {
                                         render={({ field }) => (
                                             <FormItem>
                                                 <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                                                    <Clock size={13} className="text-primary" />
+                                                    <Clock size={13} className="text-foreground" />
                                                     {t('details.Time')}
                                                 </FormLabel>
                                                 <FormControl>
@@ -223,7 +223,7 @@ function Booking() {
                             {/* ── Services ────────────────────────────────────── */}
                             <div>
                                 <h3 className="flex items-center gap-2 text-base font-semibold text-foreground mb-5 pb-3 border-b border-border">
-                                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary">
+                                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-foreground">
                                         <Stethoscope size={15} />
                                     </span>
                                     {t('details.service')}
@@ -231,7 +231,7 @@ function Booking() {
                                 <FormField
                                     control={form.control}
                                     name="service"
-                                    render={() => (
+                                    render={({ field }) => (
                                         <FormItem>
                                             <div className="grid sm:grid-cols-2 gap-3">
                                                 {services.map((s) => (
@@ -248,19 +248,7 @@ function Booking() {
                                                                         : 'border-border/60 hover:border-primary/30 hover:bg-muted/40'
                                                                         }`}
                                                                 >
-                                                                    <FormControl className="flex items-center justify-center">
-                                                                        <Checkbox
-                                                                            checked={isChecked}
-                                                                            onCheckedChange={(checked) => {
-                                                                                return checked
-                                                                                    ? field.onChange([...field.value, s.id])
-                                                                                    : field.onChange(
-                                                                                        field.value?.filter((value) => value !== s.id)
-                                                                                    )
-                                                                            }}
-                                                                            className="border-primary/40 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
-                                                                        />
-                                                                    </FormControl>
+
                                                                     <FormLabel className="font-medium cursor-pointer leading-none flex-1 flex items-center gap-2">
                                                                         {isChecked && <CheckCircle2 size={14} className="text-primary shrink-0" />}
                                                                         {sTranslation(`${s.id}.title`)}
@@ -286,7 +274,7 @@ function Booking() {
                             {/* ── Notes ──────────────────────────────────────── */}
                             <div>
                                 <h3 className="flex items-center gap-2 text-base font-semibold text-foreground mb-5 pb-3 border-b border-border">
-                                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary">
+                                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-foreground">
                                         <StickyNote size={15} />
                                     </span>
                                     {t('details.note')}
@@ -299,7 +287,7 @@ function Booking() {
                                             <FormControl>
                                                 <Textarea
                                                     placeholder={t('details.note')}
-                                                    className="min-h-[130px] bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all resize-none"
+                                                    className="min-h-[130px] bg-background border-border/70 focus-visible:ring-accent/30 focus-visible:border-accent transition-all resize-none"
                                                     {...field}
                                                 />
                                             </FormControl>
@@ -318,7 +306,7 @@ function Booking() {
                             <Button
                                 type="submit"
                                 disabled={form.formState.isSubmitting}
-                                className="w-full h-13 text-base font-bold rounded-2xl bg-gradient-to-r from-primary to-[#0ea5e9] hover:opacity-90 shadow-lg shadow-primary/25 transition-all duration-300 hover:scale-[1.01] animate-cta-pulse"
+                                className="w-full h-13 text-base font-bold rounded-2xl bg-gradient-to-r from-accent to-secondary text-accent-foreground hover:opacity-90 shadow-lg shadow-accent/25 transition-all duration-300 hover:scale-[1.01] animate-cta-pulse"
                             >
                                 {form.formState.isSubmitting ? (
                                     <span className="flex items-center gap-2">
