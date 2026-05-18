@@ -12,6 +12,7 @@ import { Testimonial } from '@/lib/types/testimonials/testimonials';
 import { TestimonialCard } from './testimonial-card';
 import Section from '@/components/shared/section';
 import { data } from '../../../../../../public/data/data';
+import Container from '@/components/shared/Container';
 
 type TestimonialsCarouselProps = {
   feedback: Testimonial[] | null;
@@ -41,20 +42,19 @@ export default function TestimonialsCarousel() {
   const feedback = reviews
 
   return (
-    <Section id="testimonials" className="pt-6">
+    <section id="testimonials">
       {/* use Static Color because wait design system */}
-      <div className="my-6 w-full sm:rounded-3xl bg-muted px-2 py-10 sm:my-11 sm:px-4 sm:py-20 md:p-10">
-        <div className="container mx-auto w-full max-w-76 sm:max-w-100 md:max-w-none">
+      <div className="my-6 w-full bg-card py-10 sm:my-11 sm:py-20 md:py-10 flex justify-center">
+        <Container className="w-full">
           <Carousel
             plugins={[plugin]}
-            className="mx-auto w-full max-w-7xl"
             opts={{
               align: 'start',
               loop: true,
               direction: isRTL ? 'rtl' : 'ltr',
             }}
           >
-            <CarouselContent className="-ml-2 sm:-ml-1">
+            <CarouselContent className="-ml-1 sm:-ml-1">
               {feedback && feedback.length > 0 ? (
                 feedback.map((testimonial) => (
                   <CarouselItem
@@ -75,8 +75,8 @@ export default function TestimonialsCarousel() {
               )}
             </CarouselContent>
           </Carousel>
-        </div>
+        </Container>
       </div>
-    </Section>
+    </section>
   );
 }

@@ -54,6 +54,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-container: var(--container);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -67,9 +68,10 @@
 :root {
   --background: #ffffff;
   --foreground: #0F172A;
-  --card: #ffffff;
+  --card: #f4f4f490;
   --card-foreground: #0F172A;
   --popover: #ffffff;
+  --container: oklch(98.415% 0.00352 248.585 / 0.51);
   --popover-foreground: #0F172A;
   --primary: #0B63E5;
   --primary-foreground: #ffffff;
@@ -104,6 +106,7 @@
   --background: #030712;
   --foreground: #F9FAFB;
   --card: #111827;
+  --container: oklch(12.985% 0.04254 265.146 / 0.796);
   --card-foreground: #F9FAFB;
   --popover: #111827;
   --popover-foreground: #F9FAFB;
@@ -146,7 +149,12 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-sans tracking-tight text-foreground/90;
     font-weight: 700;
   }
@@ -203,10 +211,12 @@
       transform: scale(1);
       box-shadow: 0 0 0 0 rgba(3, 105, 161, 0.45);
     }
+
     70% {
       transform: scale(1.04);
       box-shadow: 0 0 0 14px rgba(3, 105, 161, 0);
     }
+
     100% {
       transform: scale(1);
       box-shadow: 0 0 0 0 rgba(3, 105, 161, 0);
@@ -219,9 +229,17 @@
 
   /* ── Float animation ── */
   @keyframes float {
-    0%   { transform: translateY(0px); }
-    50%  { transform: translateY(-6px); }
-    100% { transform: translateY(0px); }
+    0% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-6px);
+    }
+
+    100% {
+      transform: translateY(0px);
+    }
   }
 
   .animate-float {

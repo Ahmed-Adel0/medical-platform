@@ -1,5 +1,3 @@
-import { useGetTestimonials } from '@/lib/hooks/testimonials';
-import { createClient } from '@/lib/api/server';
 import { getTranslations } from 'next-intl/server';
 import SectionHeader from '@/components/shared/section-header';
 import TestimonialsCarousel from './testimonial-carousel';

@@ -7,6 +7,7 @@ const BaseUserFields = z.object({
     email: z.string().email(),
     status: z.enum(['PENDING', 'ACTIVE', 'SUSPENDED']),
     createdAt: z.string().datetime(),
+    imgUrl: z.string()
 });
 
 const PatientUserSchema = BaseUserFields.extend({

@@ -1,23 +1,12 @@
 import { cn } from '@/lib/utils';
 
 interface SectionHeaderProps {
-  /** Optional badge pill — shown above the title */
   badge?: string;
-  /** Main heading text */
   title: string | React.ReactNode;
-  /** Subtitle rendered beneath the title */
   subtitle?: string;
-  /** Longer description paragraph beneath the subtitle */
   description?: string;
-  /**
-   * Controls text colors only — layout, sizes, and spacing are always identical.
-   * 'dark'  → white/cyan palette  (for dark-background sections)
-   * 'light' → dark/blue palette   (for light-background sections)
-   */
   theme?: 'dark' | 'light';
-  /** HTML element for the title — defaults to 'h2' */
   as?: 'h1' | 'h2';
-  /** Extra classes on the wrapper */
   className?: string;
 }
 
@@ -32,11 +21,10 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   const isDark = theme === 'dark';
 
-  const badgeText = isDark ? 'text-white' : 'text-accent';
+  const badgeText = isDark ? 'text-white' : 'text-slate-400';
   const badgeBg = isDark
     ? 'bg-white/10 border border-white/20'
     : 'bg-accent/10 border border-accent/20';
-  const titleColor = isDark ? 'text-white' : 'text-foreground';
   const subtitleColor = isDark ? 'text-white/80' : 'text-muted-foreground';
   const descriptionColor = isDark ? 'text-white/60' : 'text-accent/80';
 
@@ -48,8 +36,7 @@ export default function SectionHeader({
         className
       )}
     >
-      {/* Badge pill */}
-      {badge && (
+      {/* {badge && (
         <span
           className={cn(
             'inline-block text-xs font-bold uppercase tracking-widest rounded-full mb-5 px-4 py-1.5',
@@ -59,20 +46,16 @@ export default function SectionHeader({
         >
           {badge}
         </span>
-      )}
+      )} */}
 
-
-      {/* Main title — always same scale across all sections */}
       <Tag
         className={cn(
-          'text-3xl sm:text-4xl md:text-5xl font-extrabold',
-          titleColor
+          'text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary',
         )}
       >
         {title}
       </Tag>
 
-      {/* Subtitle — always same scale */}
       {subtitle && (
         <p className={cn('text-base sm:text-lg font-medium max-w-xl mt-2', subtitleColor)}>
           {subtitle}

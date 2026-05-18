@@ -16,7 +16,7 @@ export default function DoctorPageHero({ title, subtitle }: DoctorPageHeroProps)
           title={title}
           subtitle={subtitle}
           theme="dark"
-          as="h1"
+          as="h1" 
         />
       </div>
     </div>

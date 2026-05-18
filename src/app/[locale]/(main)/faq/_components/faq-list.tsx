@@ -42,7 +42,7 @@ export default function FaqList() {
       variants={faqList}
       initial="hidden"
       animate="show"
-      className="relative overflow-hidden py-12 sm:py-16"
+      className="relative overflow-hidden pt-5"
     >
       <div className="container mx-auto max-w-3xl px-4">
         {/* Search bar */}
@@ -100,31 +100,33 @@ export default function FaqList() {
         </p>
 
         {/* FAQ accordion */}
-        {filtered.length > 0 ? (
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="show"
-            className="flex flex-col gap-3"
-          >
-            {filtered.map((item, index) => (
-              <motion.div key={item.id} variants={itemVar}>
-                <AccordionItem item={item} index={index} />
-              </motion.div>
-            ))}
-          </motion.div>
-        ) : (
-          <Empty
-            icon={Search}
-            message={t('empty.message')}
-            showAction
-            actionLabel={t('empty.reset')}
-            onAction={() => {
-              setSearch('');
-              setActiveCategory('All');
-            }}
-          />
-        )}
+        <div className='max-h-170 overflow-y-auto'>
+          {filtered.length > 0 ? (
+            <motion.div
+              variants={container}
+              initial="hidden"
+              animate="show"
+              className="flex flex-col gap-3"
+            >
+              {filtered.map((item, index) => (
+                <motion.div key={item.id} variants={itemVar}>
+                  <AccordionItem item={item} index={index} />
+                </motion.div>
+              ))}
+            </motion.div>
+          ) : (
+            <Empty
+              icon={Search}
+              message={t('empty.message')}
+              showAction
+              actionLabel={t('empty.reset')}
+              onAction={() => {
+                setSearch('');
+                setActiveCategory('All');
+              }}
+            />
+          )}
+        </div>
       </div>
     </motion.section>
   );

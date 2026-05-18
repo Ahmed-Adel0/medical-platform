@@ -12,7 +12,6 @@ export default function DoctorPageHero({ title, subtitle }: DoctorPageHeroProps)
         <div className="absolute top-[-20%] start-[-10%] w-[50%] h-[50%] rounded-full bg-primary/10 blur-[120px]" />
       </div>
       <div className="container mx-auto px-4 xl:px-20 relative z-10">
-        {/* We use our newly unified SectionHeader component here! */}
         <SectionHeader
           title={title}
           subtitle={subtitle}
