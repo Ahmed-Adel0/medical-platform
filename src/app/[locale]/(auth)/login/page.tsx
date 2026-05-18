@@ -30,12 +30,9 @@ function LoginPage() {
   const { signInWithPassword, signInWithProvider, isLoading, errorMessage } = useLogin();
   const loading = form.formState.isSubmitting || isLoading;
   const t = useTranslations('auth.login');
+
   const onSubmit = async (data: LoginPayload) => {
-    console.log(data);
     signInWithPassword(data);
-  };
-  const handleGoogleLogin = () => {
-    signInWithProvider('google');
   };
 
   return (
@@ -127,7 +124,7 @@ function LoginPage() {
               />
 
               {/* Forgot Password */}
-              <div className="flex justify-end">
+              <div className="flex justify-start">
                 <Link
                   href="/forgot-password"
                   className="text-sm font-medium text-primary hover:underline underline-offset-4 transition-colors"
@@ -147,7 +144,7 @@ function LoginPage() {
           </Form>
 
           <Or />
-          <GoogleBtn disabled={loading} onClick={handleGoogleLogin} />
+          <GoogleBtn disabled={loading} onClick={() => signInWithProvider()} />
 
           <p className="text-center text-sm text-muted-foreground pt-2 border-t border-border">
             {t('noAccount') + ' '}

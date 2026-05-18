@@ -1,4 +1,4 @@
-import { DoctorStats } from '@/lib/types/doctor/doctor';
+import { DoctorStats } from "../../../../../../../public/data/data.types";
 
 interface StatItemProps {
   value: number;

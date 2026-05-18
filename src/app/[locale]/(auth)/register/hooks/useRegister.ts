@@ -100,7 +100,7 @@ function useRegister() {
         },
 
         onError: (error: any) => {
-            console.error("ERROR:", error)
+            // console.error("ERROR:", error)
             const translationKey = mapAuthResponseToKey(error?.message);
             toast.error(t(translationKey as any));
         },

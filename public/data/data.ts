@@ -12,14 +12,6 @@ import {
 } from 'lucide-react';
 import { DoctorStatic, DoctorStats, NavigationLink, ReviewItem, SocialLink } from './data.types';
 
-import {
-    FacebookIcon,
-    XIcon,
-    InstagramIcon,
-    YoutubeIcon,
-    LinkedinIcon
-} from '@/components/shared/social-icons';
-
 const services = [
     {
         id: '1',

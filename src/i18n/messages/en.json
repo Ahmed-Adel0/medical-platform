@@ -136,6 +136,16 @@
     }
   },
   "auth": {
+    "user": {
+      "name": "name",
+      "welcome": "welcome",
+      "guest": "Guest",
+      "profile": {
+        "PATIENT": "Patient",
+        "ADMIN": "Admin",
+        "DOCTOR": "Doctor"
+      }
+    },
     "login": {
       "title": "Login",
       "email": "Email",

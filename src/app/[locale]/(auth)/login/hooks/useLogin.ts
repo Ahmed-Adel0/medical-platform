@@ -47,13 +47,33 @@ function useLogin() {
             router.refresh();
         },
         onError: (error: any) => {
-            console.error("Supabase Login Error:", error);
+            // console.error("Supabase Login Error:", error);
             const translationKey = mapLoginResponseToKey(error?.message || '');
             toast.error(t(translationKey as any));
         },
     });
 
-    const signInWithProvider = (provider: string) => { }
+    const signInWithProvider = useMutation({
+        // mutationFn: async () => {
+        //     const { data, error } = await supabaseBrowser.auth.signInWithOAuth({
+        //         provider: 'google',
+        //         options: {
+        //             redirectTo: `${window.location.origin}/auth/callback`,
+        //             queryParams: {
+        //                 access_type: 'offline',
+        //                 prompt: 'select_account',
+        //             },
+        //         },
+        //     });
+
+        //     if (error) throw error;
+        //     return data;
+        // },
+        // onError: (error: any) => {
+        //     console.error("Google Auth Error:", error);
+        //     toast.error(t('errors.generic_login_error' as any));
+        // },
+    })
 
     const signOut = useMutation({
         mutationFn: async () => {
@@ -74,9 +94,9 @@ function useLogin() {
     return {
         signInWithPassword: signInWithPassword.mutate,
         signOut: signOut.mutate,
-        signInWithProvider,
+        signInWithProvider: signInWithProvider.mutate,
 
-        isLoading: signInWithPassword.isPending,
+        isLoading: signInWithPassword.isPending || signInWithProvider.isPending,
         isSuccess: signInWithPassword.isSuccess,
         isError: signInWithPassword.isError,
 

@@ -59,10 +59,10 @@ function useUser() {
     });
 
     return {
-        user: profileQuery.data,
-        isLoading: isAuthLoading || profileQuery.isLoading,
-        isError: profileQuery.isError,
-        error: profileQuery.error,
+        user: profileQuery.data, //-> user data
+        isLoading: isAuthLoading || profileQuery.isLoading, //-> status
+        isError: profileQuery.isError, //-> status
+        error: profileQuery.error, //-> message
         refetch: profileQuery.refetch
     };
 }

@@ -62,9 +62,7 @@ src/app/[locale]/(auth)/forgot-password/_components/reset-password-form.tsx
 src/app/[locale]/(auth)/forgot-password/_components/verify-password-form.tsx
 src/app/[locale]/(auth)/forgot-password/_hooks/use-timer.ts
 src/app/[locale]/(auth)/forgot-password/page.tsx
-src/app/[locale]/(auth)/login/fakeData.ts
 src/app/[locale]/(auth)/login/hooks/useLogin.ts
-src/app/[locale]/(auth)/login/initial-state.ts
 src/app/[locale]/(auth)/login/page.tsx
 src/app/[locale]/(auth)/login/schemas/login.schema.ts
 src/app/[locale]/(auth)/login/types.ts
@@ -100,6 +98,12 @@ src/app/[locale]/(main)/about/_components/doctor-page-hero.tsx
 src/app/[locale]/(main)/about/_components/doctors-grid.tsx
 src/app/[locale]/(main)/about/loading.tsx
 src/app/[locale]/(main)/about/page.tsx
+src/app/[locale]/(main)/dashboard/p/_components/appointments-schedule.tsx
+src/app/[locale]/(main)/dashboard/p/_components/dashboard-alerts.tsx
+src/app/[locale]/(main)/dashboard/p/_components/dashboard.signout.tsx
+src/app/[locale]/(main)/dashboard/p/_components/medical-stats.tsx
+src/app/[locale]/(main)/dashboard/p/page.tsx
+src/app/[locale]/(main)/dashboard/p/types.ts
 src/app/[locale]/(main)/doctors/[id]/_components/doctor-page-content.tsx
 src/app/[locale]/(main)/doctors/[id]/_components/doctor-page-hero.tsx
 src/app/[locale]/(main)/doctors/[id]/page.tsx
@@ -122,7 +126,9 @@ src/app/[locale]/(main)/testimonial/_components/testimonial-form.tsx
 src/app/[locale]/(main)/testimonial/_components/testimonial-title.tsx
 src/app/[locale]/(main)/testimonial/page.tsx
 src/app/[locale]/(main)/testimonial/README.md
+src/app/[locale]/hooks/useGetUser.ts
 src/app/[locale]/layout.tsx
+src/app/auth/callback/route.ts
 src/app/global-error.tsx
 src/app/globals.css
 src/components/error/submit-error.tsx
@@ -135,6 +141,8 @@ src/components/layout/footer/footer.tsx
 src/components/layout/navbar/_components/desktop-menu.tsx
 src/components/layout/navbar/_components/language-switcher.tsx
 src/components/layout/navbar/_components/mobile-menu.tsx
+src/components/layout/navbar/_components/navbar-avatar.tsx
+src/components/layout/navbar/_components/navbar-cta.tsx
 src/components/layout/navbar/navbar.tsx
 src/components/providers/app/forget-password/email-provider.tsx
 src/components/providers/components/react-query-provider.tsx
@@ -188,7 +196,6 @@ src/lib/schema/testimonials/testimonial.schema.ts
 src/lib/schema/user.schema.ts
 src/lib/services/testimonials/fetch-testimonials.service.ts
 src/lib/services/testimonials/index.ts
-src/lib/types/doctor/doctor.ts
 src/lib/types/faq/faq.d.ts
 src/lib/types/forgot-password/forgot-password.d.ts
 src/lib/types/forgot-password/verify.d.ts
@@ -196,6 +203,11 @@ src/lib/types/global.d.ts
 src/lib/types/testimonials/testimonials.ts
 src/lib/utils.ts
 src/proxy.ts
+supabase/.gitignore
+supabase/config.toml
+supabase/snippets/Untitled query 411.sql
+supabase/snippets/Untitled query 714.sql
+supabase/snippets/Untitled query 838.sql
 test-ts.ts
 tsconfig.json
 </directory_structure>
@@ -290,24 +302,243 @@ const config = {
 export default config;
 </file>
 
-<file path="src/components/shared/auth/Container.tsx">
-import React, { Children, ReactNode } from 'react'
+<file path="src/app/[locale]/(main)/dashboard/p/_components/appointments-schedule.tsx">
+'use client'
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Calendar } from 'lucide-react';
 
-type Props = {
-    children: ReactNode;
-    className?: string;
+interface AppointmentsScheduleProps {
+    variants: any;
+    role: string;
+    hasAppointments?: boolean;
 }
-function Container({ children, className = '' }: Props) {
+
+export default function AppointmentsSchedule({ variants, role, hasAppointments = false }: AppointmentsScheduleProps) {
     return (
-        <section className="relative z-10 w-full max-w-2xl w-full mx-auto flex flex-col justify-center flex justify-center items-center">
-            <div className={`${className} w-full  p-8 sm:p-10 space-y-7`}>
-                {children}
+        <motion.div
+            variants={variants}
+            whileHover={{ y: -4 }}
+            className="p-8 rounded-3xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-xl shadow-xl flex flex-col justify-between transition-colors hover:border-slate-700/60"
+        >
+            <div>
+                <div className="flex items-center gap-3 mb-6">
+                    <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
+                        <Calendar className="h-5 w-5" />
+                    </div>
+                    <h3 className="font-bold text-lg text-slate-200">الجدول الزمني</h3>
+                </div>
+
+                <div className="relative min-h-[110px] flex items-center justify-center border border-dashed rounded-2xl border-slate-800 bg-slate-950/30 p-4 transition-all hover:bg-slate-950/50">
+                    <p className="text-xs text-slate-400 text-center leading-relaxed">
+                        {hasAppointments
+                            ? 'لديك مواعيد مجدولة اليوم.'
+                            : role === 'DOCTOR'
+                                ? 'لا توجد استشارات قادمة اليوم'
+                                : 'أجندتك الطبية فارغة، لا توجد مواعيد مجدولة حالياً'
+                        }
+                    </p>
+                </div>
             </div>
-        </section>
-    )
+        </motion.div>
+    );
+}
+</file>
+
+<file path="src/app/[locale]/(main)/dashboard/p/_components/dashboard-alerts.tsx">
+'use client'
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Bell } from 'lucide-react';
+
+interface DashboardAlertsProps {
+    variants: any;
 }
 
-export default Container
+export default function DashboardAlerts({ variants }: DashboardAlertsProps) {
+    return (
+        <motion.div
+            variants={variants}
+            whileHover={{ y: -4 }}
+            className="md:col-span-3 p-6 rounded-3xl bg-gradient-to-r from-emerald-950/20 via-slate-900/40 to-slate-900/40 border border-emerald-500/10 backdrop-blur-xl shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+            <div className="flex items-start sm:items-center gap-4">
+                <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 shrink-0">
+                    <Bell className="h-5 w-5 animate-bounce" style={{ animationDuration: '3s' }} />
+                </div>
+                <div className="space-y-0.5">
+                    <h4 className="font-bold text-sm text-slate-200">توصية أمنية من المنصة</h4>
+                    <p className="text-xs text-slate-400 leading-relaxed">
+                        تأكد من مراجعة وتحديث بياناتك بانتظام لضمان دقة وتزامن السجل الطبي الرقمي الموحد الخاص بك.
+                    </p>
+                </div>
+            </div>
+            <button className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/20 px-4 py-2.5 rounded-xl transition-all shrink-0 self-end sm:self-center">
+                فحص البيانات الآمنة
+            </button>
+        </motion.div>
+    );
+}
+</file>
+
+<file path="src/app/[locale]/(main)/dashboard/p/_components/medical-stats.tsx">
+'use client'
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Activity, ArrowLeft } from 'lucide-react';
+
+interface MedicalStatsProps {
+    variants: any;
+    bloodType?: string;
+    visitsCount?: number;
+    status?: string;
+}
+
+export default function MedicalStats({ variants, bloodType = "N/A", visitsCount = 0, status = "Stable" }: MedicalStatsProps) {
+    return (
+        <motion.div
+            variants={variants}
+            whileHover={{ y: -4 }}
+            className="md:col-span-2 p-8 rounded-3xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-xl shadow-xl flex flex-col justify-between group transition-colors hover:border-slate-700/60"
+        >
+            <div>
+                <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center gap-3">
+                        <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                            <Activity className="h-5 w-5" />
+                        </div>
+                        <h3 className="font-bold text-lg text-slate-200">الملف الصحي الرقمي</h3>
+                    </div>
+                    <span className="text-xs text-slate-500 group-hover:text-emerald-400 transition-colors flex items-center gap-1 cursor-pointer">
+                        استعراض الكل <ArrowLeft className="h-3 w-3" />
+                    </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-2">
+                    <div className="p-4 rounded-2xl bg-slate-950/50 border border-slate-800/50">
+                        <span className="text-xs text-slate-500 block mb-1">فصيلة الدم</span>
+                        <span className="text-lg font-bold text-slate-200">{bloodType}</span>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-slate-950/50 border border-slate-800/50">
+                        <span className="text-xs text-slate-500 block mb-1">الزيارات هذا الشهر</span>
+                        <span className="text-lg font-bold text-slate-200">{visitsCount} زيارات</span>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-slate-950/50 border border-slate-800/50 col-span-2 sm:col-span-1">
+                        <span className="text-xs text-slate-500 block mb-1">الحالة الطبية</span>
+                        <span className="text-sm font-semibold text-emerald-400">{status}</span>
+                    </div>
+                </div>
+            </div>
+            <p className="text-xs text-slate-500 mt-6 pt-4 border-t border-slate-800/60 italic">
+                آخر تحديث تلقائي للملف الذكي: اليوم
+            </p>
+        </motion.div>
+    );
+}
+</file>
+
+<file path="src/app/[locale]/(main)/dashboard/p/types.ts">
+interface CustomTransition {
+    type?: "spring" | "tween" | "inertia";
+    stiffness?: number;
+    damping?: number;
+    duration?: number;
+}
+
+interface MotionState {
+    opacity?: number;
+    y?: number;
+    transition?: CustomTransition;
+}
+
+export interface DashboardItemVariants {
+    hidden?: MotionState;
+    show?: MotionState;
+}
+</file>
+
+<file path="src/app/auth/callback/route.ts">
+import { NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
+import { createServerClient } from '@supabase/ssr'
+
+export async function GET(request: Request) {
+    const { searchParams, origin } = new URL(request.url)
+    const code = searchParams.get('code')
+    const next = searchParams.get('next') ?? '/'
+
+    if (code) {
+        const cookieStore = cookies()
+
+        const supabase = createServerClient(
+            process.env.NEXT_PUBLIC_SUPABASE_URL!,
+            process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+            {
+                cookies: {
+                    async get(name: string) {
+                        const store = await cookieStore
+                        return store.get(name)?.value
+                    },
+                    async set(name: string, value: string, options: any) {
+                        const store = await cookieStore
+                        store.set({ name, value, ...options })
+                    },
+                    async remove(name: string, options: any) {
+                        const store = await cookieStore
+                        store.set({ name, value: '', ...options })
+                    },
+                },
+            }
+        )
+
+        const { error } = await supabase.auth.exchangeCodeForSession(code)
+        if (!error) {
+            return NextResponse.redirect(`${origin}${next}`)
+        }
+
+        console.error("Auth Code Exchange Error:", error)
+    }
+
+    return NextResponse.redirect(`${origin}/login`)
+}
+</file>
+
+<file path="src/components/shared/empty.tsx">
+import React from 'react';
+
+interface EmptyProps {
+  icon?: React.ElementType;
+  message?: string;
+  actionLabel?: string;
+  onAction?: () => void;
+  showAction?: boolean;
+}
+
+export default function Empty({
+  icon: Icon,
+  message,
+  actionLabel,
+  onAction,
+  showAction = false,
+}: EmptyProps) {
+  return (
+    <div className="flex flex-col items-center gap-3 py-16 text-center">
+      {Icon && <Icon className="text-muted-foreground h-10 w-10 opacity-40" />}
+
+      {message && (
+        <p className="text-muted-foreground max-w-md text-sm">{message}</p>
+      )}
+
+      {showAction && onAction && (
+        <button
+          onClick={onAction}
+          className="border-border bg-secondary text-secondary-foreground hover:bg-muted mt-2 rounded-full border px-5 py-2 text-xs font-semibold transition-colors"
+        >
+          {actionLabel}
+        </button>
+      )}
+    </div>
+  );
+}
 </file>
 
 <file path="src/lib/animations/faq-animation.ts">
@@ -412,42 +643,17 @@ export const faqList: Variants = {
 };
 </file>
 
-<file path="src/lib/schema/doctor.schema.ts">
-// schemas/doctor.schema.ts
-import { z } from "zod"
+<file path="src/lib/types/faq/faq.d.ts">
+declare type FAQItem = {
+  id: number;
+  category: FAQCategory;
+};
 
-export const DoctorSchema = z.object({
-    userId: z.string().uuid(),
-
-    specialization: z.string().min(2),
-
-    licenseNumber: z.string(),
-
-    yearsOfExperience: z.number().min(0),
-
-    clinicName: z.string().optional(),
-
-    department: z.string().optional(),
-
-    workingHours: z.array(
-        z.object({
-            day: z.string(),
-            from: z.string(),
-            to: z.string(),
-        })
-    ),
-
-    consultationFee: z.number().min(0).optional(),
-
-    rating: z.number().min(0).max(5).optional(),
-
-    verified: z.boolean().default(false),
-
-    createdAt: z.string(),
-    updatedAt: z.string(),
-})
-
-export type Doctor = z.infer<typeof DoctorSchema>
+declare type FAQCategory =
+  | 'General'
+  | 'Appointments'
+  | 'Medications'
+  | 'Emergency';
 </file>
 
 <file path="src/lib/utils.ts">
@@ -493,6 +699,16 @@ export function cn(...inputs: ClassValue[]) {
     "**/*.mts"
   ],
   "exclude": ["node_modules"]
+}
+</file>
+
+<file path=".prettierrc">
+{
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "plugins": ["prettier-plugin-tailwindcss"]
 }
 </file>
 
@@ -586,221 +802,6 @@ for (let filePath of targetFiles) {
 }
 </file>
 
-<file path="src/app/[locale]/(auth)/login/fakeData.ts">
-import { User } from "./schemas/login.schema";
-
-export const mockUser: User = {
-    id: 'user_1',
-    username: 'ahmed_dev',
-    email: 'ahmed.dev@example.com',
-
-    firstName: 'Ahmed',
-    lastName: 'Hassan',
-
-    role: 'USER',
-
-    permissions: ['read:profile', 'edit:profile'],
-
-    status: 'SUCCESS',
-    verified: true,
-
-    authProvider: 'EMAIL',
-
-    preferences: {
-        language: 'ar',
-        darkMode: true,
-        notifications: {
-            email: true,
-            push: true,
-            sms: false,
-        },
-    },
-
-    security: {
-        twoFactorEnabled: false,
-        failedLoginAttempts: 0,
-    },
-
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-}
-</file>
-
-<file path="src/app/[locale]/(auth)/login/hooks/useLogin.ts">
-'use client'
-
-import { useState } from 'react'
-import { AuthState } from '../types'
-import { LoginPayload } from '../schemas/login.schema'
-import { toast } from 'sonner'
-
-
-function useLogin() {
-    const [state, setState] = useState<AuthState>({
-        status: 'idle',
-        message: '',
-    })
-
-    const isLoading = state.status === 'loading'
-    const isSuccess = state.status === 'success'
-    const isError = state.status === 'error'
-
-    const signInWithPassword = async ({
-        email,
-        password,
-    }: LoginPayload) => {
-        if (!email || !password) {
-            setState({
-                status: 'error',
-                message: 'Email or password missing',
-            })
-
-            return
-        }
-
-        try {
-            setState({
-                status: 'loading',
-                message: 'Signing in...',
-            })
-            // const res = await loginApi({ email, password })
-            // dispatch(login(res.data))
-            setState({
-                status: 'success',
-                message: 'Authentication successful',
-            })
-            toast.success('Logged In')
-        } catch (error) {
-            const err =
-                error instanceof Error
-                    ? error.message
-                    : 'Something went wrong'
-
-            setState({
-                status: 'error',
-                message: err,
-            })
-        }
-    }
-
-    const signInWithProvider = async (providerName: string) => {
-        try {
-            setState({
-                status: 'loading',
-                message: 'Connecting provider...',
-            })
-
-            // await providerLogin(providerName)
-
-            setState({
-                status: 'success',
-                message: 'Provider login successful',
-            })
-        } catch (error) {
-            const err =
-                error instanceof Error
-                    ? error.message
-                    : 'Provider login failed'
-
-            setState({
-                status: 'error',
-                message: err,
-            })
-        }
-    }
-
-    const signOut = async () => {
-        try {
-            setState({
-                status: 'loading',
-                message: 'Logging out...',
-            })
-
-            // await logoutApi()
-
-            // dispatch(logout())
-
-            setState({
-                status: 'idle',
-                message: '',
-            })
-        } catch (error) {
-            const err =
-                error instanceof Error
-                    ? error.message
-                    : 'Failed to logout'
-
-            setState({
-                status: 'error',
-                message: err,
-            })
-        }
-    }
-
-    const reset = () => {
-        setState({
-            status: 'idle',
-            message: '',
-        })
-    }
-
-    return {
-        //-> response
-        state,
-        //-> stats
-        isLoading,
-        isSuccess,
-        isError,
-        //-> functions
-        signInWithPassword,
-        signInWithProvider,
-        signOut,
-        reset,
-    }
-}
-
-export default useLogin
-</file>
-
-<file path="src/app/[locale]/(auth)/login/initial-state.ts">
-import { User } from "./schemas/login.schema";
-
-export const initialUserState: User = {
-    id: "",
-    username: "",
-    email: "",
-
-    firstName: "",
-    lastName: "",
-
-    role: "USER",
-    permissions: [],
-
-    status: "PENDING",
-    verified: false,
-
-    authProvider: "EMAIL",
-
-    preferences: {
-        language: "ar",
-        darkMode: false,
-        notifications: {
-            email: false,
-            push: false,
-            sms: false,
-        },
-    },
-
-    security: {
-        twoFactorEnabled: false,
-        failedLoginAttempts: 0,
-    },
-
-    createdAt: "",
-    updatedAt: "",
-};
-</file>
-
 <file path="src/app/[locale]/(auth)/login/types.ts">
 // ------------- useLogin -------------- //
 
@@ -860,118 +861,6 @@ export const registerFields = (t: any): {
             col: 'full',
         },
     ]
-</file>
-
-<file path="src/app/[locale]/(auth)/register/hooks/useRegister.ts">
-'use client'
-import { useState } from "react"
-import { toast } from "sonner"
-import { registerPayload } from "../schema/register.schema"
-import { AuthState } from "../../login/types"
-
-function useRegister() {
-    const [state, setState] = useState<AuthState>({
-        status: 'idle',
-        message: '',
-    })
-
-    const isLoading = state.status === 'loading'
-    const isSuccess = state.status === 'success'
-    const isError = state.status === 'error'
-
-    const signUpWithPassword = async (data: registerPayload) => {
-        try {
-            setState({
-                status: 'loading',
-                message: 'Creating account...',
-            })
-            // API call here
-            // await api.register(data)
-
-            setState({
-                status: 'success',
-                message: 'Account created successfully',
-            })
-
-            toast.success('Account created successfully')
-        } catch (error: any) {
-            setState({
-                status: 'error',
-                message: error?.message || 'Something went wrong',
-            })
-        }
-    }
-
-    const signUpWithProvider = async (providerName: string) => {
-        try {
-            setState({
-                status: 'loading',
-                message: 'Redirecting...',
-            })
-
-            // await providerLogin(providerName)
-
-        } catch (error: any) {
-            setState({
-                status: 'error',
-                message: error?.message || 'Something went wrong',
-            })
-        }
-    }
-
-    return {
-        signUpWithProvider,
-        signUpWithPassword,
-        isLoading,
-        isSuccess,
-        isError,
-        state,
-    }
-}
-
-export default useRegister
-</file>
-
-<file path="src/app/[locale]/(auth)/register/schema/register.schema.ts">
-import { z } from 'zod'
-
-export const registerSchema = z.object({
-    fullName: z
-        .string()
-        .min(3, 'fullName_error'),
-
-    email: z
-        .string()
-        .email('email_error'),
-
-    phone: z
-        .string()
-        .min(11, 'phone_error'),
-
-    password: z
-        .string()
-        .min(8, 'password_error'),
-
-    confirmPassword: z
-        .string(),
-
-    role: z.enum(['patient', 'doctor']),
-})
-    .refine((data) => data.password === data.confirmPassword, {
-        message: 'confirmPassword_error',
-        path: ['confirmPassword'],
-    })
-
-export type registerPayload = z.infer<typeof registerSchema>
-
-export const registerDefaultValues: registerPayload = {
-    fullName: '',
-    email: '',
-    phone: '',
-    password: '',
-    confirmPassword: '',
-    role: 'patient',
-}
 </file>
 
 <file path="src/app/[locale]/(main)/_components/hero/_components/hero-img-bg.tsx">
@@ -1047,6 +936,161 @@ export default function AboutLoading() {
       </div>
     </main>
   );
+}
+</file>
+
+<file path="src/app/[locale]/(main)/dashboard/p/_components/dashboard.signout.tsx">
+'use client'
+
+import useLogin from '@/app/[locale]/(auth)/login/hooks/useLogin'
+import { Button } from '@/components/ui/button'
+import { Loader2, LogOut } from 'lucide-react'
+
+function SignOutBtn() {
+    const { signOut, isLoggingOut } = useLogin()
+
+    return (
+        <Button
+            variant="destructive"
+            className="bg-red-500 hover:bg-red-600 text-white font-medium gap-2 rounded-xl transition-all active:scale-95 disabled:opacity-70 p-5"
+            onClick={() => signOut()}
+            disabled={isLoggingOut}
+        >
+            {isLoggingOut ? (
+                <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>جاري الخروج...</span>
+                </>
+            ) : (
+                <>
+                    <LogOut className="h-4 w-4" />
+                    <span>تسجيل الخروج</span>
+                </>
+            )}
+        </Button>
+    )
+}
+
+export default SignOutBtn
+</file>
+
+<file path="src/app/[locale]/(main)/dashboard/p/page.tsx">
+'use client'
+import useUser from '../../../hooks/useGetUser';
+import Avatar from '@/components/layout/navbar/_components/navbar-avatar';
+import SignOutBtn from './_components/dashboard.signout';
+import { useTranslations } from 'next-intl';
+import { motion } from 'framer-motion';
+import { Shield, HeartPulse } from 'lucide-react';
+import MedicalStats from './_components/medical-stats';
+import AppointmentsSchedule from './_components/appointments-schedule';
+import DashboardAlerts from './_components/dashboard-alerts';
+
+const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+        opacity: 1,
+        transition: { staggerChildren: 0.08 }
+    }
+};
+
+const itemVariants = {
+    hidden: { opacity: 0, y: 15 },
+    show: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            type: "spring" as const,
+            stiffness: 100
+        }
+    }
+};
+
+export default function PatientDashboard() {
+    const { user, isLoading, isError } = useUser();
+    const t = useTranslations("auth.user");
+
+    if (isLoading) {
+        return (
+            <div className="relative flex items-center justify-center min-h-[85vh] bg-slate-950 overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.05),transparent_60%)]" />
+                <div className="flex flex-col items-center gap-4 z-10">
+                    <HeartPulse className="h-10 w-10 text-emerald-500 animate-pulse" />
+                    <div className="text-slate-400 font-medium tracking-wide text-sm animate-pulse">
+                        جاري تهيئة البيئة الطبية الذكية...
+                    </div>
+                </div>
+            </div>
+        );
+    }
+    if (isError || !user) {
+        return (
+            <div className="flex items-center justify-center min-h-[85vh] bg-slate-950 text-rose-400 font-medium">
+                <div className="p-6 bg-rose-500/5 border border-rose-500/10 rounded-2xl backdrop-blur-md">
+                    حدث خطأ أثناء مزامنة البيانات الطبية. يرجى إعادة المحاولة.
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <main className="relative min-h-screen bg-slate-950 text-slate-100 p-4 md:p-8 overflow-hidden" dir="rtl">
+            <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none" />
+            <div className="absolute bottom-10 left-10 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
+
+            <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="show"
+                className="max-w-7xl mx-auto space-y-8 relative z-10"
+            >
+                <motion.div
+                    variants={itemVariants}
+                    className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6 p-8 rounded-3xl bg-slate-900/40 border border-slate-800/60 backdrop-blur-xl shadow-2xl overflow-hidden group"
+                >
+                    <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                    <div className="flex items-center gap-5">
+                        <div className="relative">
+                            <Avatar
+                                imgUrl={user.avatar_url}
+                                name={user.username}
+                                size={72}
+                                role={user.role}
+                                className="ring-4 ring-emerald-500/20 border border-emerald-500/30 transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <span className="absolute bottom-0 right-0 h-4 w-4 bg-emerald-500 border-2 border-slate-900 rounded-full animate-pulse" />
+                        </div>
+                        <div className="space-y-1.5">
+                            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-l from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+                                {t("welcome")}، {user.username || t('guest')}
+                            </h1>
+                            <div className="flex items-center gap-2 text-xs text-emerald-400/90 font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 w-fit">
+                                <Shield className="h-3 w-3" />
+                                {t(`profile.${user.role}`)} الحساب موثق
+                            </div>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-3 self-end md:self-center">
+                        <SignOutBtn />
+                    </div>
+                </motion.div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <MedicalStats
+                        variants={itemVariants}
+                        bloodType={user.blood_type}
+                        visitsCount={user.monthly_visits}
+                        status={user.health_status}
+                    />
+                    <AppointmentsSchedule
+                        variants={itemVariants}
+                        role={user.role}
+                        hasAppointments={user.has_appointments_today}
+                    />
+                    <DashboardAlerts variants={itemVariants} />
+                </div>
+            </motion.div>
+        </main>
+    );
 }
 </file>
 
@@ -1469,6 +1513,79 @@ testimonials.tsx (UI)
 7. ✅ **Clean Import Paths**
 </file>
 
+<file path="src/app/[locale]/hooks/useGetUser.ts">
+'use client'
+
+import { supabaseBrowser } from '@/lib/api/client'
+import { useQuery } from '@tanstack/react-query'
+
+const ROLE_TABLE_MAP: Record<string, string> = {
+    'DOCTOR': 'doctors',
+    'CLIENT': 'patients',
+    'ADMIN': 'admins',
+};
+
+function useUser() {
+    const { data: authUser, isLoading: isAuthLoading } = useQuery({
+        queryKey: ['auth-user-session'],
+        queryFn: async () => {
+            const { data, error } = await supabaseBrowser.auth.getUser();
+            if (error) throw error;
+            return data.user;
+        },
+        staleTime: 1000 * 60 * 10,
+    });
+
+    const userId = authUser?.id;
+
+    const profileQuery = useQuery({
+        queryKey: ['user-profile', userId],
+        queryFn: async () => {
+            if (!userId) return null;
+
+            const { data: profile, error: profileError } = await supabaseBrowser
+                .from('profiles')
+                .select('*')
+                .eq('id', userId)
+                .single();
+
+            if (profileError) throw profileError;
+            if (!profile) return null;
+
+            const targetTable = ROLE_TABLE_MAP[profile.role];
+            if (!targetTable) {
+                return { ...profile, roleDetails: null };
+            }
+
+            const { data: extraDetails, error: extraError } = await supabaseBrowser
+                .from(targetTable)
+                .select('*')
+                .eq('id', userId)
+                .single();
+
+            if (extraError && extraError.code !== 'PGRST116') throw extraError;
+
+            return {
+                ...profile,
+                roleDetails: extraDetails || null
+            };
+        },
+        enabled: !!userId,
+        staleTime: 1000 * 60 * 5,
+    });
+
+    return {
+        user: profileQuery.data,
+        isLoading: isAuthLoading || profileQuery.isLoading,
+        isError: profileQuery.isError,
+        error: profileQuery.error,
+        refetch: profileQuery.refetch
+    };
+}
+
+export default useUser;
+</file>
+
 <file path="src/app/global-error.tsx">
 'use client';
 
@@ -1629,6 +1746,88 @@ export function LanguageSwitcher() {
 }
 </file>
 
+<file path="src/components/layout/navbar/_components/navbar-avatar.tsx">
+'use client'
+import { Link } from '@/i18n/navigation'
+import Image from 'next/image'
+
+interface AvatarProps {
+    imgUrl: string | null;
+    name: string;
+    role: string | 'PATIENT';
+    size?: number;
+    className?: string;
+}
+
+function Avatar({
+    imgUrl,
+    role,
+    name = "User",
+    size = 40,
+    className = ""
+}: AvatarProps) {
+
+    const avatarInitials = name.trim().charAt(0).toUpperCase();
+    const clientRouter = role.trim().charAt(0).toLocaleLowerCase()
+
+    return (
+        <Link
+            href={`/dashboard/${clientRouter}`}
+            className={`relative flex items-center justify-center rounded-full overflow-hidden shrink-0 bg-muted border border-border select-none ${className}`}
+            style={{ width: size, height: size }}
+        >
+            {imgUrl ? (
+                <Image
+                    src={imgUrl}
+                    alt={`${name}'s avatar`}
+                    fill
+                    sizes={`${size}px`}
+                    className="object-cover"
+                    priority={false}
+                />
+            ) : (
+                <span
+                    className="font-medium text-foreground text-center"
+                    style={{ fontSize: size * 0.4 }}
+                >
+                    {avatarInitials}
+                </span>
+            )}
+        </Link>
+    )
+}
+
+export default Avatar
+</file>
+
+<file path="src/components/layout/navbar/_components/navbar-cta.tsx">
+'use client'
+import { Button } from '@/components/ui/button'
+import { Link } from '@/i18n/navigation'
+import { useTranslations } from 'next-intl';
+import React from 'react'
+
+function CTA() {
+    const t = useTranslations('auth');
+
+    return (
+        <div className="flex items-center gap-2 ms-2 border-s border-border ps-4">
+            {/* Auth Buttons */}
+            <Button asChild variant="ghost">
+                <Link href="/login">{t('login.title')}</Link>
+            </Button>
+            <button
+                className="w-full sm:w-auto px-5 py-2 text-sm bg-gradient-to-r from-primary to-secondary text-white rounded-full font-bold shadow-lg shadow-blue-700/30 transition-all hover:opacity-90 animate-cta-pulse"
+            >
+                <Link href="/register">{t('register.title')}</Link>
+            </button>
+        </div>
+    )
+}
+
+export default CTA
+</file>
+
 <file path="src/components/providers/app/forget-password/email-provider.tsx">
 'use client';
 
@@ -1706,6 +1905,26 @@ export default function ReactQueryProvider({
 }
 </file>
 
+<file path="src/components/shared/auth/Container.tsx">
+import React, { Children, ReactNode } from 'react'
+
+type Props = {
+    children: ReactNode;
+    className?: string;
+}
+function Container({ children, className = '' }: Props) {
+    return (
+        <section className="relative z-10 w-full max-w-2xl w-full mx-auto flex flex-col justify-center flex justify-center items-center">
+            <div className={`${className} w-full  p-8 sm:p-10 space-y-7`}>
+                {children}
+            </div>
+        </section>
+    )
+}
+
+export default Container
+</file>
+
 <file path="src/components/shared/auth/Or.tsx">
 import { useTranslations } from 'next-intl'
 import React from 'react'
@@ -1776,45 +1995,6 @@ export function DoctorCardSkeleton() {
       <Skeleton className="h-6 lg:h-8 w-3/4 mb-2 bg-white/10" />
       <Skeleton className="h-4 lg:h-5 w-1/2 mb-8 bg-white/10" />
       <Skeleton className="h-12 w-full rounded-xl bg-white/10" />
-    </div>
-  );
-}
-</file>
-
-<file path="src/components/shared/empty.tsx">
-import React from 'react';
-
-interface EmptyProps {
-  icon?: React.ElementType;
-  message?: string;
-  actionLabel?: string;
-  onAction?: () => void;
-  showAction?: boolean;
-}
-
-export default function Empty({
-  icon: Icon,
-  message,
-  actionLabel,
-  onAction,
-  showAction = false,
-}: EmptyProps) {
-  return (
-    <div className="flex flex-col items-center gap-3 py-16 text-center">
-      {Icon && <Icon className="text-muted-foreground h-10 w-10 opacity-40" />}
-
-      {message && (
-        <p className="text-muted-foreground max-w-md text-sm">{message}</p>
-      )}
-
-      {showAction && onAction && (
-        <button
-          onClick={onAction}
-          className="border-border bg-secondary text-secondary-foreground hover:bg-muted mt-2 rounded-full border px-5 py-2 text-xs font-semibold transition-colors"
-        >
-          {actionLabel}
-        </button>
-      )}
     </div>
   );
 }
@@ -2841,6 +3021,44 @@ export const useGetTestimonials = async (
 };
 </file>
 
+<file path="src/lib/schema/doctor.schema.ts">
+// schemas/doctor.schema.ts
+import { z } from "zod"
+
+export const DoctorSchema = z.object({
+    userId: z.string().uuid(),
+
+    specialization: z.string().min(2),
+
+    licenseNumber: z.string(),
+
+    yearsOfExperience: z.number().min(0),
+
+    clinicName: z.string().optional(),
+
+    department: z.string().optional(),
+
+    workingHours: z.array(
+        z.object({
+            day: z.string(),
+            from: z.string(),
+            to: z.string(),
+        })
+    ),
+
+    consultationFee: z.number().min(0).optional(),
+
+    rating: z.number().min(0).max(5).optional(),
+
+    verified: z.boolean().default(false),
+
+    createdAt: z.string(),
+    updatedAt: z.string(),
+})
+
+export type Doctor = z.infer<typeof DoctorSchema>
+</file>
+
 <file path="src/lib/schema/forgot-password/forgot-password.ts">
 import { Translations } from '@/lib/types/global';
 import z from 'zod';
@@ -2934,48 +3152,6 @@ export type TestimonialFormFields = z.infer<
 >;
 </file>
 
-<file path="src/lib/schema/user.schema.ts">
-import { z } from "zod";
-
-const BaseUserFields = z.object({
-    id: z.string().uuid(),
-    username: z.string(),
-    email: z.string().email(),
-    status: z.enum(['PENDING', 'ACTIVE', 'SUSPENDED']),
-    createdAt: z.string().datetime(),
-});
-
-const PatientUserSchema = BaseUserFields.extend({
-    role: z.literal('CLIENT'),
-    patientProfile: z.object({
-        dateOfBirth: z.string(),
-        bloodType: z.string(),
-        medicalHistory: z.array(z.string()),
-    }),
-});
-
-const DoctorUserSchema = BaseUserFields.extend({
-    role: z.literal('DOCTOR'),
-    doctorProfile: z.object({
-        licenseNumber: z.string(),
-        specialty: z.string(),
-        experienceYears: z.number(),
-    }),
-});
-
-const AdminUserSchema = BaseUserFields.extend({
-    role: z.literal('ADMIN'),
-});
-
-export const UserSchema = z.discriminatedUnion('role', [
-    PatientUserSchema,
-    DoctorUserSchema,
-    AdminUserSchema,
-]);
-
-export type User = z.infer<typeof UserSchema>;
-</file>
-
 <file path="src/lib/services/testimonials/fetch-testimonials.service.ts">
 import { SupabaseClient } from '@supabase/supabase-js';
 import { Testimonial } from '@/lib/types/testimonials/testimonials';
@@ -3037,18 +3213,504 @@ declare type RouteProps = {
 declare type Translations = Awaited<ReturnType<typeof getTranslations>>;
 </file>
 
-<file path="test-ts.ts">
-import en from './src/i18n/messages/en.json'; type T = keyof typeof en; const a: T = 'services';
+<file path="supabase/.gitignore">
+# Supabase
+.branches
+.temp
+
+# dotenvx
+.env.keys
+.env.local
+.env.*.local
 </file>
 
-<file path=".prettierrc">
-{
-  "singleQuote": true,
-  "tabWidth": 2,
-  "trailingComma": "all",
-  "bracketSpacing": true,
-  "plugins": ["prettier-plugin-tailwindcss"]
-}
+<file path="supabase/config.toml">
+# For detailed configuration reference documentation, visit:
+# https://supabase.com/docs/guides/local-development/cli/config
+# A string used to distinguish different Supabase projects on the same host. Defaults to the
+# working directory name when running `supabase init`.
+project_id = "medical-platform"
+
+[api]
+enabled = true
+# Port to use for the API URL.
+port = 54321
+# Schemas to expose in your API. Tables, views and stored procedures in this schema will get API
+# endpoints. `public` and `graphql_public` schemas are included by default.
+schemas = ["public", "graphql_public"]
+# Extra schemas to add to the search_path of every request.
+extra_search_path = ["public", "extensions"]
+# The maximum number of rows returns from a view, table, or stored procedure. Limits payload size
+# for accidental or malicious requests.
+max_rows = 1000
+
+[api.tls]
+# Enable HTTPS endpoints locally using a self-signed certificate.
+enabled = false
+# Paths to self-signed certificate pair.
+# cert_path = "../certs/my-cert.pem"
+# key_path = "../certs/my-key.pem"
+
+[db]
+# Port to use for the local database URL.
+port = 54322
+# Port used by db diff command to initialize the shadow database.
+shadow_port = 54320
+# Maximum amount of time to wait for health check when starting the local database.
+health_timeout = "2m"
+# The database major version to use. This has to be the same as your remote database's. Run `SHOW
+# server_version;` on the remote database to check.
+major_version = 17
+
+[db.pooler]
+enabled = false
+# Port to use for the local connection pooler.
+port = 54329
+# Specifies when a server connection can be reused by other clients.
+# Configure one of the supported pooler modes: `transaction`, `session`.
+pool_mode = "transaction"
+# How many server connections to allow per user/database pair.
+default_pool_size = 20
+# Maximum number of client connections allowed.
+max_client_conn = 100
+
+# [db.vault]
+# secret_key = "env(SECRET_VALUE)"
+
+[db.migrations]
+# If disabled, migrations will be skipped during a db push or reset.
+enabled = true
+# Specifies an ordered list of schema files that describe your database.
+# Supports glob patterns relative to supabase directory: "./schemas/*.sql"
+schema_paths = []
+
+[db.seed]
+# If enabled, seeds the database after migrations during a db reset.
+enabled = true
+# Specifies an ordered list of seed files to load during db reset.
+# Supports glob patterns relative to supabase directory: "./seeds/*.sql"
+sql_paths = ["./seed.sql"]
+
+[db.network_restrictions]
+# Enable management of network restrictions.
+enabled = false
+# List of IPv4 CIDR blocks allowed to connect to the database.
+# Defaults to allow all IPv4 connections. Set empty array to block all IPs.
+allowed_cidrs = ["0.0.0.0/0"]
+# List of IPv6 CIDR blocks allowed to connect to the database.
+# Defaults to allow all IPv6 connections. Set empty array to block all IPs.
+allowed_cidrs_v6 = ["::/0"]
+
+# Uncomment to reject non-secure connections to the database.
+# [db.ssl_enforcement]
+# enabled = true
+
+[realtime]
+enabled = true
+# Bind realtime via either IPv4 or IPv6. (default: IPv4)
+# ip_version = "IPv6"
+# The maximum length in bytes of HTTP request headers. (default: 4096)
+# max_header_length = 4096
+
+[studio]
+enabled = true
+# Port to use for Supabase Studio.
+port = 54323
+# External URL of the API server that frontend connects to.
+api_url = "http://127.0.0.1"
+# OpenAI API Key to use for Supabase AI in the Supabase Studio.
+openai_api_key = "env(OPENAI_API_KEY)"
+
+# Email testing server. Emails sent with the local dev setup are not actually sent - rather, they
+# are monitored, and you can view the emails that would have been sent from the web interface.
+[inbucket]
+enabled = true
+# Port to use for the email testing server web interface.
+port = 54324
+# Uncomment to expose additional ports for testing user applications that send emails.
+# smtp_port = 54325
+# pop3_port = 54326
+# admin_email = "admin@email.com"
+# sender_name = "Admin"
+
+[storage]
+enabled = true
+# The maximum file size allowed (e.g. "5MB", "500KB").
+file_size_limit = "50MiB"
+
+# Uncomment to configure local storage buckets
+# [storage.buckets.images]
+# public = false
+# file_size_limit = "50MiB"
+# allowed_mime_types = ["image/png", "image/jpeg"]
+# objects_path = "./images"
+
+# Allow connections via S3 compatible clients
+[storage.s3_protocol]
+enabled = true
+
+# Image transformation API is available to Supabase Pro plan.
+# [storage.image_transformation]
+# enabled = true
+
+# Store analytical data in S3 for running ETL jobs over Iceberg Catalog
+# This feature is only available on the hosted platform.
+[storage.analytics]
+enabled = false
+max_namespaces = 5
+max_tables = 10
+max_catalogs = 2
+
+# Analytics Buckets is available to Supabase Pro plan.
+# [storage.analytics.buckets.my-warehouse]
+
+# Store vector embeddings in S3 for large and durable datasets
+# This feature is only available on the hosted platform.
+[storage.vector]
+enabled = false
+max_buckets = 10
+max_indexes = 5
+
+# Vector Buckets is available to Supabase Pro plan.
+# [storage.vector.buckets.documents-openai]
+
+[auth]
+enabled = true
+# The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
+# in emails.
+site_url = "http://127.0.0.1:3000"
+# The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
+# external_url = ""
+# A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
+additional_redirect_urls = ["https://127.0.0.1:3000"]
+# How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
+jwt_expiry = 3600
+# JWT issuer URL. If not set, defaults to auth.external_url.
+# jwt_issuer = ""
+# Path to JWT signing key. DO NOT commit your signing keys file to git.
+# signing_keys_path = "./signing_keys.json"
+# If disabled, the refresh token will never expire.
+enable_refresh_token_rotation = true
+# Allows refresh tokens to be reused after expiry, up to the specified interval in seconds.
+# Requires enable_refresh_token_rotation = true.
+refresh_token_reuse_interval = 10
+# Allow/disallow new user signups to your project.
+enable_signup = true
+# Allow/disallow anonymous sign-ins to your project.
+enable_anonymous_sign_ins = false
+# Allow/disallow testing manual linking of accounts
+enable_manual_linking = false
+# Passwords shorter than this value will be rejected as weak. Minimum 6, recommended 8 or more.
+minimum_password_length = 6
+# Passwords that do not meet the following requirements will be rejected as weak. Supported values
+# are: `letters_digits`, `lower_upper_letters_digits`, `lower_upper_letters_digits_symbols`
+password_requirements = ""
+
+# Configure passkey sign-ins.
+# [auth.passkey]
+# enabled = false
+
+# Configure WebAuthn relying party settings (required when passkey is enabled).
+# [auth.webauthn]
+# rp_display_name = "Supabase"
+# rp_id = "localhost"
+# rp_origins = ["http://127.0.0.1:3000"]
+
+[auth.rate_limit]
+# Number of emails that can be sent per hour. Requires auth.email.smtp to be enabled.
+email_sent = 2
+# Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
+sms_sent = 30
+# Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
+anonymous_users = 30
+# Number of sessions that can be refreshed in a 5 minute interval per IP address.
+token_refresh = 150
+# Number of sign up and sign-in requests that can be made in a 5 minute interval per IP address (excludes anonymous users).
+sign_in_sign_ups = 30
+# Number of OTP / Magic link verifications that can be made in a 5 minute interval per IP address.
+token_verifications = 30
+# Number of Web3 logins that can be made in a 5 minute interval per IP address.
+web3 = 30
+
+# Configure one of the supported captcha providers: `hcaptcha`, `turnstile`.
+# [auth.captcha]
+# enabled = true
+# provider = "hcaptcha"
+# secret = ""
+
+[auth.email]
+# Allow/disallow new user signups via email to your project.
+enable_signup = true
+# If enabled, a user will be required to confirm any email change on both the old, and new email
+# addresses. If disabled, only the new email is required to confirm.
+double_confirm_changes = true
+# If enabled, users need to confirm their email address before signing in.
+enable_confirmations = false
+# If enabled, users will need to reauthenticate or have logged in recently to change their password.
+secure_password_change = false
+# Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
+max_frequency = "1s"
+# Number of characters used in the email OTP.
+otp_length = 6
+# Number of seconds before the email OTP expires (defaults to 1 hour).
+otp_expiry = 3600
+
+# Use a production-ready SMTP server
+# [auth.email.smtp]
+# enabled = true
+# host = "smtp.sendgrid.net"
+# port = 587
+# user = "apikey"
+# pass = "env(SENDGRID_API_KEY)"
+# admin_email = "admin@email.com"
+# sender_name = "Admin"
+
+# Uncomment to customize email template
+# [auth.email.template.invite]
+# subject = "You have been invited"
+# content_path = "./supabase/templates/invite.html"
+
+# Uncomment to customize notification email template
+# [auth.email.notification.password_changed]
+# enabled = true
+# subject = "Your password has been changed"
+# content_path = "./templates/password_changed_notification.html"
+
+[auth.sms]
+# Allow/disallow new user signups via SMS to your project.
+enable_signup = false
+# If enabled, users need to confirm their phone number before signing in.
+enable_confirmations = false
+# Template for sending OTP to users
+template = "Your code is {{ .Code }}"
+# Controls the minimum amount of time that must pass before sending another sms otp.
+max_frequency = "5s"
+
+# Use pre-defined map of phone number to OTP for testing.
+# [auth.sms.test_otp]
+# 4152127777 = "123456"
+
+# Configure logged in session timeouts.
+# [auth.sessions]
+# Force log out after the specified duration.
+# timebox = "24h"
+# Force log out if the user has been inactive longer than the specified duration.
+# inactivity_timeout = "8h"
+
+# This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
+# [auth.hook.before_user_created]
+# enabled = true
+# uri = "pg-functions://postgres/auth/before-user-created-hook"
+
+# This hook runs before a token is issued and allows you to add additional claims based on the authentication method used.
+# [auth.hook.custom_access_token]
+# enabled = true
+# uri = "pg-functions://<database>/<schema>/<hook_name>"
+
+# Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
+[auth.sms.twilio]
+enabled = false
+account_sid = ""
+message_service_sid = ""
+# DO NOT commit your Twilio auth token to git. Use environment variable substitution instead:
+auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+
+# Multi-factor-authentication is available to Supabase Pro plan.
+[auth.mfa]
+# Control how many MFA factors can be enrolled at once per user.
+max_enrolled_factors = 10
+
+# Control MFA via App Authenticator (TOTP)
+[auth.mfa.totp]
+enroll_enabled = false
+verify_enabled = false
+
+# Configure MFA via Phone Messaging
+[auth.mfa.phone]
+enroll_enabled = false
+verify_enabled = false
+otp_length = 6
+template = "Your code is {{ .Code }}"
+max_frequency = "5s"
+
+# Configure MFA via WebAuthn
+# [auth.mfa.web_authn]
+# enroll_enabled = true
+# verify_enabled = true
+
+# Use an external OAuth provider. The full list of providers are: `apple`, `azure`, `bitbucket`,
+# `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
+# `twitter`, `x`, `slack`, `spotify`, `workos`, `zoom`.
+[auth.external.apple]
+enabled = false
+client_id = ""
+# DO NOT commit your OAuth provider secret to git. Use environment variable substitution instead:
+secret = "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)"
+# Overrides the default auth callback URL derived from auth.external_url.
+redirect_uri = ""
+# Overrides the default auth provider URL. Used to support self-hosted gitlab, single-tenant Azure,
+# or any other third-party OIDC providers.
+url = ""
+# If enabled, the nonce check will be skipped. Required for local sign in with Google auth.
+skip_nonce_check = false
+# If enabled, it will allow the user to successfully authenticate when the provider does not return an email address.
+email_optional = false
+
+# Allow Solana wallet holders to sign in to your project via the Sign in with Solana (SIWS, EIP-4361) standard.
+# You can configure "web3" rate limit in the [auth.rate_limit] section and set up [auth.captcha] if self-hosting.
+[auth.web3.solana]
+enabled = false
+
+# Use Firebase Auth as a third-party provider alongside Supabase Auth.
+[auth.third_party.firebase]
+enabled = false
+# project_id = "my-firebase-project"
+
+# Use Auth0 as a third-party provider alongside Supabase Auth.
+[auth.third_party.auth0]
+enabled = false
+# tenant = "my-auth0-tenant"
+# tenant_region = "us"
+
+# Use AWS Cognito (Amplify) as a third-party provider alongside Supabase Auth.
+[auth.third_party.aws_cognito]
+enabled = false
+# user_pool_id = "my-user-pool-id"
+# user_pool_region = "us-east-1"
+
+# Use Clerk as a third-party provider alongside Supabase Auth.
+[auth.third_party.clerk]
+enabled = false
+# Obtain from https://clerk.com/setup/supabase
+# domain = "example.clerk.accounts.dev"
+
+# OAuth server configuration
+[auth.oauth_server]
+# Enable OAuth server functionality
+enabled = false
+# Path for OAuth consent flow UI
+authorization_url_path = "/oauth/consent"
+# Allow dynamic client registration
+allow_dynamic_registration = false
+
+[edge_runtime]
+enabled = true
+# Supported request policies: `oneshot`, `per_worker`.
+# `per_worker` (default) — enables hot reload during local development.
+# `oneshot` — fallback mode if hot reload causes issues (e.g. in large repos or with symlinks).
+policy = "per_worker"
+# Port to attach the Chrome inspector for debugging edge functions.
+inspector_port = 8083
+# The Deno major version to use.
+deno_version = 2
+
+# [edge_runtime.secrets]
+# secret_key = "env(SECRET_VALUE)"
+
+[analytics]
+enabled = true
+port = 54327
+# Configure one of the supported backends: `postgres`, `bigquery`.
+backend = "postgres"
+
+# Experimental features may be deprecated any time
+[experimental]
+# Configures Postgres storage engine to use OrioleDB (S3)
+orioledb_version = ""
+# Configures S3 bucket URL, eg. <bucket_name>.s3-<region>.amazonaws.com
+s3_host = "env(S3_HOST)"
+# Configures S3 bucket region, eg. us-east-1
+s3_region = "env(S3_REGION)"
+# Configures AWS_ACCESS_KEY_ID for S3 bucket
+s3_access_key = "env(S3_ACCESS_KEY)"
+# Configures AWS_SECRET_ACCESS_KEY for S3 bucket
+s3_secret_key = "env(S3_SECRET_KEY)"
+
+# [experimental.pgdelta]
+# When enabled, pg-delta becomes the active engine for supported schema flows.
+# enabled = false
+# Directory under `supabase/` where declarative files are written.
+# declarative_schema_path = "./database"
+# JSON string passed through to pg-delta SQL formatting.
+# format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":80,\"commaStyle\":\"trailing\"}"
+</file>
+
+<file path="supabase/snippets/Untitled query 411.sql">
+-- 1. إنشاء جدول البروفايل العام (profiles) في الـ public schema
+-- هذا الجدول يرتبط مباشرة بجدول auth.users التلقائي في سوبابيز
+CREATE TABLE public.profiles (
+    id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+    username TEXT UNIQUE NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    role TEXT NOT NULL CONSTRAINT text_role_check CHECK (role IN ('PATIENT', 'DOCTOR', 'ADMIN')),
+    status TEXT NOT NULL DEFAULT 'ACTIVE' CONSTRAINT text_status_check CHECK (status IN ('PENDING', 'ACTIVE', 'SUSPENDED')),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
+);
+
+-- 2. إنشاء جدول تفاصيل الأطباء (doctors)
+-- المعرّف (id) هنا هو Primary Key وفي نفس الوقت Foreign Key يعود على الـ profiles
+CREATE TABLE public.doctors (
+    id UUID PRIMARY KEY REFERENCES public.profiles(id) ON DELETE CASCADE,
+    specialty TEXT NOT NULL DEFAULT 'General',
+    license_number TEXT UNIQUE NOT NULL,
+    experience_years INTEGER NOT NULL DEFAULT 0 CONSTRAINT check_exp_years CHECK (experience_years >= 0),
+    bio TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
+);
+
+-- 3. إنشاء جدول تفاصيل المرضى (patients)
+-- المعرّف (id) هنا هو Primary Key وفي نفس الوقت Foreign Key يعود على الـ profiles
+CREATE TABLE public.patients (
+    id UUID PRIMARY KEY REFERENCES public.profiles(id) ON DELETE CASCADE,
+    date_of_birth DATE,
+    blood_type TEXT CONSTRAINT check_blood_type CHECK (blood_type IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
+);
+
+-- ─── إضافات احترافية لإدارة تحديث التواريخ تلقائياً (Trigger) ───
+
+-- دالة لتحديث حقل updated_at تلقائياً عند تعديل أي سطر
+CREATE OR REPLACE FUNCTION public.handle_updated_at()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- ربط الدالة بالجداول الثلاثة لتعمل تلقائياً عند الـ Update
+CREATE TRIGGER set_profiles_updated_at BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
+CREATE TRIGGER set_doctors_updated_at BEFORE UPDATE ON public.doctors FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
+CREATE TRIGGER set_patients_updated_at BEFORE UPDATE ON public.patients FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
+</file>
+
+<file path="supabase/snippets/Untitled query 714.sql">
+-- 1. تصفير البيانات القديمة من الجداول عشان ما تعملش تعارض مع الشرط الجديد
+TRUNCATE TABLE public.patients CASCADE;
+TRUNCATE TABLE public.doctors CASCADE;
+TRUNCATE TABLE public.profiles CASCADE;
+
+-- 2. حذف الشرط القديم (لو موجود)
+ALTER TABLE public.profiles 
+DROP CONSTRAINT IF EXISTS text_role_check;
+
+-- 3. إضافة الشرط الجديد النظيف بالحروف الكبيرة (Uppercase)
+ALTER TABLE public.profiles 
+ADD CONSTRAINT text_role_check 
+CHECK (role IN ('DOCTOR', 'PATIENT', 'ADMIN'));
+</file>
+
+<file path="supabase/snippets/Untitled query 838.sql">
+ALTER TABLE public.profiles DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.doctors DISABLE ROW LEVEL SECURITY;
+ALTER TABLE public.patients DISABLE ROW LEVEL SECURITY;
+</file>
+
+<file path="test-ts.ts">
+import en from './src/i18n/messages/en.json'; type T = keyof typeof en; const a: T = 'services';
 </file>
 
 <file path="components.json">
@@ -3463,129 +4125,172 @@ export interface User {
 }
 </file>
 
-<file path="src/app/[locale]/(auth)/register/page.tsx">
+<file path="src/app/[locale]/(auth)/register/hooks/useRegister.ts">
 'use client'
-import { useTranslations } from 'next-intl'
-import {
-    registerDefaultValues,
-    registerPayload,
-    registerSchema
-} from './schema/register.schema'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
-import { Button } from '@/components/ui/button'
-import Or from '@/components/shared/auth/Or'
-import GoogleBtn from '@/components/shared/auth/GoogleBtn'
-import useRegister from './hooks/useRegister'
-import { Link } from '@/i18n/navigation'
-import { registerFields } from './data/inputs'
-import FormComponent from './_components/FormComponent'
-import { Form } from '@/components/ui/form'
-import { UserPlus } from 'lucide-react'
-import Container from '@/components/shared/auth/Container'
 
-function RegisterPage() {
-    const t = useTranslations('auth.register')
-    const {
-        signUpWithPassword,
+import { toast } from "sonner"
+import { registerPayload } from "../schema/register.schema"
+import { supabaseBrowser } from "@/lib/api/client"
+import { useMutation } from "@tanstack/react-query"
+import { useTranslations } from "next-intl"
+import { useRouter } from "@/i18n/navigation"
+
+// error translator
+const mapAuthResponseToKey = (statusOrMessage: string, isSuccess = false): string => {
+    if (isSuccess) {
+        return 'success.account_created';
+    }
+
+    const msg = statusOrMessage.toLowerCase();
+
+    if (msg.includes('user already exists') || msg.includes('already registered')) {
+        return 'errors.email_taken';
+    }
+    if (msg.includes('network') || msg.includes('fetch')) {
+        return 'errors.network_error';
+    }
+
+    return 'errors.generic_register_error';
+};
+
+function useRegister() {
+    const router = useRouter()
+    const t = useTranslations("auth.register")
+
+    // done
+    const signUpWithPassword = useMutation({
+        mutationFn: async (data: registerPayload) => {
+
+            // auth.users
+            const { data: authData, error: authError } = await supabaseBrowser.auth.signUp({
+                email: data.email,
+                password: data.password,
+                options: {
+                    data: {
+                        full_name: data.fullName,
+                        phone: data.phone,
+                    },
+                },
+            });
+
+            if (authError) throw authError;
+
+            const userId = authData.user?.id;
+            if (!userId) throw new Error('Failed to retrieve user ID.');
+
+            // trigger
+            const { error: profileError } = await supabaseBrowser
+                .from('profiles')
+                .insert([
+                    {
+                        id: userId,
+                        username: data.email.split('@')[0],
+                        email: data.email,
+                        role: data.role || 'PATIENT',
+                        status: 'ACTIVE',
+                    },
+                ]);
+
+            if (profileError) throw profileError;
+
+            if (data.role === 'DOCTOR') {
+                const { error: doctorError } = await supabaseBrowser
+                    .from('doctors')
+                    .insert([
+                        {
+                            id: userId,
+                            specialty: 'General',
+                            license_number: 'PENDING_' + userId.slice(0, 5),
+                            experience_years: 0,
+                        },
+                    ]);
+
+                if (doctorError) throw doctorError;
+            } else {
+                const { error: patientError } = await supabaseBrowser
+                    .from('patients')
+                    .insert([
+                        {
+                            id: userId,
+                            date_of_birth: new Date().toISOString().split('T')[0],
+                        },
+                    ]);
+
+                if (patientError) throw patientError;
+            }
+            return authData;
+        },
+
+        onSuccess: () => {
+            const successKey = mapAuthResponseToKey('', true);
+            toast.success(t(successKey as any));
+            router.push('/login');
+        },
+
+        onError: (error: any) => {
+            console.error("ERROR:", error)
+            const translationKey = mapAuthResponseToKey(error?.message);
+            toast.error(t(translationKey as any));
+        },
+    });
+
+    const signUpWithProvider = async (providerName: string) => {
+    }
+
+    return {
         signUpWithProvider,
-        isLoading
-    } = useRegister()
-    const form = useForm<registerPayload>({
-        resolver: zodResolver(registerSchema),
-        defaultValues: registerDefaultValues,
-    })
-    const loading = form.formState.isSubmitting || isLoading
-    const onSubmit = async (data: registerPayload) => {
-        await signUpWithPassword(data)
+        signUpWithPassword: signUpWithPassword.mutate,
+        isLoading: signUpWithPassword.isPending,
+        isError: signUpWithPassword.isError,
+        errorMessage: signUpWithPassword.error
+            ? t(mapAuthResponseToKey(signUpWithPassword.error.message) as any)
+            : null,
     }
-    const handleGoogleRegister = () => {
-        signUpWithProvider('google')
-    }
-    const getError = (error?: string) => {
-        if (!error) return ''
-        return t(`errors.${error}` as any)
-    }
-
-    return (
-        <main className="relative flex justify-center items-center min-h-[calc(100vh-64.8px)] px-4 py-8 overflow-hidden">
-            {/* Decorative background */}
-            <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-[-20%] end-[-10%] w-96 h-96 rounded-full bg-primary/8 blur-[140px]" />
-                <div className="absolute bottom-[-20%] start-[-10%] w-96 h-96 rounded-full bg-secondary/15 blur-[140px]" />
-            </div>
-
-            {/* Card */}
-            <Container>
-                {/* Header */}
-                <div className="text-center space-y-2">
-                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mb-2">
-                        <UserPlus className="text-primary" size={24} />
-                    </div>
-                    <h1 className="text-2xl font-bold text-foreground">
-                        {t('title')}
-                    </h1>
-                </div>
-
-                <Form {...form}>
-                    <form
-                        onSubmit={form.handleSubmit(onSubmit)}
-                        className='space-y-5'
-                    >
-                        {/* GRID FIELDS */}
-                        <div className="grid grid-cols-2 gap-3">
-                            {registerFields(t).map((field) => (
-                                <div
-                                    key={field.name}
-                                    className={field.col === 'full' ? 'col-span-2' : 'col-span-1'}
-                                >
-                                    <FormComponent
-                                        control={form.control}
-                                        name={field.name}
-                                        label={field.label}
-                                        type={field.type}
-                                        placeholder={field.placeholder}
-                                        error={form.formState.errors[field.name]?.message as string}
-                                        getError={getError}
-                                    />
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* SUBMIT */}
-                        <Button
-                            type='submit'
-                            className='w-full h-11 font-bold rounded-xl bg-gradient-to-r from-primary to-[#0ea5e9] hover:opacity-90 shadow-md shadow-primary/20 transition-all duration-200 hover:scale-[1.01]'
-                            disabled={loading}
-                        >
-                            {loading ? t('loading') : t('submit')}
-                        </Button>
-
-                        <Or />
-
-                        <GoogleBtn
-                            disabled={loading}
-                            onClick={handleGoogleRegister}
-                        />
-
-                        <p className='text-center text-sm text-muted-foreground pt-2 border-t border-border'>
-                            {t('haveAccount')}{' '}
-                            <Link
-                                href='/login'
-                                className='text-primary font-semibold hover:underline underline-offset-4'
-                            >
-                                {t('login')}
-                            </Link>
-                        </p>
-
-                    </form>
-                </Form>
-            </Container>
-        </main>
-    )
 }
 
-export default RegisterPage
+export default useRegister
+</file>
+
+<file path="src/app/[locale]/(auth)/register/schema/register.schema.ts">
+import { z } from 'zod'
+
+export const registerSchema = z.object({
+    fullName: z
+        .string()
+        .min(3, 'fullName_error'),
+
+    email: z
+        .string()
+        .email('email_error'),
+
+    phone: z
+        .string()
+        .min(11, 'phone_error'),
+
+    password: z
+        .string()
+        .min(9, 'password_error'),
+
+    confirmPassword: z
+        .string(),
+
+    role: z.enum(['PATIENT', 'DOCTOR', 'ADMIN']),
+})
+    .refine((data) => data.password === data.confirmPassword, {
+        message: 'confirmPassword_error',
+        path: ['confirmPassword'],
+    })
+
+export type registerPayload = z.infer<typeof registerSchema>
+
+export const registerDefaultValues: registerPayload = {
+    fullName: '',
+    email: '',
+    phone: '',
+    password: '',
+    confirmPassword: '',
+    role: 'PATIENT', //-> default
+}
 </file>
 
 <file path="src/app/[locale]/(main)/_components/doctor-profile/_components/doctor-certifications.tsx">
@@ -5380,15 +6085,6 @@ export const mobileMenuVariants = {
 };
 </file>
 
-<file path="src/lib/api/client.ts">
-import { createBrowserClient } from '@supabase/ssr';
-
-export const supabaseBrowser = createBrowserClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-);
-</file>
-
 <file path="src/lib/api/server.ts">
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
@@ -5434,21 +6130,47 @@ export const FORGOT_PASSWORD_STEPS = {
 } as const;
 </file>
 
-<file path="src/lib/types/doctor/doctor.ts">
-// ─── Doctor Profile Types ────────────────────────────────────────────────────
-</file>
+<file path="src/lib/schema/user.schema.ts">
+import { z } from "zod";
 
-<file path="src/lib/types/faq/faq.d.ts">
-declare type FAQItem = {
-  id: number;
-  category: FAQCategory;
-};
+// profiles
+const BaseUserFields = z.object({
+    id: z.string().uuid(),
+    username: z.string(),
+    email: z.string().email(),
+    status: z.enum(['PENDING', 'ACTIVE', 'SUSPENDED']),
+    createdAt: z.string().datetime(),
+});
 
-declare type FAQCategory =
-  | 'General'
-  | 'Appointments'
-  | 'Medications'
-  | 'Emergency';
+const PatientUserSchema = BaseUserFields.extend({
+    role: z.literal('PATIENT'),
+    patientProfile: z.object({
+        dateOfBirth: z.string(),
+        bloodType: z.string(),
+        medicalHistory: z.array(z.string()),
+    }),
+});
+
+const DoctorUserSchema = BaseUserFields.extend({
+    role: z.literal('DOCTOR'),
+    doctorProfile: z.object({
+        licenseNumber: z.string(),
+        specialty: z.string(),
+        experienceYears: z.number(),
+    }),
+});
+
+const AdminUserSchema = BaseUserFields.extend({
+    role: z.literal('ADMIN'),
+});
+
+export const UserSchema = z.discriminatedUnion('role', [
+    PatientUserSchema,
+    DoctorUserSchema,
+    AdminUserSchema,
+]);
+
+export type User = z.infer<typeof UserSchema>;
 </file>
 
 <file path="src/lib/types/forgot-password/forgot-password.d.ts">
@@ -5591,6 +6313,120 @@ export default function page() {
 }
 </file>
 
+<file path="src/app/[locale]/(auth)/login/hooks/useLogin.ts">
+'use client'
+import { toast } from "sonner"
+import { LoginPayload } from "../schemas/login.schema"
+import { supabaseBrowser } from "@/lib/api/client"
+import { useMutation } from "@tanstack/react-query"
+import { useRouter } from "@/i18n/navigation"
+import { useTranslations } from "next-intl"
+
+const mapLoginResponseToKey = (statusOrMessage: string, isSuccess = false): string => {
+    if (isSuccess) {
+        return 'success.logged_in';
+    }
+    const msg = statusOrMessage.toLowerCase();
+
+    if (msg.includes('invalid login credentials') || msg.includes('invalid email or password')) {
+        return 'errors.invalid_credentials';
+    }
+    if (msg.includes('email_not_confirmed') || msg.includes('confirm your email')) {
+        return 'errors.email_not_confirmed';
+    }
+    if (msg.includes('network') || msg.includes('fetch')) {
+        return 'errors.network_error';
+    }
+
+    return 'errors.generic_login_error';
+};
+
+function useLogin() {
+    const router = useRouter()
+    const t = useTranslations("auth.login")
+
+    const signInWithPassword = useMutation({
+        mutationFn: async ({ email, password }: LoginPayload) => {
+            const { data, error } = await supabaseBrowser.auth.signInWithPassword({
+                email,
+                password,
+            });
+
+            if (error) throw error;
+            return data;
+        },
+        onSuccess: () => {
+            const successKey = mapLoginResponseToKey('', true);
+            toast.success(t(successKey as any));
+
+            router.push('/');
+            router.refresh();
+        },
+        onError: (error: any) => {
+            console.error("Supabase Login Error:", error);
+            const translationKey = mapLoginResponseToKey(error?.message || '');
+            toast.error(t(translationKey as any));
+        },
+    });
+
+    const signInWithProvider = useMutation({
+        mutationFn: async () => {
+            const { data, error } = await supabaseBrowser.auth.signInWithOAuth({
+                provider: 'google',
+                options: {
+                    redirectTo: `${window.location.origin}/auth/callback`,
+                    queryParams: {
+                        access_type: 'offline',
+                        prompt: 'select_account',
+                    },
+                },
+            });
+
+            if (error) throw error;
+            return data;
+        },
+        onError: (error: any) => {
+            console.error("Google Auth Error:", error);
+            toast.error(t('errors.generic_login_error' as any));
+        },
+    })
+
+    const signOut = useMutation({
+        mutationFn: async () => {
+            const { error } = await supabaseBrowser.auth.signOut();
+            if (error) throw error;
+        },
+        onSuccess: () => {
+            toast.success(t('success.logged_out' as any));
+            router.push('/');
+            router.refresh();
+        },
+        onError: (error: any) => {
+            console.error("Logout Error:", error);
+            toast.error(t('errors.generic_logout_error' as any));
+        }
+    });
+
+    return {
+        signInWithPassword: signInWithPassword.mutate,
+        signOut: signOut.mutate,
+        signInWithGoogle: signInWithProvider.mutate,
+
+        isLoading: signInWithPassword.isPending || signInWithProvider.isPending,
+        isSuccess: signInWithPassword.isSuccess,
+        isError: signInWithPassword.isError,
+
+        errorMessage: signInWithPassword.error
+            ? t(mapLoginResponseToKey(signInWithPassword.error.message) as any)
+            : null,
+
+        isLoggingOut: signInWithPassword.isPending,
+    }
+}
+
+export default useLogin
+</file>
+
 <file path="src/app/[locale]/(auth)/register/_components/FormComponent.tsx">
 'use client'
 
@@ -5654,47 +6490,6 @@ export default function FormComponent({
             )}
         />
     )
-}
-</file>
-
-<file path="src/app/[locale]/(main)/_components/doctor-profile/_components/doctor-avatar.tsx">
-import Image from 'next/image';
-
-interface DoctorAvatarProps {
-  image: string;
-  name: string;
-}
-
-export default function DoctorAvatar({ image, name }: DoctorAvatarProps) {
-  return (
-    <div className='flex justify-center w-full'>
-      <div className="relative mx-auto lg:mx-0 w-56 h-56 sm:w-64 sm:h-64">
-        {/* Glow ring */}
-        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/40 to-secondary/30 blur-2xl scale-110" />
-        {/* Avatar circle */}
-        <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white/20 shadow-2xl">
-          <Image
-            src={image}
-            alt={name}
-            fill
-            sizes="(max-width: 640px) 224px, 256px"
-            className="object-cover object-top"
-            priority
-          />
-        </div>
-        {/* Verified badge */}
-        <div className="absolute -bottom-2 -end-2 bg-gradient-to-br from-primary to-secondary rounded-full p-2.5 shadow-lg">
-          <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-            <path
-              fillRule="evenodd"
-              d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-              clipRule="evenodd"
-            />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
 }
 </file>
 
@@ -6414,6 +7209,15 @@ InputOTPSeparator.displayName = "InputOTPSeparator"
 export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator }
 </file>
 
+<file path="src/lib/api/client.ts">
+import { createBrowserClient } from '@supabase/ssr';
+
+export const supabaseBrowser = createBrowserClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+);
+</file>
+
 <file path="src/app/[locale]/(auth)/forgot-password/_components/input-otp-timer.tsx">
 'use client';
 
@@ -6763,6 +7567,173 @@ export default function VerifyPasswordForm({
         </form>
       </Form>
     </section>
+  );
+}
+</file>
+
+<file path="src/app/[locale]/(auth)/register/page.tsx">
+'use client'
+import { useTranslations } from 'next-intl'
+import {
+    registerDefaultValues,
+    registerPayload,
+    registerSchema
+} from './schema/register.schema'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+import { Button } from '@/components/ui/button'
+import Or from '@/components/shared/auth/Or'
+import GoogleBtn from '@/components/shared/auth/GoogleBtn'
+import useRegister from './hooks/useRegister'
+import { Link } from '@/i18n/navigation'
+import { registerFields } from './data/inputs'
+import FormComponent from './_components/FormComponent'
+import { Form } from '@/components/ui/form'
+import { UserPlus } from 'lucide-react'
+import Container from '@/components/shared/auth/Container'
+
+function RegisterPage() {
+    const t = useTranslations('auth.register')
+    const {
+        signUpWithPassword,
+        signUpWithProvider,
+        isLoading
+    } = useRegister()
+    const form = useForm<registerPayload>({
+        resolver: zodResolver(registerSchema),
+        defaultValues: registerDefaultValues,
+    })
+    const loading = form.formState.isSubmitting || isLoading
+    const onSubmit = async (data: registerPayload) => {
+        await signUpWithPassword(data)
+        console.log(data)
+    }
+    const handleGoogleRegister = () => {
+        signUpWithProvider('google')
+    }
+    const getError = (error?: string) => {
+        if (!error) return ''
+        return t(`errors.${error}` as any)
+    }
+
+    return (
+        <main className="relative flex justify-center items-center min-h-[calc(100vh-64.8px)] px-4 py-8 overflow-hidden">
+            {/* Decorative background */}
+            <div className="absolute inset-0 pointer-events-none">
+                <div className="absolute top-[-20%] end-[-10%] w-96 h-96 rounded-full bg-primary/8 blur-[140px]" />
+                <div className="absolute bottom-[-20%] start-[-10%] w-96 h-96 rounded-full bg-secondary/15 blur-[140px]" />
+            </div>
+
+            {/* Card */}
+            <Container>
+                {/* Header */}
+                <div className="text-center space-y-2">
+                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mb-2">
+                        <UserPlus className="text-primary" size={24} />
+                    </div>
+                    <h1 className="text-2xl font-bold text-foreground">
+                        {t('title')}
+                    </h1>
+                </div>
+
+                <Form {...form}>
+                    <form
+                        onSubmit={form.handleSubmit(onSubmit)}
+                        className='space-y-5'
+                    >
+                        {/* GRID FIELDS */}
+                        <div className="grid grid-cols-2 gap-3">
+                            {registerFields(t).map((field) => (
+                                <div
+                                    key={field.name}
+                                    className={field.col === 'full' ? 'col-span-2' : 'col-span-1'}
+                                >
+                                    <FormComponent
+                                        control={form.control}
+                                        name={field.name}
+                                        label={field.label}
+                                        type={field.type}
+                                        placeholder={field.placeholder}
+                                        error={form.formState.errors[field.name]?.message as string}
+                                        getError={getError}
+                                    />
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* SUBMIT */}
+                        <Button
+                            type='submit'
+                            className='w-full h-11 font-bold rounded-xl bg-gradient-to-r from-primary to-[#0ea5e9] hover:opacity-90 shadow-md shadow-primary/20 transition-all duration-200 hover:scale-[1.01]'
+                            disabled={loading}
+                        >
+                            {loading ? t('loading') : t('submit')}
+                        </Button>
+
+                        <Or />
+
+                        <GoogleBtn
+                            disabled={loading}
+                            onClick={handleGoogleRegister}
+                        />
+
+                        <p className='text-center text-sm text-muted-foreground pt-2 border-t border-border'>
+                            {t('haveAccount')}{' '}
+                            <Link
+                                href='/login'
+                                className='text-primary font-semibold hover:underline underline-offset-4'
+                            >
+                                {t('login')}
+                            </Link>
+                        </p>
+
+                    </form>
+                </Form>
+            </Container>
+        </main>
+    )
+}
+
+export default RegisterPage
+</file>
+
+<file path="src/app/[locale]/(main)/_components/doctor-profile/_components/doctor-avatar.tsx">
+import Image from 'next/image';
+
+interface DoctorAvatarProps {
+  image: string;
+  name: string;
+}
+
+export default function DoctorAvatar({ image, name }: DoctorAvatarProps) {
+  return (
+    <div className='flex justify-center w-full'>
+      <div className="relative mx-auto lg:mx-0 w-56 h-56 sm:w-64 sm:h-64">
+        {/* Glow ring */}
+        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/40 to-secondary/30 blur-2xl scale-110" />
+        {/* Avatar circle */}
+        <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white/20 shadow-2xl">
+          <Image
+            src={image}
+            alt={name}
+            fill
+            sizes="(max-width: 640px) 224px, 256px"
+            className="object-cover object-top"
+            priority
+          />
+        </div>
+        {/* Verified badge */}
+        <div className="absolute -bottom-2 -end-2 bg-gradient-to-br from-primary to-secondary rounded-full p-2.5 shadow-lg">
+          <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path
+              fillRule="evenodd"
+              d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+              clipRule="evenodd"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
   );
 }
 </file>
@@ -7224,177 +8195,6 @@ export default function ForgotPasswordLayout() {
 
   return <>{steps[step].form}</>;
 }
-</file>
-
-<file path="src/app/[locale]/(auth)/login/page.tsx">
-'use client';
-import { LoginPayload, LoginSchema } from './schemas/login.schema';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import useLogin from './hooks/useLogin';
-import GoogleBtn from '@/components/shared/auth/GoogleBtn';
-import Or from '@/components/shared/auth/Or';
-import {
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  Form,
-} from '@/components/ui/form';
-import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
-import { Mail, Lock, AlertCircle } from 'lucide-react';
-import Container from '@/components/shared/auth/Container';
-
-function LoginPage() {
-  const form = useForm<LoginPayload>({
-    resolver: zodResolver(LoginSchema),
-    defaultValues: {
-      email: '',
-      password: '',
-    },
-  });
-  const { signInWithPassword, signInWithProvider, state, isLoading } =
-    useLogin();
-  const loading = form.formState.isSubmitting || isLoading;
-
-  const t = useTranslations('auth.login');
-
-  const onSubmit = async (data: LoginPayload) => {
-    console.log(data);
-    signInWithPassword(data);
-  };
-
-  const handleGoogleLogin = () => {
-    signInWithProvider('google');
-  };
-
-  return (
-    <main className="relative flex min-h-[calc(100vh-64.8px)] items-center justify-center px-4 overflow-hidden">
-      {/* Decorative background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[-20%] start-[-10%] w-96 h-96 rounded-full bg-primary/8 blur-[140px]" />
-        <div className="absolute bottom-[-20%] end-[-10%] w-96 h-96 rounded-full bg-secondary/15 blur-[140px]" />
-      </div>
-
-      <section className="relative z-10 mx-auto flex w-full max-w-md flex-col">
-        {/* Card */}
-        <Container>
-
-          {/* Header */}
-          <div className="text-center space-y-2">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mb-2">
-              <Lock className="text-primary" size={24} />
-            </div>
-            <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
-          </div>
-
-          {/* Error Banner */}
-          {state.status === 'error' && state.message && (
-            <div className="flex items-start gap-3 px-4 py-3 rounded-xl bg-destructive/8 border border-destructive/20 text-destructive text-sm">
-              <AlertCircle size={16} className="mt-0.5 shrink-0" />
-              <span>{state.message}</span>
-            </div>
-          )}
-
-          {/* Form */}
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-              {/* Email Field */}
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                      <Mail size={13} className="text-primary" />
-                      {t('email')}
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder={t('placeholders.email')}
-                        autoComplete="email"
-                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
-                        {...field}
-                      />
-                    </FormControl>
-                    {form.formState.errors.email && (
-                      <p className="text-xs text-destructive mt-1 flex items-center gap-1">
-                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
-                        {t(form.formState.errors.email.message as any)}
-                      </p>
-                    )}
-                  </FormItem>
-                )}
-              />
-
-              {/* Password Field */}
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                      <Lock size={13} className="text-primary" />
-                      {t('password')}
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        type="password"
-                        placeholder={t('placeholders.password')}
-                        autoComplete="current-password"
-                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
-                        {...field}
-                      />
-                    </FormControl>
-                    {form.formState.errors.password && (
-                      <p className="text-xs text-destructive mt-1 flex items-center gap-1">
-                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
-                        {t(form.formState.errors.password.message as any)}
-                      </p>
-                    )}
-                  </FormItem>
-                )}
-              />
-
-              {/* Forgot Password */}
-              <div className="flex justify-end">
-                <Link
-                  href="/forgot-password"
-                  className="text-sm font-medium text-primary hover:underline underline-offset-4 transition-colors"
-                >
-                  {t('forget-password')}
-                </Link>
-              </div>
-
-              <Button
-                className="w-full h-11 font-bold rounded-xl bg-gradient-to-r from-primary to-[#0ea5e9] hover:opacity-90 shadow-md shadow-primary/20 transition-all duration-200 hover:scale-[1.01] disabled:opacity-50 disabled:scale-100"
-                type="submit"
-                disabled={loading}
-              >
-                {loading ? t('status.loading') : t('submit')}
-              </Button>
-            </form>
-          </Form>
-
-          <Or />
-          <GoogleBtn disabled={loading} onClick={handleGoogleLogin} />
-
-          <p className="text-center text-sm text-muted-foreground pt-2 border-t border-border">
-            {t('noAccount') + ' '}
-            <Link href="/register" className="text-primary font-semibold hover:underline underline-offset-4">
-              {t('signup')}
-            </Link>
-          </p>
-        </Container>
-      </section>
-    </main>
-  );
-}
-
-export default LoginPage;
 </file>
 
 <file path="src/app/[locale]/(main)/_components/hero/_components/hero-CTA.tsx">
@@ -7867,6 +8667,170 @@ export default async function Testimonials() {
 }
 </file>
 
+<file path="src/app/[locale]/(auth)/login/page.tsx">
+'use client';
+import { LoginPayload, LoginSchema } from './schemas/login.schema';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import useLogin from './hooks/useLogin';
+import GoogleBtn from '@/components/shared/auth/GoogleBtn';
+import Or from '@/components/shared/auth/Or';
+import {
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  Form,
+} from '@/components/ui/form';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
+import { Mail, Lock, AlertCircle } from 'lucide-react';
+import Container from '@/components/shared/auth/Container';
+
+function LoginPage() {
+  const form = useForm<LoginPayload>({
+    resolver: zodResolver(LoginSchema),
+    defaultValues: {
+      email: '',
+      password: '',
+    },
+  });
+  const { signInWithPassword, signInWithGoogle, isLoading, errorMessage } = useLogin();
+  const loading = form.formState.isSubmitting || isLoading;
+  const t = useTranslations('auth.login');
+
+  const onSubmit = async (data: LoginPayload) => {
+    signInWithPassword(data);
+  };
+
+  return (
+    <main className="relative flex min-h-[calc(100vh-64.8px)] items-center justify-center px-4 overflow-hidden">
+      {/* Decorative background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-[-20%] start-[-10%] w-96 h-96 rounded-full bg-primary/8 blur-[140px]" />
+        <div className="absolute bottom-[-20%] end-[-10%] w-96 h-96 rounded-full bg-secondary/15 blur-[140px]" />
+      </div>
+
+      <section className="relative z-10 mx-auto flex w-full max-w-md flex-col">
+        {/* Card */}
+        <Container>
+
+          {/* Header */}
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mb-2">
+              <Lock className="text-primary" size={24} />
+            </div>
+            <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
+          </div>
+
+          {/* Error Banner */}
+          {errorMessage && (
+            <div className="flex items-start gap-3 px-4 py-3 rounded-xl bg-destructive/8 border border-destructive/20 text-destructive text-sm">
+              <AlertCircle size={16} className="mt-0.5 shrink-0" />
+              <span>{errorMessage}</span>
+            </div>
+          )}
+
+          {/* Form */}
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+              {/* Email Field */}
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
+                      <Mail size={13} className="text-primary" />
+                      {t('email')}
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={t('placeholders.email')}
+                        autoComplete="email"
+                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
+                        {...field}
+                      />
+                    </FormControl>
+                    {form.formState.errors.email && (
+                      <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
+                        {t(form.formState.errors.email.message as any)}
+                      </p>
+                    )}
+                  </FormItem>
+                )}
+              />
+
+              {/* Password Field */}
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
+                      <Lock size={13} className="text-primary" />
+                      {t('password')}
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        type="password"
+                        placeholder={t('placeholders.password')}
+                        autoComplete="current-password"
+                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
+                        {...field}
+                      />
+                    </FormControl>
+                    {form.formState.errors.password && (
+                      <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
+                        {t(form.formState.errors.password.message as any)}
+                      </p>
+                    )}
+                  </FormItem>
+                )}
+              />
+
+              {/* Forgot Password */}
+              <div className="flex justify-start">
+                <Link
+                  href="/forgot-password"
+                  className="text-sm font-medium text-primary hover:underline underline-offset-4 transition-colors"
+                >
+                  {t('forget-password')}
+                </Link>
+              </div>
+
+              <Button
+                className="w-full h-11 font-bold rounded-xl bg-gradient-to-r from-primary to-[#0ea5e9] hover:opacity-90 shadow-md shadow-primary/20 transition-all duration-200 hover:scale-[1.01] disabled:opacity-50 disabled:scale-100"
+                type="submit"
+                disabled={loading}
+              >
+                {loading ? t('status.loading') : t('submit')}
+              </Button>
+            </form>
+          </Form>
+
+          <Or />
+          <GoogleBtn disabled={loading} onClick={() => signInWithGoogle()} />
+
+          <p className="text-center text-sm text-muted-foreground pt-2 border-t border-border">
+            {t('noAccount') + ' '}
+            <Link href="/register" className="text-primary font-semibold hover:underline underline-offset-4">
+              {t('signup')}
+            </Link>
+          </p>
+        </Container>
+      </section>
+    </main>
+  );
+}
+
+export default LoginPage;
+</file>
+
 <file path="src/app/[locale]/(main)/page.tsx">
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
@@ -8203,57 +9167,6 @@ export function MobileMenu() {
 }
 </file>
 
-<file path="src/components/layout/navbar/navbar.tsx">
-import { DesktopMenu } from './_components/desktop-menu';
-import { MobileMenu } from './_components/mobile-menu';
-import { Link } from '@/i18n/navigation';
-import { LanguageSwitcher } from './_components/language-switcher';
-import { Button } from '@/components/ui/button';
-import { useTranslations } from 'next-intl';
-import { ModeToggle } from '@/components/shared/mode-toggle';
-
-export default function Navbar() {
-  const t = useTranslations('auth');
-  const brand = useTranslations("common")
-
-  return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        {/* Logo Section */}
-        <Link href="/" className="flex items-center gap-2">
-          {/* temp logo */}
-          <span className="text-xl font-bold text-primary">{brand("title")}</span>
-        </Link>
-
-        {/* Actions & Menus Section */}
-        <div className="flex items-center gap-2 md:gap-4">
-          {/* map */}
-          <DesktopMenu />
-          <div className='hidden md:flex items-center gap-2'>
-            {/* Desktop Language Switcher, Theme Toggle & Auth Buttons */}
-            <ModeToggle />
-            <LanguageSwitcher />
-            <div className="flex items-center gap-2 ms-2 border-s border-border ps-4">
-              {/* Auth Buttons */}
-              <Button asChild variant="ghost">
-                <Link href="/login">{t('login.title')}</Link>
-              </Button>
-              <button
-                className="w-full sm:w-auto px-5 py-2 text-sm bg-gradient-to-r from-primary to-secondary text-white rounded-full font-bold shadow-lg shadow-blue-700/30 transition-all hover:opacity-90 animate-cta-pulse"
-              >
-                <Link href="/register">{t('register.title')}</Link>
-              </button>
-            </div>
-          </div>
-          {/* map */}
-          <MobileMenu />
-        </div>
-      </div>
-    </header>
-  );
-}
-</file>
-
 <file path="package.json">
 {
   "name": "medical_platform",
@@ -8304,6 +9217,7 @@ export default function Navbar() {
     "eslint-config-next": "16.2.4",
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.8.0",
+    "supabase": "^2.98.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
@@ -8653,6 +9567,51 @@ function Booking() {
 export default Booking
 </file>
 
+<file path="src/components/layout/navbar/navbar.tsx">
+'use client'
+import { DesktopMenu } from './_components/desktop-menu';
+import { MobileMenu } from './_components/mobile-menu';
+import { Link } from '@/i18n/navigation';
+import { LanguageSwitcher } from './_components/language-switcher';
+import { useTranslations } from 'next-intl';
+import { ModeToggle } from '@/components/shared/mode-toggle';
+import useUser from '@/app/[locale]/hooks/useGetUser';
+import CTA from './_components/navbar-cta';
+import Avatar from './_components/navbar-avatar';
+
+export default function Navbar() {
+  const brand = useTranslations("common")
+  const { user } = useUser()
+
+  return (
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+        {/* Logo Section */}
+        <Link href="/" className="flex items-center gap-2">
+          {/* temp logo */}
+          <span className="text-xl font-bold text-primary">{brand("title")}</span>
+        </Link>
+
+        {/* Actions & Menus Section */}
+        <div className="flex items-center gap-2 md:gap-4">
+          {/* map */}
+          <DesktopMenu />
+          <div className='hidden md:flex items-center gap-2'>
+            {/* Desktop Language Switcher, Theme Toggle & Auth Buttons */}
+            <ModeToggle />
+            <LanguageSwitcher />
+            {/* AVATAR || CTA */}
+            {user ? <Avatar imgUrl={user?.avatar_url} name={user?.username} role={user.role} /> : <CTA />}
+          </div>
+          {/* map */}
+          <MobileMenu />
+        </div>
+      </div>
+    </header>
+  );
+}
+</file>
+
 <file path="src/app/[locale]/layout.tsx">
 import type { Metadata } from 'next';
 import { Alexandria } from 'next/font/google';
@@ -8706,7 +9665,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <body
         className={`${alexandria.variable} font-sans antialiased flex flex-col min-h-screen [@media(min-width:1920px)]:container [@media(min-width:1920px)]:mx-auto`}
       >
@@ -8856,6 +9815,16 @@ export default async function RootLayout({ children, params }: LayoutProps) {
     }
   },
   "auth": {
+    "user": {
+      "name": "الاسم",
+      "welcome": "مرحباً",
+      "guest": "زائر",
+      "profile": {
+        "PATIENT": "مريض",
+        "ADMIN": "مدير النظام",
+        "DOCTOR": "طبيب"
+      }
+    },
     "login": {
       "title": "تسجيل الدخول",
       "email": "البريد الإلكتروني",
@@ -8875,7 +9844,16 @@ export default async function RootLayout({ children, params }: LayoutProps) {
       },
       "errors": {
         "email_error": "يرجي إدخال بريد إلكتروني صالح",
-        "password_error": "يجب أن تحتوي كلمة المرور علي 6 أحرف علي الأقل"
+        "password_error": "يجب أن تحتوي كلمة المرور علي 6 أحرف علي الأقل",
+        "invalid_credentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+        "email_not_confirmed": "يرجى تأكيد حسابك عبر البريد الإلكتروني أولاً",
+        "network_error": "حدث خطأ في الشبكة، يرجى التحقق من الاتصال وإعادة المحاولة",
+        "generic_login_error": "فشل تسجيل الدخول، يرجى المحاولة مرة أخرى لاحقاً",
+        "generic_logout_error": "فشل تسجيل الخروج، يرجى المحاولة مرة أخرى"
+      },
+      "success": {
+        "logged_in": "تم تسجيل الدخول بنجاح! مرحباً بك مجدداً.",
+        "logged_out": "تم تسجيل الخروج بنجاح."
       }
     },
     "register": {
@@ -8897,11 +9875,17 @@ export default async function RootLayout({ children, params }: LayoutProps) {
         "phone": "أدخل رقم الهاتف"
       },
       "errors": {
-        "email_error": "يرجى إدخال بريد إلكتروني صالح",
-        "password_error": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+        "password_error": "يجب أن تتكون كلمة المرور من 9 أحرف على الأقل",
         "confirmPassword_error": "كلمات المرور غير متطابقة",
         "fullName_error": "الاسم الكامل مطلوب",
-        "phone_error": "رقم الهاتف غير صالح"
+        "phone_error": "رقم الهاتف غير صالح",
+        "email_error": "يرجى إدخال بريد إلكتروني صالح",
+        "email_taken": "هذا البريد الإلكتروني مسجل بالفعل في النظام",
+        "network_error": "حدث خطأ في الاتصال، يرجى التحقق من الشبكة",
+        "generic_register_error": "فشل إنشاء الحساب، يرجى المحاولة مرة أخرى"
+      },
+      "success": {
+        "account_created": "تم إنشاء الحساب بنجاح! جاري تحويلك لصفحة الدخول..."
       }
     },
     "forget-password": {
@@ -9253,6 +10237,16 @@ export default async function RootLayout({ children, params }: LayoutProps) {
     }
   },
   "auth": {
+    "user": {
+      "name": "name",
+      "welcome": "welcome",
+      "guest": "Guest",
+      "profile": {
+        "PATIENT": "Patient",
+        "ADMIN": "Admin",
+        "DOCTOR": "Doctor"
+      }
+    },
     "login": {
       "title": "Login",
       "email": "Email",
@@ -9272,7 +10266,16 @@ export default async function RootLayout({ children, params }: LayoutProps) {
       },
       "errors": {
         "email_error": "Please enter a valid email address",
-        "password_error": "Password must be at least 6 characters"
+        "password_error": "Password must be at least 6 characters",
+        "invalid_credentials": "Email or password is incorrect",
+        "email_not_confirmed": "Please confirm your email address first",
+        "network_error": "Network error, please check your connection",
+        "generic_login_error": "Failed to login, please try again later",
+        "generic_logout_error": "Failed to logout, please try again"
+      },
+      "success": {
+        "logged_in": "Logged in successfully! Welcome back.",
+        "logged_out": "Logged out successfully."
       }
     },
     "register": {
@@ -9295,10 +10298,16 @@ export default async function RootLayout({ children, params }: LayoutProps) {
       },
       "errors": {
         "email_error": "Please enter a valid email address",
-        "password_error": "Password must be at least 6 characters",
+        "password_error": "Password must be at least 9 characters",
         "confirmPassword_error": "Passwords do not match",
         "fullName_error": "Full name is required",
-        "phone_error": "Phone number is invalid"
+        "phone_error": "Phone number is invalid",
+        "email_taken": "This email is already registered in our system",
+        "network_error": "Network error occurred, please check your connection and try again",
+        "generic_register_error": "Failed to create account, please try again later"
+      },
+      "success": {
+        "account_created": "Account created successfully! Redirecting to login page..."
       }
     },
     "forget-password": {

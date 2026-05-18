@@ -32,7 +32,7 @@ function RegisterPage() {
     const loading = form.formState.isSubmitting || isLoading
     const onSubmit = async (data: registerPayload) => {
         await signUpWithPassword(data)
-        console.log(data)
+        // console.log(data)
     }
     const handleGoogleRegister = () => {
         signUpWithProvider('google')
