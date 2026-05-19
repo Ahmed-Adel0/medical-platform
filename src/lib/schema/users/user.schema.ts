@@ -28,6 +28,10 @@ const DoctorUserSchema = BaseUserFields.extend({
     }),
 });
 
+const ResUserSchema = BaseUserFields.extend({
+    role: z.literal('RECEPTIONIST'),
+});
+
 const AdminUserSchema = BaseUserFields.extend({
     role: z.literal('ADMIN'),
 });
@@ -36,6 +40,7 @@ export const UserSchema = z.discriminatedUnion('role', [
     PatientUserSchema,
     DoctorUserSchema,
     AdminUserSchema,
+    ResUserSchema,
 ]);
 
 export type User = z.infer<typeof UserSchema>;

@@ -18,7 +18,7 @@ export default async function ServicesGrid() {
   );
 
   return (
-    <section className="relative py-24 bg-slate-50/50 dark:bg-slate-950/20 overflow-hidden">
+    <section className="relative pt-15 pb-24 bg-slate-50/50 dark:bg-slate-950/20 overflow-hidden">
       {/* Decorative background blobs */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-10 inset-s-0 w-96 h-96 bg-primary/5 rounded-full blur-[120px] opacity-40" />

@@ -38,7 +38,7 @@ export function ServiceCard({ title, description, icon, index, features, onClick
       ref={rootRef}
       onMouseMove={handleMouseMove}
       onClick={onClick}
-      className="group relative rounded-3xl p-8 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col h-full bg-card hover:bg-secondary/40 border border-border/50 hover:border-primary/20 dark:bg-card/40 dark:hover:bg-secondary/10 hover:-translate-y-1.5 shadow-xs hover:shadow-md backdrop-blur-md"
+      className="group relative rounded-3xl p-8 transition-all duration-300 overflow-hidden flex flex-col h-full bg-card hover:bg-secondary/40 border border-border/50 hover:border-primary/20 dark:bg-card/40 dark:hover:bg-secondary/10 hover:-translate-y-1.5 shadow-xs hover:shadow-md backdrop-blur-md"
     >
       {/* Spotlight */}
       <div
@@ -81,14 +81,6 @@ export function ServiceCard({ title, description, icon, index, features, onClick
           ))}
         </ul>
       )}
-
-      {/* Bottom action indicator */}
-      <div className="relative z-10 mt-5 flex items-center text-[14px] font-bold text-primary opacity-0 group-hover:opacity-100 translate-x-[-8px] group-hover:translate-x-0 transition-all duration-300">
-        <span className="me-1.5">المزيد من التفاصيل</span>
-        <svg className="w-4 h-4 rtl:rotate-180 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-        </svg>
-      </div>
     </div>
   );
 

@@ -6,7 +6,7 @@ export default async function ServicesHero() {
   return (
     <section
       // ← fixed
-      className="relative py-24 bg-gradient-to-br from-[--brand-action]/30 via-[--interactive-primary]/20 to-background overflow-hidden"
+      className="relative pt-24 bg-gradient-to-br from-[--brand-action]/30 via-[--interactive-primary]/20 to-background overflow-hidden"
     >
       {/* Gradient orbs */}
       <div className="absolute inset-0 pointer-events-none">
@@ -30,16 +30,9 @@ export default async function ServicesHero() {
       />
 
       <div className="container mx-auto px-4 relative z-10 text-center">
-        {/* Badge */}
-        <span
-          // ← fixed
-          className="inline-block px-5 py-2 rounded-full text-xs font-bold tracking-widest uppercase text-[--brand-action-text] bg-[--brand-action]/90 border border-[--brand-action]/20 mb-8 backdrop-blur-sm shadow-sm"
-        >
-          {t('section-badge')}
-        </span>
 
         {/* Heading */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-foreground mb-6 leading-tight max-w-4xl mx-auto drop-shadow-sm">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-primary mb-6 leading-tight max-w-4xl mx-auto drop-shadow-sm">
           {t('page-title')}
         </h1>
 
