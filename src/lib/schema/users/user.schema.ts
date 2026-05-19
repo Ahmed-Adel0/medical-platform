@@ -7,6 +7,7 @@ const BaseUserFields = z.object({
     email: z.string().email(),
     status: z.enum(['PENDING', 'ACTIVE', 'SUSPENDED']),
     createdAt: z.string().datetime(),
+    imgUrl: z.string()
 });
 
 const PatientUserSchema = BaseUserFields.extend({
@@ -27,6 +28,10 @@ const DoctorUserSchema = BaseUserFields.extend({
     }),
 });
 
+const ResUserSchema = BaseUserFields.extend({
+    role: z.literal('RECEPTIONIST'),
+});
+
 const AdminUserSchema = BaseUserFields.extend({
     role: z.literal('ADMIN'),
 });
@@ -35,6 +40,7 @@ export const UserSchema = z.discriminatedUnion('role', [
     PatientUserSchema,
     DoctorUserSchema,
     AdminUserSchema,
+    ResUserSchema,
 ]);
 
 export type User = z.infer<typeof UserSchema>;

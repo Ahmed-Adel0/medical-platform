@@ -9,11 +9,10 @@ type Props = {
 
 function Section({ children, className = '', id }: Props) {
     return (
-        <section 
-            id={id} 
+        <section
+            id={id}
             className={cn(
-                "py-20 md:py-24 px-4 md:px-8 lg:px-20", 
-
+                "py-20 md:py-13 md:pt-24",
                 className
             )}
         >

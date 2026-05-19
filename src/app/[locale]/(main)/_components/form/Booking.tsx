@@ -46,26 +46,19 @@ function Booking() {
     }
 
     return (
-        <Section id='booking' className="relative overflow-hidden bg-gradient-to-br from-accent/5 via-background to-secondary/10">
-
-            {/* Decorative background blobs */}
-            <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-[-10%] start-[-5%] w-80 h-80 rounded-full bg-secondary/20 blur-[120px]" />
-                <div className="absolute bottom-[-10%] end-[-5%] w-96 h-96 rounded-full bg-secondary/20 blur-[120px]" />
-            </div>
-
-            <div className="relative z-10 max-w-4xl mx-auto">
+        <Section id='booking' className="relative overflow-hidden">
+            <div className="relative z-10 max-w-4xl mx-auto flex items-start flex-col w-full">
 
                 {/* Section Header */}
                 <SectionHeader
                     badge={t('title')}
                     title={t('title')}
                     theme="light"
-                    className="mb-12"
+                    className="mb-8 w-full flex items-start"
                 />
 
                 {/* Form Card */}
-                <div className="bg-card/80 backdrop-blur-md border border-border/60 rounded-3xl shadow-2xl shadow-accent/5 p-6 sm:p-8 lg:p-10">
+                <div className="bg-card/80 backdrop-blur-md border border-border/60 rounded-3xl shadow-2xl shadow-accent/5 p-6 sm:p-8 lg:p-10 w-full">
                     <Form {...form}>
                         <form
                             onSubmit={form.handleSubmit(onSubmit)}

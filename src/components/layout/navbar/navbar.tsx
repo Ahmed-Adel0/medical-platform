@@ -6,10 +6,14 @@ import { LanguageSwitcher } from './_components/language-switcher';
 import { useTranslations } from 'next-intl';
 import { ModeToggle } from '@/components/shared/mode-toggle';
 import Image from 'next/image';
+import useUser from '@/app/[locale]/hooks/useGetUser';
+import AuthBtns from './_components/navbar-auth-btns';
+import Avatar from './_components/navbar-avatar';
 
 export default function Navbar() {
-  const brand = useTranslations("common")
+  const t = useTranslations("auth")
   const { user } = useUser()
+  console.log(user)
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/80 backdrop-blur-md transition-all duration-300">
@@ -38,24 +42,9 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             <ModeToggle />
             <LanguageSwitcher />
-            
             <div className="h-6 w-[1px] bg-border/80 mx-2" />
-            
-            {/* Login Link */}
-            <Link 
-              href="/login" 
-              className="text-[15px] font-medium text-foreground/75 hover:text-primary transition-colors px-3 py-2"
-            >
-              {t('login.title')}
-            </Link>
-            
-            {/* Join Us (Register) CTA Button */}
-            <Link
-              href="/register"
-              className="px-6 py-2.5 text-[15px] font-semibold bg-primary text-primary-foreground rounded-full hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 transition-all duration-200 hover:-translate-y-[1px] active:translate-y-0 flex items-center justify-center"
-            >
-              {t('register.title')}
-            </Link>
+
+            {user ? (<Avatar imgUrl={user?.imgUrl} role={user?.role} name={user?.username} className='' />) : (<AuthBtns />)}
           </div>
 
           {/* Mobile Navigation Trigger */}

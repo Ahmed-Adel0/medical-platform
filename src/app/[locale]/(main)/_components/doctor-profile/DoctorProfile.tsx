@@ -57,7 +57,7 @@ export default function DoctorProfile() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
           {/* LEFT – Avatar + Stats */}
-          <div className="flex flex-col items-center lg:items-start gap-8">
+          <div className="sticky top-3 flex flex-col items-center lg:items-start gap-8">
             <DoctorAvatar
               image={doctor_profile.image}
               name={t('name')}
@@ -116,6 +116,8 @@ export default function DoctorProfile() {
 
           </div>
         </div>
+
+
       </div>
     </section>
   );

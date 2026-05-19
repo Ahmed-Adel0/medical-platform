@@ -41,55 +41,14 @@ function useRegister() {
                     data: {
                         full_name: data.fullName,
                         phone: data.phone,
+                        role: data.role || 'PATIENT',
+                        username: data.fullName || data.email.split('@')[0],
                     },
                 },
             });
 
             if (authError) throw authError;
 
-            const userId = authData.user?.id;
-            if (!userId) throw new Error('Failed to retrieve user ID.');
-
-            // trigger
-            const { error: profileError } = await supabaseBrowser
-                .from('profiles')
-                .insert([
-                    {
-                        id: userId,
-                        username: data.email.split('@')[0],
-                        email: data.email,
-                        role: data.role || 'PATIENT',
-                        status: 'ACTIVE',
-                    },
-                ]);
-
-            if (profileError) throw profileError;
-
-            if (data.role === 'DOCTOR') {
-                const { error: doctorError } = await supabaseBrowser
-                    .from('doctors')
-                    .insert([
-                        {
-                            id: userId,
-                            specialty: 'General',
-                            license_number: 'PENDING_' + userId.slice(0, 5),
-                            experience_years: 0,
-                        },
-                    ]);
-
-                if (doctorError) throw doctorError;
-            } else {
-                const { error: patientError } = await supabaseBrowser
-                    .from('patients')
-                    .insert([
-                        {
-                            id: userId,
-                            date_of_birth: new Date().toISOString().split('T')[0],
-                        },
-                    ]);
-
-                if (patientError) throw patientError;
-            }
             return authData;
         },
 

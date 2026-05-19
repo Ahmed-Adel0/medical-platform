@@ -50,7 +50,7 @@ export default function HeroCTA({ primary, secondary }: Props) {
                 style={{ rotateX, rotateY }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto px-10 sm:px-16 py-3 sm:py-4 text-sm sm:text-base bg-gradient-to-r from-accent to-secondary text-primary-foreground rounded-full font-bold shadow-lg shadow-accent/30 transition-all hover:opacity-90 animate-cta-pulse"
+                className="w-full sm:w-auto px-10 sm:px-16 py-3 sm:py-4 text-sm sm:text-base bg-gradient-to-r from-accent to-secondary text-foreground rounded-full font-bold shadow-lg shadow-accent/30 transition-all hover:opacity-90 animate-cta-pulse"
             >
                 {primary}
             </motion.button>
@@ -60,7 +60,7 @@ export default function HeroCTA({ primary, secondary }: Props) {
                     style={{ rotateX, rotateY }}
                     whileTap={{ scale: 0.95 }}
                     whileHover={{ scale: 1.05 }}
-                    className="w-full sm:w-auto px-10 sm:px-16 py-3 sm:py-4 text-sm sm:text-base bg-transparent text-foreground border-2 border-foreground rounded-full font-bold transition-all hover:bg-foreground/5 hover:border-accent"
+                    className="w-full sm:w-auto px-10 sm:px-16 py-3 sm:py-4 text-sm sm:text-base bg-transparent text-white border-2 border-white rounded-full font-bold transition-all hover:bg-foreground/5 hover:border-accent"
                 >
                     {secondary}
                 </motion.button>

@@ -141,7 +141,8 @@
       "profile": {
         "PATIENT": "مريض",
         "ADMIN": "مدير النظام",
-        "DOCTOR": "طبيب"
+        "DOCTOR": "طبيب",
+        "RECEPTIONIST": "موظف استقبال"
       }
     },
     "login": {

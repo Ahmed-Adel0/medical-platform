@@ -143,7 +143,8 @@
       "profile": {
         "PATIENT": "Patient",
         "ADMIN": "Admin",
-        "DOCTOR": "Doctor"
+        "DOCTOR": "Doctor",
+        "RECEPTIONIST": "Receptionist"
       }
     },
     "login": {

@@ -212,6 +212,7 @@ export const data = {
     "doctor": {
         doctor_profile,
         doctor_stats,
+        "img": '',
         "members": [],
         reviews,
     },

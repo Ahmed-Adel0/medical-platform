@@ -7,6 +7,7 @@ import { useRouter } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 
 const mapLoginResponseToKey = (statusOrMessage: string, isSuccess = false): string => {
+    console.error(statusOrMessage)
     if (isSuccess) {
         return 'success.logged_in';
     }
@@ -39,40 +40,49 @@ function useLogin() {
             if (error) throw error;
             return data;
         },
-        onSuccess: () => {
-            const successKey = mapLoginResponseToKey('', true);
-            toast.success(t(successKey as any));
+        onSuccess: async (authData) => {
+            try {
+                if (!authData?.user) throw new Error('No user found');
 
-            router.push('/');
-            router.refresh();
+                const { data: profile, error: profileError } = await supabaseBrowser
+                    .from('profiles')
+                    .select('role')
+                    .eq('id', authData.user.id)
+                    .single();
+
+                if (profileError || !profile) {
+                    throw profileError || new Error('Profile not found');
+                }
+
+                const successKey = mapLoginResponseToKey('', true);
+                toast.success(t(successKey as any));
+
+                if (profile.role === 'DOCTOR') {
+                    router.push('/dashboard/d');
+                } else if (profile.role === 'PATIENT') {
+                    router.push('/dashboard/p');
+                } else if (profile.role === 'RECEPTIONIST') {
+                    router.push('/dashboard/r');
+                } else if (profile.role === 'ADMIN') {
+                    router.push('/dashboard/a');
+                } else {
+                    router.push('/');
+                }
+
+                router.refresh();
+            } catch (innerError: any) {
+                const translationKey = mapLoginResponseToKey(innerError?.message || '');
+                toast.error(t(translationKey as any));
+            }
         },
         onError: (error: any) => {
-            // console.error("Supabase Login Error:", error);
             const translationKey = mapLoginResponseToKey(error?.message || '');
             toast.error(t(translationKey as any));
         },
     });
 
     const signInWithProvider = useMutation({
-        // mutationFn: async () => {
-        //     const { data, error } = await supabaseBrowser.auth.signInWithOAuth({
-        //         provider: 'google',
-        //         options: {
-        //             redirectTo: `${window.location.origin}/auth/callback`,
-        //             queryParams: {
-        //                 access_type: 'offline',
-        //                 prompt: 'select_account',
-        //             },
-        //         },
-        //     });
-
-        //     if (error) throw error;
-        //     return data;
-        // },
-        // onError: (error: any) => {
-        //     console.error("Google Auth Error:", error);
-        //     toast.error(t('errors.generic_login_error' as any));
-        // },
+        // كود الـ Provider كما هو
     })
 
     const signOut = useMutation({
@@ -91,6 +101,7 @@ function useLogin() {
         }
     });
 
+
     return {
         signInWithPassword: signInWithPassword.mutate,
         signOut: signOut.mutate,
@@ -108,4 +119,4 @@ function useLogin() {
     }
 }
 
-export default useLogin
+export default useLogin;

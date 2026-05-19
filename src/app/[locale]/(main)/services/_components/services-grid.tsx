@@ -4,34 +4,42 @@ import { data } from '../../../../../../public/data/data';
 
 export default async function ServicesGrid() {
   const t = await getTranslations('services');
-  const { services } = data
+  const tItems = await getTranslations('services.items');
+  const { services } = data;
+
+  const servicesData = await Promise.all(
+    services.map(async (service, index) => ({
+      ...service,
+      title: tItems(`${service.id}.title` as any),
+      description: tItems(`${service.id}.description` as any),
+      index,
+      features: [t('feature-1'), t('feature-2')]
+    }))
+  );
+
   return (
-    <section className="relative py-24 bg-slate-50/50 dark:bg-slate-950/20 overflow-hidden">
+    <section className="relative pt-15 pb-24 bg-slate-50/50 dark:bg-slate-950/20 overflow-hidden">
       {/* Decorative background blobs */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-10 start-0 w-96 h-96 bg-primary/5 rounded-full blur-[120px] opacity-40" />
-        <div className="absolute bottom-10 end-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[120px] opacity-40" />
+        <div className="absolute top-10 inset-s-0 w-96 h-96 bg-primary/5 rounded-full blur-[120px] opacity-40" />
+        <div className="absolute bottom-10 inset-e-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[120px] opacity-40" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {await Promise.all(services.map(async (service, index) => {
-            const tItems = await getTranslations('services.items');
-
-            return (
-              <ServiceCard
-                key={service.id}
-                id={service.id}
-                title={tItems(`${service.id}.title` as any)}
-                description={tItems(`${service.id}.description` as any)}
-                icon={service.icon}
-                index={index}
-                features={[t('feature-1'), t('feature-2')]}
-              />
-            );
-          })}
+          {servicesData.map((service) => (
+            <ServiceCard
+              key={service.id}
+              id={service.id}
+              title={service.title}
+              description={service.description}
+              icon={service.icon.name || 'Stethoscope'}
+              index={service.index}
+              features={service.features}
+            />
+          ))}
         </div>
       </div>
     </section>

@@ -5,13 +5,14 @@ import HeroCTA from "./_components/hero-CTA";
 import HeroImg from "./_components/hero-img";
 import HeroMainBg from "./_components/hero-main-bg";
 import HeroImgBg from "./_components/hero-img-bg";
+import { data } from "../../../../../../public/data/data";
 
 export default function Hero() {
     const t = useTranslations("doctor");
     const h = useTranslations("hero");
-
+    const { img } = data.doctor
     return (
-        <section className="relative lg:h-[calc(100vh-64px)] min-h-[calc(100vh-64px)] w-full flex justify-center overflow-hidden bg-gradient-to-br from-primary/20 to-background/80">
+        <section className="relative min-h-[calc(100vh-110px)] w-full flex justify-center overflow-hidden bg-gradient-to-tl from-primary to-primary/70">
             <HeroMainBg />
             {/* Background */}
             <div className="absolute inset-0 z-0">
@@ -34,7 +35,7 @@ export default function Hero() {
                     </div>
 
                     <div className="order-1 lg:order-2 w-full justify-center lg:justify-end px-4 sm:px-0 relative lg:flex hidden h-full">
-                        <HeroImg src="/assets/images/doctor.png" />
+                        <HeroImg src={img || '/assets/images/doctor.png'} />
                         <HeroImgBg />
                     </div>
                 </div>

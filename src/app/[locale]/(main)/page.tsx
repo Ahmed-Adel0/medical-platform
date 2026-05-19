@@ -53,23 +53,28 @@ export async function generateMetadata(
 
 export default function Home() {
   return (
-    <main>
+    <main className='flex flex-col items-center'>
       <Hero />
       <ScrollReveal>
         <DoctorProfile />
       </ScrollReveal>
+
       <ScrollReveal delay={0.1}>
         <HomeServices />
       </ScrollReveal>
       <ScrollReveal delay={0.1}>
         <Testimonials />
       </ScrollReveal>
-      <ScrollReveal delay={0.1}>
-        <HomeFAQ />
-      </ScrollReveal>
-      <ScrollReveal delay={0.1}>
-        <Booking />
-      </ScrollReveal>
+
+      <div className='grid lg:grid-cols-2 grid-cols-1 px-4 max-w-7xl'>
+        <ScrollReveal delay={0.1}>
+          <HomeFAQ />
+        </ScrollReveal>
+        <ScrollReveal delay={0.1}>
+          <Booking />
+        </ScrollReveal>
+      </div>
+
     </main>
   );
 }

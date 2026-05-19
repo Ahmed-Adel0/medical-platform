@@ -11,10 +11,10 @@ export default function StartFeedback() {
 
   return (
     <motion.section
-      initial={{ scale: 0.95, opacity: 0, borderRadius: '24px' }}
-      whileInView={{ scale: 1, opacity: 1, borderRadius: '0px' }}
+      initial={{ width: '80%' }}
+      whileInView={{ width: '100%' }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="mx-auto flex h-64 flex-col items-center justify-center space-y-5 bg-gradient-to-r from-accent via-[#0284c7] to-secondary shadow-2xl shadow-accent/30"
+      className="mx-auto flex h-64 flex-col items-center justify-center space-y-5 bg-primary shadow-2xl shadow-accent/30"
     >
       <div className="flex items-center justify-center w-12 h-12 rounded-full bg-white/15 border border-white/20">
         <ClipboardPenLine className="size-6 text-white" />
