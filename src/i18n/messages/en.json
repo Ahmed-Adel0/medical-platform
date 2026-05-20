@@ -420,5 +420,252 @@
         "description": "Comprehensive screening programs for early detection of diseases and overall health."
       }
     }
+  },
+  "dashboard": {
+    "sidebar": {
+      "overview": "Overview",
+      "bookings": "Bookings",
+      "clinics": "Departments",
+      "doctors": "Doctors",
+      "services": "Services",
+      "reviews": "Reviews",
+      "patients": "Patients",
+      "analytics": "Analytics",
+      "admin": "MedAdmin",
+      "version": "Medical Platform v2.0"
+    },
+    "header": {
+      "search": "Search...",
+      "notifications": "Notifications",
+      "notifications_help": "Click a notification to view its details.",
+      "notification_from": "New review from {patient}",
+      "notification_comment": "{comment}",
+      "overview": "Dashboard Overview",
+      "bookings": "Bookings Management",
+      "clinics": "Departments",
+      "doctors": "Doctors",
+      "services": "Services",
+      "reviews": "Reviews Moderation",
+      "patients": "Patients Management",
+      "analytics": "Analytics"
+    },
+    "overview": {
+      "totalPatients": "Total Patients",
+      "todayBookings": "Today's Bookings",
+      "monthlyRevenue": "Monthly Revenue",
+      "topService": "Top Service",
+      "bookingsChart": "Bookings — Last 7 Months",
+      "doctorsChart": "Bookings per Doctor",
+      "recentBookings": "Recent Bookings",
+      "viewAll": "View all →"
+    },
+    "bookings": {
+      "filters": {
+        "all": "All",
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "rescheduled": "Rescheduled"
+      },
+      "table": {
+        "patient": "Patient",
+        "doctor": "Doctor",
+        "dateTime": "Date & Time",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "actions": {
+        "confirm": "Confirm",
+        "reschedule": "Reschedule",
+        "complete": "Complete",
+        "cancel": "Cancel"
+      },
+      "empty": "No bookings found for this filter.",
+      "count": "{count} booking"
+    },
+    "clinics": {
+      "addClinic": "Add Department",
+      "clinicName": "Department Name",
+      "address": "Location/Room",
+      "phone": "Ext/Phone",
+      "managerName": "Head of Department",
+      "doctorsCount": "{count} doctors",
+      "editClinic": "Edit Department",
+      "addNewClinic": "Add New Department",
+      "createClinic": "Create Department",
+      "saveChanges": "Save Changes",
+      "cancel": "Cancel",
+      "empty": "No departments yet. Add your first department.",
+      "count": "{count} departments registered"
+    },
+    "doctors": {
+      "addDoctor": "Add Doctor",
+      "fullName": "Full Name",
+      "photo": "Photo",
+      "specialty": "Specialty",
+      "clinic": "Department",
+      "bio": "Bio",
+      "editDoctor": "Edit Doctor",
+      "addNewDoctor": "Add New Doctor",
+      "saveChanges": "Save Changes",
+      "cancel": "Cancel",
+      "empty": "No doctors yet.",
+      "selectClinic": "Select Department",
+      "count": "{count} doctors registered"
+    },
+    "services": {
+      "addService": "Add Service",
+      "serviceName": "Service Name",
+      "description": "Description",
+      "price": "Price (EGP)",
+      "duration": "Duration (min)",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "editService": "Edit Service",
+      "addNewService": "Add New Service",
+      "saveChanges": "Save Changes",
+      "cancel": "Cancel",
+      "empty": "No services yet.",
+      "count": "{count} services available"
+    },
+    "reviews": {
+      "filters": {
+        "all": "All",
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "approve": "Approve",
+      "reject": "Reject",
+      "delete": "Delete",
+      "empty": "No reviews found.",
+      "count": "{count} reviews"
+    },
+    "patients": {
+      "returningPatients": "Returning Patients",
+      "totalBookings": "Total Bookings",
+      "ageGender": "{age} yrs · {gender}",
+      "table": {
+        "patient": "Patient",
+        "phone": "Phone",
+        "ageGender": "Age · Gender",
+        "bookings": "Bookings",
+        "lastVisit": "Last Visit",
+        "joined": "Joined"
+      },
+      "joined": "Joined",
+      "empty": "No patients registered yet.",
+      "count": "{count} patients"
+    },
+    "analytics": {
+      "conversion": "Avg Conversion Rate",
+      "totalBookings": "Total Bookings (5mo)",
+      "totalRevenue": "Total Revenue",
+      "traffic": "Site Traffic — Monthly Visitors",
+      "conversionRate": "Conversion Rate (%)",
+      "topClinics": "Top Departments by Revenue",
+      "bookings": "Bookings — Last 5 Months"
+    },
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "rescheduled": "Rescheduled",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "data": {
+      "clinics": {
+        "c1": {
+          "name": "Cardiology Department",
+          "address": "Main Building, Floor 2, Room 201"
+        },
+        "c2": {
+          "name": "Dermatology Department",
+          "address": "North Wing, Floor 1, Room 105"
+        },
+        "c3": {
+          "name": "Orthopedics Department",
+          "address": "Main Building, Ground Floor, Room 10"
+        }
+      },
+      "doctors": {
+        "d1": {
+          "name": "Dr. Ahmed Mostafa",
+          "bio": "Board-certified cardiologist with 15 years of experience in interventional cardiology and heart failure management."
+        },
+        "d2": {
+          "name": "Dr. Sara El-Sayed",
+          "bio": "Specialist in medical and cosmetic dermatology, offering advanced treatments for skin conditions and aesthetic procedures."
+        },
+        "d3": {
+          "name": "Dr. Omar Farouk",
+          "bio": "Expert in joint replacement surgery and sports medicine, helping patients regain mobility and live active lives."
+        }
+      },
+      "services": {
+        "s1": {
+          "name": "Cardiac Consultation",
+          "description": "Comprehensive heart health evaluation including ECG and blood pressure analysis."
+        },
+        "s2": {
+          "name": "Skin Analysis & Treatment",
+          "description": "Advanced skin analysis with personalized treatment plan using latest technology."
+        },
+        "s3": {
+          "name": "Joint Pain Assessment",
+          "description": "Full orthopedic evaluation with X-ray analysis and treatment recommendations."
+        },
+        "s4": {
+          "name": "Physiotherapy Session",
+          "description": "One-on-one physiotherapy session with certified therapist."
+        }
+      },
+      "specialties": {
+        "Cardiology": "Cardiology",
+        "Internal Medicine": "Internal Medicine",
+        "Dermatology": "Dermatology",
+        "Cosmetics": "Cosmetics",
+        "Orthopedics": "Orthopedics",
+        "Physiotherapy": "Physiotherapy"
+      },
+      "names": {
+        "Dr Nadia Hassan": "Dr. Nadia Hassan",
+        "Dr Khaled Saleh": "Dr. Khaled Saleh",
+        "Dr Ahmed Mostafa": "Dr. Ahmed Mostafa",
+        "Dr Sara El-Sayed": "Dr. Sara El-Sayed",
+        "Dr Omar Farouk": "Dr. Omar Farouk",
+        "Layla Ibrahim": "Layla Ibrahim",
+        "Mohamed Tarek": "Mohamed Tarek",
+        "Nour Mahmoud": "Nour Mahmoud",
+        "Hassan Ali": "Hassan Ali",
+        "Abdelrahman Mohamed": "Abdelrahman Mohamed",
+        "Ahmed Adel": "Ahmed Adel",
+        "Yara": "Yara",
+        "marwan": "marwan",
+        "yasmina": "yasmina",
+        "Asmaa": "Asmaa",
+        "Hady Wahba": "Hady Wahba",
+        "Dr Ahmed": "Dr. Ahmed",
+        "Dr Sara": "Dr. Sara",
+        "Dr Omar": "Dr. Omar"
+      },
+      "months": {
+        "Nov": "Nov",
+        "Dec": "Dec",
+        "Jan": "Jan",
+        "Feb": "Feb",
+        "Mar": "Mar",
+        "Apr": "Apr",
+        "May": "May"
+      }
+    }
   }
 }
