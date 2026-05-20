@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Hero from './_components/hero/Hero';
 import { Testimonials } from './_components/testimonials';
 import { DoctorProfile } from './_components/doctor-profile';
-import Booking from './_components/form/Booking';
 import HomeFAQ from './_components/testimonials/home-faq';
 import HomeServices from './services/home-services';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
@@ -66,14 +65,9 @@ export default function Home() {
         <Testimonials />
       </ScrollReveal>
 
-      <div className='grid lg:grid-cols-2 grid-cols-1 px-4 max-w-7xl'>
-        <ScrollReveal delay={0.1}>
-          <HomeFAQ />
-        </ScrollReveal>
-        <ScrollReveal delay={0.1}>
-          <Booking />
-        </ScrollReveal>
-      </div>
+      <ScrollReveal delay={0.1}>
+        <HomeFAQ />
+      </ScrollReveal>
 
     </main>
   );

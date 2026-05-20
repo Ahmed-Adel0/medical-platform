@@ -5,14 +5,12 @@ export const bookingSchema = z.object({
         .string()
         .min(3, 'errors.name_error'),
 
-    email: z
-        .string()
-        .email('errors.email_error'),
-
     phone: z.string().regex(
         /^01[0125][0-9]{8}$/,
         'errors.phone_error',
     ),
+
+    doctor_id: z.string().uuid("errors.doctor_id_error"),
 
     service: z
         .string()
@@ -26,7 +24,7 @@ export const bookingSchema = z.object({
         .string()
         .min(1, 'errors.time_error'),
 
-    note: z.string().optional(),
+    note: z.string().optional().nullable(),
 })
 
 export type BookingType = z.infer<typeof bookingSchema>

@@ -22,9 +22,9 @@ export function DesktopMenu() {
             <Link
               href={link.pathname}
               className={cn(
-                'text-[15px] font-medium transition-all duration-200 relative',
-                isActive 
-                  ? 'text-primary font-semibold' 
+                'text-[15px] font-medium shrink-0 transition-all duration-200 relative',
+                isActive
+                  ? 'text-primary font-semibold'
                   : 'text-foreground/70 hover:text-primary'
               )}
             >

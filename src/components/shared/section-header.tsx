@@ -21,12 +21,12 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   const isDark = theme === 'dark';
 
-  const badgeText = isDark ? 'text-white' : 'text-slate-400';
+  const badgeText = isDark ? 'text-foreground' : 'text-foreground/70';
   const badgeBg = isDark
-    ? 'bg-white/10 border border-white/20'
-    : 'bg-accent/10 border border-accent/20';
-  const subtitleColor = isDark ? 'text-white/80' : 'text-muted-foreground';
-  const descriptionColor = isDark ? 'text-white/60' : 'text-accent/80';
+    ? 'bg-foreground/10 border border-foreground/20'
+    : 'bg-primary/10 border border-primary/20';
+  const subtitleColor = isDark ? 'text-foreground/90' : 'text-foreground/80';
+  const descriptionColor = isDark ? 'text-foreground/70' : 'text-foreground/70';
 
 
   return (
@@ -36,18 +36,6 @@ export default function SectionHeader({
         className
       )}
     >
-      {/* {badge && (
-        <span
-          className={cn(
-            'inline-block text-xs font-bold uppercase tracking-widest rounded-full mb-5 px-4 py-1.5',
-            badgeText,
-            badgeBg
-          )}
-        >
-          {badge}
-        </span>
-      )} */}
-
       <Tag
         className={cn(
           'text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary',

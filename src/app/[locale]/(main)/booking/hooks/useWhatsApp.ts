@@ -1,4 +1,4 @@
-import { BookingType } from '../booking.schema';
+import { BookingType } from '../schemas/booking.inputs.schema';
 
 const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
@@ -10,7 +10,6 @@ function useWhatsApp() {
 📩 *طلب حجز جديد*
 
 👤 الاسم: ${data.name}
-📧 الإيميل: ${data.email}
 📱 رقم الهاتف: ${data.phone}
 
 🛎️ الخدمة:

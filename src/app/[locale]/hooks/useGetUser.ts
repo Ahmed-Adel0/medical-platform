@@ -10,6 +10,7 @@ const ROLE_TABLE_MAP: Record<string, string> = {
 };
 
 function useUser() {
+
     const { data: authUser, isLoading: isAuthLoading } = useQuery({
         queryKey: ['auth-user-session'],
         queryFn: async () => {

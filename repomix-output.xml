@@ -79,9 +79,6 @@ src/app/[locale]/(main)/_components/doctor-profile/_components/doctor-education.
 src/app/[locale]/(main)/_components/doctor-profile/_components/doctor-stats.tsx
 src/app/[locale]/(main)/_components/doctor-profile/DoctorProfile.tsx
 src/app/[locale]/(main)/_components/doctor-profile/index.ts
-src/app/[locale]/(main)/_components/form/booking.schema.ts
-src/app/[locale]/(main)/_components/form/Booking.tsx
-src/app/[locale]/(main)/_components/form/hooks/useWhatsApp.ts
 src/app/[locale]/(main)/_components/hero/_components/hero-CTA.tsx
 src/app/[locale]/(main)/_components/hero/_components/hero-img-bg.tsx
 src/app/[locale]/(main)/_components/hero/_components/hero-img.tsx
@@ -99,6 +96,15 @@ src/app/[locale]/(main)/about/_components/doctor-page-hero.tsx
 src/app/[locale]/(main)/about/_components/doctors-grid.tsx
 src/app/[locale]/(main)/about/loading.tsx
 src/app/[locale]/(main)/about/page.tsx
+src/app/[locale]/(main)/booking/_components/BookingNoteField.tsx
+src/app/[locale]/(main)/booking/_components/BookingPersonalFields.tsx
+src/app/[locale]/(main)/booking/_components/BookingServiceFields.tsx
+src/app/[locale]/(main)/booking/_components/H3.tsx
+src/app/[locale]/(main)/booking/hooks/useBooking.ts
+src/app/[locale]/(main)/booking/hooks/useWhatsApp.ts
+src/app/[locale]/(main)/booking/page.tsx
+src/app/[locale]/(main)/booking/schemas/booking.inputs.schema.ts
+src/app/[locale]/(main)/booking/types/parser.type.ts
 src/app/[locale]/(main)/dashboard/p/_components/appointments-schedule.tsx
 src/app/[locale]/(main)/dashboard/p/_components/dashboard-alerts.tsx
 src/app/[locale]/(main)/dashboard/p/_components/dashboard.signout.tsx
@@ -195,13 +201,18 @@ src/lib/constants/services.constant.ts
 src/lib/hooks/testimonials/index.ts
 src/lib/hooks/testimonials/use-add-testimonial.ts
 src/lib/hooks/testimonials/use-get-testimonials.ts
+src/lib/schema/booking/booking.schema.ts
 src/lib/schema/forgot-password/forgot-password.ts
 src/lib/schema/forgot-password/reset-password.ts
 src/lib/schema/forgot-password/verify-password.ts
+src/lib/schema/services/services.schema.ts
 src/lib/schema/testimonials/testimonial.schema.ts
+src/lib/schema/users/user.doctor.schedule.schema.ts
 src/lib/schema/users/user.schema.ts
+src/lib/services/booking/fetch.service.ts
 src/lib/services/testimonials/fetch-testimonials.service.ts
 src/lib/services/testimonials/index.ts
+src/lib/services/users/fetch-doctors.service.ts
 src/lib/types/faq/faq.d.ts
 src/lib/types/forgot-password/forgot-password.d.ts
 src/lib/types/forgot-password/verify.d.ts
@@ -211,12 +222,11 @@ src/lib/utils.ts
 src/proxy.ts
 supabase/.gitignore
 supabase/config.toml
-supabase/snippets/reset.sql
-supabase/snippets/set.sql
-supabase/snippets/static user.sql
-supabase/snippets/Trigger.sql
-supabase/snippets/Untitled query 714.sql
-supabase/snippets/Untitled query 838.sql
+supabase/snippets/create_services.sql
+supabase/snippets/generate_tables.sql
+supabase/snippets/reset_all.sql
+supabase/snippets/trigger.sql
+supabase/snippets/Untitled query 667.sql
 test-ts.ts
 tsconfig.json
 </directory_structure>
@@ -311,18 +321,639 @@ const config = {
 export default config;
 </file>
 
-<file path="src/app/[locale]/(main)/dashboard/r/page.tsx">
-import React from 'react'
+<file path="src/app/[locale]/(main)/booking/_components/BookingNoteField.tsx">
+'use client'
 
-function page() {
+import { FormField, FormItem, FormControl } from '@/components/ui/form'
+import { Button } from '@/components/ui/button'
+import { UseFormReturn } from 'react-hook-form'
+import { BookingType } from '../schemas/booking.inputs.schema'
+import { useTranslations } from 'next-intl'
+import { StickyNote, Loader2 } from 'lucide-react'
+import H3 from './H3'
+import { Textarea } from '@/components/ui/textarea'
+
+interface Props {
+    form: UseFormReturn<BookingType>
+    isLoading: boolean
+}
+
+export function BookingNoteField({ form, isLoading }: Props) {
+    const t = useTranslations('booking')
+
+    return (
+        <div className="space-y-8">
+            <div>
+                <H3>
+                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-foreground">
+                        <StickyNote size={15} />
+                    </span>
+                    {t('details.note')}
+                </H3>
+
+                <FormField
+                    control={form.control}
+                    name="note"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormControl>
+                                <Textarea
+                                    placeholder={t('details.note')}
+                                    className="min-h-[130px] bg-background border-border/70 focus-visible:ring-accent/30 focus-visible:border-accent transition-all resize-none"
+                                    {...field}
+                                    value={field.value ?? ''}
+                                />
+                            </FormControl>
+                            {form.formState.errors.note && (
+                                <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                                    <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
+                                    {t(form.formState.errors.note.message as any)}
+                                </p>
+                            )}
+                        </FormItem>
+                    )}
+                />
+            </div>
+
+            {/* Submit Button */}
+            <Button
+                type="submit"
+                disabled={isLoading}
+                className="w-full h-13 text-base font-bold rounded-2xl bg-gradient-to-r from-accent to-secondary text-accent-foreground hover:opacity-90 shadow-lg shadow-accent/25 transition-all duration-300 hover:scale-[1.01]"
+            >
+                {isLoading ? (
+                    <span className="flex items-center gap-2">
+                        {t('loading')}
+                        <Loader2 size={18} className="animate-spin" />
+                    </span>
+                ) : (
+                    t('confirm')
+                )}
+            </Button>
+        </div>
+    )
+}
+</file>
+
+<file path="src/app/[locale]/(main)/booking/_components/BookingPersonalFields.tsx">
+'use client'
+
+import { FormField, FormItem, FormLabel, FormControl } from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import { UseFormReturn } from 'react-hook-form'
+import { BookingType } from '../schemas/booking.inputs.schema'
+import { useTranslations } from 'next-intl'
+import { User, Phone, CalendarDays, Clock } from 'lucide-react'
+import H3 from './H3'
+
+interface Props {
+    form: UseFormReturn<BookingType>
+}
+
+export function BookingPersonalFields({ form }: Props) {
+    const t = useTranslations('booking')
+
     return (
         <div>
+            <H3>
+                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-foreground">
+                    <User size={15} />
+                </span>
+                {t('details.name')}
+            </H3>
 
+            <div className="grid md:grid-cols-2 gap-5 w-full h-full">
+                {/* Name Input */}
+                <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
+                                <User size={13} className="text-foreground" />
+                                {t('details.name')}
+                            </FormLabel>
+                            <FormControl>
+                                <Input
+                                    placeholder={t('placeholders.name_placeholder')}
+                                    autoComplete="name"
+                                    className="h-11 bg-background border-border/70 focus-visible:ring-accent/30 focus-visible:border-accent transition-all"
+                                    {...field}
+                                />
+                            </FormControl>
+                            {form.formState.errors.name && (
+                                <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                                    <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
+                                    {t(form.formState.errors.name.message as any)}
+                                </p>
+                            )}
+                        </FormItem>
+                    )}
+                />
+
+                {/* Phone Input */}
+                <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
+                                <Phone size={13} className="text-foreground" />
+                                {t('details.phone')}
+                            </FormLabel>
+                            <FormControl>
+                                <Input
+                                    placeholder="+20 100 000 0000"
+                                    autoComplete="tel"
+                                    className="h-11 bg-background border-border/70 focus-visible:ring-accent/30 focus-visible:border-accent transition-all"
+                                    {...field}
+                                />
+                            </FormControl>
+                            {form.formState.errors.phone && (
+                                <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                                    <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
+                                    {t(form.formState.errors.phone.message as any)}
+                                </p>
+                            )}
+                        </FormItem>
+                    )}
+                />
+            </div>
+        </div>
+    )
+}
+</file>
+
+<file path="src/app/[locale]/(main)/booking/_components/BookingServiceFields.tsx">
+'use client'
+
+import { FormField, FormItem, FormLabel } from '@/components/ui/form'
+import { UseFormReturn } from 'react-hook-form'
+import { BookingType } from '../schemas/booking.inputs.schema'
+import { useTranslations } from 'next-intl'
+import { Stethoscope, CheckCircle2, UserRound } from 'lucide-react'
+import { DoctorWithServices } from '@/lib/services/users/fetch-doctors.service'
+
+interface MedicalService {
+    id: string;
+    name_ar: string;
+    name_en: string;
+    price: number;
+    category?: string;
+    [key: string]: any;
+}
+
+interface BookingServiceFieldsProps {
+    form: UseFormReturn<BookingType>
+    services: MedicalService[]
+    doctors: DoctorWithServices[]
+}
+
+interface ServiceCardProps {
+    service: MedicalService
+    isChecked: boolean
+    onSelect: (id: string) => void // عدلنا التيب هنا عشان نمرر الـ id
+}
+
+interface DoctorCardProps {
+    doctor: DoctorWithServices
+    isChecked: boolean,
+    name_ar?: string
+    onSelect: (id: string) => void
+}
+
+function ServiceCard({ service, isChecked, onSelect }: ServiceCardProps) {
+    return (
+        <div
+            onClick={() => onSelect(service.id)} // بنباصي الـ id عند الاختيار
+            className={`flex items-center gap-3 border rounded-xl p-4 leading-none cursor-pointer transition-all duration-200 ${isChecked
+                ? 'border-primary/60 bg-primary/5 shadow-sm shadow-primary/10'
+                : 'border-border/60 hover:border-primary/30 hover:bg-muted/40'
+                }`}
+        >
+            <FormLabel className="font-medium cursor-pointer leading-none flex-1 flex items-center gap-2 m-0">
+                {isChecked && <CheckCircle2 size={14} className="text-primary shrink-0" />}
+                {service.name_ar}
+            </FormLabel>
+            <span className="text-xs font-semibold text-muted-foreground">
+                {service.price} ج.م
+            </span>
         </div>
     )
 }
 
-export default page
+function DoctorCard({ doctor, isChecked, onSelect }: DoctorCardProps) {
+    const doctorName = doctor.profiles?.username?.replace('dr_', 'د. ').replace('_', ' ') || 'طبيب مستعار'
+
+    return (
+        <div
+            onClick={() => onSelect(doctor.id)}
+            className={`flex flex-col gap-1 border rounded-xl p-4 cursor-pointer transition-all duration-200 ${isChecked
+                ? 'border-primary/60 bg-primary/5 shadow-sm shadow-primary/10'
+                : 'border-border/60 hover:border-primary/30 hover:bg-muted/40'
+                }`}
+        >
+            <div className="flex items-center justify-between w-full">
+                <FormLabel className="font-semibold cursor-pointer leading-none flex items-center gap-2 m-0 text-sm text-foreground">
+                    {isChecked && <CheckCircle2 size={14} className="text-primary shrink-0" />}
+                    {doctorName}
+                </FormLabel>
+            </div>
+            <span className="text-xs text-muted-foreground mr-5">
+                التخصص: {doctor.specialty}
+            </span>
+        </div>
+    )
+}
+
+export function BookingServiceFields({ form, services, doctors }: BookingServiceFieldsProps) {
+    const t = useTranslations('booking')
+
+    return (
+        <div className="space-y-8">
+            {/* سكشن الخدمات */}
+            <div className="space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-3 w-full">
+                    <h3 className="mb-0 border-none pb-0 flex items-center gap-2.5 text-sm font-semibold text-foreground">
+                        <span className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-foreground shrink-0">
+                            <Stethoscope size={15} />
+                        </span>
+                        {t('details.service')}
+                    </h3>
+                </div>
+
+                <FormField
+                    control={form.control}
+                    name="service"
+                    render={({ field }) => (
+                        <FormItem>
+                            <div className="grid sm:grid-cols-2 gap-3">
+                                {services.map((s) => (
+                                    <ServiceCard
+                                        key={s.id}
+                                        service={s}
+                                        isChecked={field.value === s.id} // المقارنة بقت بالـ id
+                                        onSelect={(id) => {
+                                            field.onChange(id) // حفظ الـ id جوه الفورم
+                                            form.setValue('doctor_id', '') // تفريغ حقل الدكتور عند تغيير الخدمة
+                                        }}
+                                    />
+                                ))}
+                            </div>
+
+                            {form.formState.errors.service && (
+                                <p className="text-xs text-destructive mt-2 flex items-center gap-1">
+                                    <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
+                                    {t(form.formState.errors.service.message as any)}
+                                </p>
+                            )}
+                        </FormItem>
+                    )}
+                />
+            </div>
+
+            {/* سكشن الدكاترة */}
+            <div className="space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-3 w-full">
+                    <h3 className="mb-0 border-none pb-0 flex items-center gap-2.5 text-sm font-semibold text-foreground">
+                        <span className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-foreground shrink-0">
+                            <UserRound size={15} />
+                        </span>
+                        اختيار الطبيب المعالج
+                    </h3>
+                </div>
+                <FormField
+                    control={form.control}
+                    name="doctor_id"
+                    render={({ field }) => {
+                        const selectedServiceId = form.watch('service')
+
+                        const availableDoctors = doctors.filter((doc: any) => {
+                            if (!selectedServiceId) return true
+
+                            const directIds = doc.service_ids || doc.service_id
+                            if (Array.isArray(directIds)) {
+                                return directIds.some((id) => String(id).trim() === selectedServiceId.trim())
+                            }
+
+                            const embeddedServices = doc.services || doc.medical_services
+                            if (Array.isArray(embeddedServices)) {
+                                return embeddedServices.some((s) => String(s.id).trim() === selectedServiceId.trim())
+                            }
+
+                            return false
+                        })
+
+                        return (
+                            <FormItem>
+                                <div className="grid sm:grid-cols-2 gap-3">
+                                    {availableDoctors.length === 0 ? (
+                                        <div className="sm:col-span-2 p-6 border border-dashed rounded-xl text-center text-xs text-muted-foreground">
+                                            لا توجد أطباء متاحين للخدمة المختارة حالياً.
+                                        </div>
+                                    ) : (
+                                        availableDoctors.map((doc) => (
+                                            <DoctorCard
+                                                key={doc.id}
+                                                doctor={doc}
+                                                isChecked={field.value === doc.id}
+                                                onSelect={(id) => field.onChange(id)}
+                                            />
+                                        ))
+                                    )}
+                                </div>
+
+                                {form.formState.errors.doctor_id && (
+                                    <p className="text-xs text-destructive mt-2 flex items-center gap-1">
+                                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
+                                        {t(form.formState.errors.doctor_id.message as any)}
+                                    </p>
+                                )}
+                            </FormItem>
+                        )
+                    }}
+                />
+            </div>
+        </div>
+    )
+}
+</file>
+
+<file path="src/app/[locale]/(main)/booking/_components/H3.tsx">
+import React, { ReactNode } from 'react'
+type Props = {
+    children: ReactNode
+    className?: string,
+}
+function H3({ className, children = '' }: Props) {
+    return (
+        <h3 className={`${className} flex items-center gap-2 text-base font-semibold text-foreground mb-5 pb-3 border-b border-border`}>
+            <>
+                {children}
+            </>
+        </h3>
+    )
+}
+
+export default H3
+</file>
+
+<file path="src/app/[locale]/(main)/booking/hooks/useBooking.ts">
+'use client'
+
+import { supabaseBrowser } from '@/lib/api/client'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { BookingType } from '../schemas/booking.inputs.schema'
+import useUser from '@/app/[locale]/hooks/useGetUser'
+import { fetchServices } from '@/lib/services/booking/fetch.service'
+import { fetchDoctorsWithServices } from '@/lib/services/users/fetch-doctors.service'
+
+export default function useBooking() {
+    const { user } = useUser()
+
+    const createBookingMutation = useMutation({
+        mutationFn: async (formData: BookingType) => {
+            if (!user) {
+                throw new Error("u need to login first")
+            }
+
+            const { error } = await supabaseBrowser
+                .from("bookings")
+                .insert({
+                    patient_id: user.id,
+                    doctor_id: formData.doctor_id,
+                    name: formData.name,
+                    phone: formData.phone,
+                    service: formData.service,
+                    booking_date: formData.date,
+                    time_slot: formData.time,
+                    notes: formData.note || null,
+                    status: 'PENDING'
+                })
+
+            if (error) throw new Error(error.message)
+        },
+        onSuccess: () => {
+            toast.success('تم حجز الموعد بنجاح!')
+        },
+        onError: (error: any) => {
+            toast.error(error.message || 'حدث خطأ ما')
+        }
+    })
+
+    const { data: services = [], isLoading: isLoadingServices } = useQuery({
+        queryKey: ['medical_services'],
+        queryFn: async () => {
+            return await fetchServices(supabaseBrowser)
+        }
+    })
+
+    const { data: doctors = [], isLoading: isLoadingDoctors } = useQuery({
+        queryKey: ['doctors_with_services'],
+        queryFn: async () => {
+            return await fetchDoctorsWithServices(supabaseBrowser)
+        }
+    })
+
+    return {
+        createBooking: createBookingMutation.mutate,
+        services,
+        doctors,
+        isLoadingServices,
+        isLoadingDoctors,
+        isLoading: createBookingMutation.isPending,
+        isError: createBookingMutation.isError,
+        isSuccess: createBookingMutation.isSuccess,
+    }
+}
+</file>
+
+<file path="src/app/[locale]/(main)/booking/hooks/useWhatsApp.ts">
+import { BookingType } from '../schemas/booking.inputs.schema';
+
+const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+
+function useWhatsApp() {
+
+    const sendToWhatsApp = (data: BookingType) => {
+
+        const text = `
+📩 *طلب حجز جديد*
+
+👤 الاسم: ${data.name}
+📱 رقم الهاتف: ${data.phone}
+
+🛎️ الخدمة:
+• ${data.service}
+
+📅 التاريخ: ${data.date}
+⏰ الوقت: ${data.time}
+
+📝 ملاحظات:
+${data.note?.trim() ? data.note : "لا يوجد"}
+
+━━━━━━━━━━━━━━
+🚀 تم الإرسال من الموقع
+    `.trim();
+
+        const encodedText = encodeURIComponent(text);
+
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedText}`;
+
+        window.open(whatsappUrl, "_blank");
+    };
+
+    return { sendToWhatsApp };
+}
+
+export default useWhatsApp;
+</file>
+
+<file path="src/app/[locale]/(main)/booking/page.tsx">
+'use client'
+
+import { Form } from '@/components/ui/form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+import { bookingSchema, BookingType } from './schemas/booking.inputs.schema'
+import { useTranslations } from 'next-intl'
+import SectionHeader from '@/components/shared/section-header'
+import useBooking from './hooks/useBooking'
+import { BookingPersonalFields } from './_components/BookingPersonalFields'
+import { BookingServiceFields } from './_components/BookingServiceFields'
+import useUser from '../../hooks/useGetUser'
+import { SupabaseBookingPayload } from './types/parser.type'
+import { BookingNoteField } from './_components/BookingNoteField'
+
+export default function Booking() {
+
+    const t = useTranslations('booking')
+    const { createBooking, isLoading, services, doctors } = useBooking()
+    const { user } = useUser()
+    const form = useForm<BookingType>({
+        resolver: zodResolver(bookingSchema),
+        defaultValues: {
+            name: '',
+            phone: '',
+            doctor_id: '',
+            service: '',
+            date: '',
+            time: '',
+            note: '',
+        },
+    })
+
+    const parsedData = (data: BookingType): SupabaseBookingPayload => {
+        return {
+            patient_id: user?.id || '',
+            doctor_id: data.doctor_id,
+            name: data.name,
+            phone: data.phone,
+            service: data.service,
+            booking_date: data.date,
+            time_slot: data.time,
+            notes: data.note || null,
+            status: "PENDING",
+        };
+    };
+
+    const onSubmit = async (formData: BookingType) => {
+
+        if (!user?.id) {
+            console.error("User is not authenticated yet.")
+            return
+        }
+
+        const submittingData = parsedData(formData)
+        console.log(submittingData)
+        // createBooking(submittingData)
+    }
+
+    console.log(doctors)
+    return (
+        <section id="booking" className="relative overflow-hidden py-10">
+            <div className="relative z-10 max-w-4xl mx-auto flex items-start flex-col w-full">
+
+                {/* Section Header */}
+                <SectionHeader
+                    badge={t('title')}
+                    title={t('title')}
+                    theme="light"
+                    className="mb-8 w-full flex items-start"
+                />
+
+                {/* Form Card */}
+                <div className="w-full">
+                    <Form {...form}>
+                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+
+                            {/* 1. Personal & Appointment Details */}
+                            <BookingPersonalFields form={form} />
+
+                            {/* 2. Medical Services Selector */}
+                            <BookingServiceFields form={form} services={services} doctors={doctors} />
+
+                            {/* 3. Notes & Submission */}
+                            <BookingNoteField form={form} isLoading={isLoading} />
+
+                        </form>
+                    </Form>
+                </div>
+
+            </div>
+        </section>
+    )
+}
+</file>
+
+<file path="src/app/[locale]/(main)/booking/schemas/booking.inputs.schema.ts">
+import { z } from 'zod'
+
+export const bookingSchema = z.object({
+    name: z
+        .string()
+        .min(3, 'errors.name_error'),
+
+    phone: z.string().regex(
+        /^01[0125][0-9]{8}$/,
+        'errors.phone_error',
+    ),
+
+    doctor_id: z.string().uuid("errors.doctor_id_error"),
+
+    service: z
+        .string()
+        .min(1, 'errors.service_error'),
+
+    date: z
+        .string()
+        .min(1, 'errors.date_error'),
+
+    time: z
+        .string()
+        .min(1, 'errors.time_error'),
+
+    note: z.string().optional().nullable(),
+})
+
+export type BookingType = z.infer<typeof bookingSchema>
+</file>
+
+<file path="src/app/[locale]/(main)/booking/types/parser.type.ts">
+export type SupabaseBookingPayload = {
+    id?: string;
+    patient_id: string;
+    doctor_id: string;
+    // service_id: string,
+    name: string;
+    phone: string;
+    service: string;
+    booking_date: string;
+    time_slot: string;
+    notes: string | null;
+    status: string;
+};
 </file>
 
 <file path="src/components/shared/empty.tsx">
@@ -362,6 +993,19 @@ export default function Empty({
     </div>
   );
 }
+</file>
+
+<file path="src/i18n/navigation.js">
+import { createNavigation } from 'next-intl/navigation';
+import { defineRouting } from 'next-intl/routing';
+
+export const routing = defineRouting({
+    locales: ['en', 'ar'],
+    defaultLocale: 'ar'
+});
+
+export const { Link, redirect, usePathname, useRouter, getPathname } =
+    createNavigation(routing);
 </file>
 
 <file path="src/lib/animations/faq-animation.ts">
@@ -466,53 +1110,166 @@ export const faqList: Variants = {
 };
 </file>
 
-<file path="src/lib/schema/users/user.schema.ts">
+<file path="src/lib/schema/booking/booking.schema.ts">
 import { z } from "zod";
 
-// profiles
-const BaseUserFields = z.object({
-    id: z.string().uuid(),
-    username: z.string(),
-    email: z.string().email(),
-    status: z.enum(['PENDING', 'ACTIVE', 'SUSPENDED']),
-    createdAt: z.string().datetime(),
-    imgUrl: z.string()
+export const bookingSchema = z.object({
+    id: z.string().uuid("Invalid booking ID").optional(),
+    patientId: z.string().uuid("Invalid patient ID"),
+    doctorId: z.string().uuid("Invalid doctor ID"),
+
+    name: z.string().min(3, "Name must be at least 3 characters long"),
+    phone: z.string().min(11, "Phone number must be at least 11 digits long"),
+    // service_id: z.string().uuid('errors.service_error'),
+
+    bookingDate: z.coerce.date({ message: "Invalid date format" })
+        .refine((date) => {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const selectedDate = new Date(date);
+            selectedDate.setHours(0, 0, 0, 0);
+
+            return selectedDate >= today;
+        }, {
+            message: "Appointment date cannot be in the past",
+        }),
+
+    timeSlot: z.string().min(1, "Time slot is required"),
+
+    notes: z.string().max(500, "Notes cannot exceed 500 characters").optional(),
+    status: z.enum(["PENDING", "CONFIRMED", "CANCELLED", "COMPLETED"]).default("PENDING"),
+    createdAt: z.coerce.date().optional(),
+    updatedAt: z.coerce.date().optional(),
 });
 
-const PatientUserSchema = BaseUserFields.extend({
-    role: z.literal('PATIENT'),
-    patientProfile: z.object({
-        dateOfBirth: z.string(),
-        bloodType: z.string(),
-        medicalHistory: z.array(z.string()),
-    }),
+export type Booking = z.infer<typeof bookingSchema>;
+</file>
+
+<file path="src/lib/schema/services/services.schema.ts">
+import { z } from "zod";
+
+export const medicalServiceSchema = z.object({
+    id: z.string().uuid().optional(),
+
+    name: z.string().min(3, "name must be at least 3 characters"),
+
+    price: z.number().positive("Price must be a positive number"),
+
+    durationMinutes: z.number()
+        .int()
+        .min(5, "Duration cannot be less than 5 minutes")
+        .default(30),
+
+    isActive: z.boolean().default(true),
+    createdAt: z.coerce.date().optional(),
 });
 
-const DoctorUserSchema = BaseUserFields.extend({
-    role: z.literal('DOCTOR'),
-    doctorProfile: z.object({
-        licenseNumber: z.string(),
-        specialty: z.string(),
-        experienceYears: z.number(),
-    }),
+export type MedicalService = z.infer<typeof medicalServiceSchema>;
+</file>
+
+<file path="src/lib/schema/users/user.doctor.schedule.schema.ts">
+import { z } from "zod";
+
+export const doctorScheduleSchema = z.object({
+    id: z.string().uuid("Invalid schedule ID").optional(),
+    doctorId: z.string().uuid("Invalid doctor ID"),
+
+    dayOfWeek: z.enum([
+        'SUNDAY',
+        'MONDAY',
+        'TUESDAY',
+        'WEDNESDAY',
+        'THURSDAY',
+        'FRIDAY',
+        'SATURDAY'
+    ]),
+
+    startTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, "Invalid start time format (HH:MM)"),
+    endTime: z.string().regex(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, "Invalid end time format (HH:MM)"),
+    slotDuration: z.number().int().min(5, "Slot duration must be at least 5 minutes").default(30),
+    isActive: z.boolean().default(true),
+    createdAt: z.coerce.date().optional(),
+    updatedAt: z.coerce.date().optional(),
+}).refine((data) => {
+    const [startHour, startMin] = data.startTime.split(":").map(Number);
+    const [endHour, endMin] = data.endTime.split(":").map(Number);
+
+    const startTotalMinutes = startHour * 60 + startMin;
+    const endTotalMinutes = endHour * 60 + endMin;
+
+    return endTotalMinutes > startTotalMinutes;
+}, {
+    message: "End time must be later than start time",
+    path: ["endTime"],
 });
 
-const ResUserSchema = BaseUserFields.extend({
-    role: z.literal('RECEPTIONIST'),
-});
+export type DoctorSchedule = z.infer<typeof doctorScheduleSchema>;
+</file>
 
-const AdminUserSchema = BaseUserFields.extend({
-    role: z.literal('ADMIN'),
-});
+<file path="src/lib/services/booking/fetch.service.ts">
+import { SupabaseClient } from '@supabase/supabase-js';
 
-export const UserSchema = z.discriminatedUnion('role', [
-    PatientUserSchema,
-    DoctorUserSchema,
-    AdminUserSchema,
-    ResUserSchema,
-]);
+export interface MedicalServiceRecord {
+    id: string;
+    name_en: string;
+    name_ar: string;
+    price: number;
+    duration_minutes: number;
+    is_active: boolean;
+    created_at: string;
+    [key: string]: any;
+}
 
-export type User = z.infer<typeof UserSchema>;
+export async function fetchServices(client: SupabaseClient): Promise<MedicalServiceRecord[]> {
+    const { data, error } = await client
+        .from('medical_services')
+        .select('*')
+        .eq('is_active', true);
+    if (error) {
+        console.error("Error fetching medical services:", error.message);
+        return [];
+    }
+
+    return (data as MedicalServiceRecord[]) || [];
+}
+</file>
+
+<file path="src/lib/services/users/fetch-doctors.service.ts">
+import { SupabaseClient } from '@supabase/supabase-js';
+
+export interface DoctorWithServices {
+    id: string;
+    specialty: string;
+    license_number: string;
+    experience_years: number;
+    bio: string;
+    profiles: {
+        username: string;
+        email: string;
+        avatar_url?: string | null;
+    } | null;
+    doctor_services: {
+        medical_services: {
+            id: string;
+            name_ar: string;
+            name_en: string;
+            price: number;
+        } | null;
+    }[];
+}
+
+export async function fetchDoctorsWithServices(client: SupabaseClient): Promise<DoctorWithServices[]> {
+    const { data, error } = await client
+        .from('doctors')
+        .select(`*`);
+
+    if (error) {
+        console.error("Error fetching doctors with services:", error.message);
+        return [];
+    }
+
+    return (data as unknown as DoctorWithServices[]) || [];
+}
 </file>
 
 <file path="src/lib/types/faq/faq.d.ts">
@@ -537,72 +1294,42 @@ export function cn(...inputs: ClassValue[]) {
 }
 </file>
 
-<file path="supabase/snippets/reset.sql">
--- 1. تفريغ جداولك الطبية بالكامل مع تصفير الـ Sequences لو موجودة
-TRUNCATE TABLE public.patients CASCADE;
-TRUNCATE TABLE public.doctors CASCADE;
-TRUNCATE TABLE public.profiles CASCADE;
+<file path="supabase/snippets/create_services.sql">
+TRUNCATE TABLE public.medical_services CASCADE;
 
--- 2. تنظيف جدول الـ Auth الداخلي لسوبابيز (وده هيطير كل الإيميلات وباسوردات التجارب)
-TRUNCATE TABLE auth.users CASCADE;
-
--- 3. تصفير تريجر الـ Sign Up والتأكيد على النسخة الأخيرة المظبوطة (للأدمن والريسيبشن والمرضى)
-CREATE OR REPLACE FUNCTION public.handle_new_user_signup()
-RETURNS TRIGGER AS $$
-DECLARE
-    user_role TEXT;
-BEGIN
-    user_role := COALESCE(NEW.raw_user_meta_data->>'role', 'PATIENT');
-
-    -- السطر بينزل في الـ profiles لأي نوع حساب
-    INSERT INTO public.profiles (id, username, email, role, status)
-    VALUES (
-        NEW.id,
-        COALESCE(NEW.raw_user_meta_data->>'username', SPLIT_PART(NEW.email, '@', 1)),
-        NEW.email,
-        user_role,
-        'ACTIVE'
-    );
-
-    -- التفرع الذكي والمظبوط بنسبة 100%
-    IF user_role = 'DOCTOR' THEN
-        INSERT INTO public.doctors (id, specialty, license_number, experience_years)
-        VALUES (NEW.id, 'General', 'PENDING_' || SUBSTRING(NEW.id::text FROM 1 FOR 5), 0);
-        
-    ELSIF user_role = 'PATIENT' THEN
-        INSERT INTO public.patients (id, date_of_birth)
-        VALUES (NEW.id, CURRENT_DATE);
-    END IF;
-
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
-
--- إعادة ربط التريجر للتأكيد التام بعد المسح
-DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
-CREATE TRIGGER on_auth_user_created
-  AFTER INSERT ON auth.users
-  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user_signup();
+INSERT INTO public.medical_services (name_en, name_ar, price, duration_minutes, is_active) VALUES
+('General Consultation', 'كشف عام', 300.00, 20, true),
+('Follow-up Visit', 'استشارة', 150.00, 15, true),
+('Specialist Consultation', 'كشف أخصائي', 500.00, 30, true),
+('Dental Cleaning', 'تنظيف أسنان', 450.00, 45, true),
+('Teeth Whitening', 'تبييض أسنان', 1200.00, 60, true),
+('Cardiology Checkup', 'فحص قلب متخصص', 800.00, 40, true),
+('Pediatric Exam', 'كشف أطفال', 350.00, 25, true),
+('Dermatology Session', 'جلسة جلدية وتجميل', 600.00, 30, true),
+('Physiotherapy Session', 'جلسة علاج طبيعي', 400.00, 45, true);
 </file>
 
-<file path="supabase/snippets/set.sql">
--- 1. إعادة إنشاء جدول الـ profiles وتثبيت PATIENT رسمياً
+<file path="supabase/snippets/generate_tables.sql">
+-- 1. DROP EXISTING TABLES IN CORRECT ORDER (To avoid constraint errors)
+DROP TABLE IF EXISTS public.doctor_schedules CASCADE;
+DROP TABLE IF EXISTS public.bookings CASCADE;
+DROP TABLE IF EXISTS public.medical_services CASCADE; -- إضافة حذف جدول الخدمات لو موجود
 DROP TABLE IF EXISTS public.patients CASCADE;
 DROP TABLE IF EXISTS public.doctors CASCADE;
 DROP TABLE IF EXISTS public.profiles CASCADE;
 
+-- 2. CREATE BASE PROFILES TABLE
 CREATE TABLE public.profiles (
     id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
     username TEXT UNIQUE NOT NULL,
     email TEXT UNIQUE NOT NULL,
-    -- رجعنا PATIENT وموجود معاها الأدمن والريسيبشن
     role TEXT NOT NULL CONSTRAINT text_role_check CHECK (role IN ('PATIENT', 'DOCTOR', 'ADMIN', 'RECEPTIONIST')),
     status TEXT NOT NULL DEFAULT 'ACTIVE' CONSTRAINT text_status_check CHECK (status IN ('PENDING', 'ACTIVE', 'SUSPENDED')),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
 );
 
--- 2. جدول الدكاترة
+-- 3. CREATE DOCTORS TABLE
 CREATE TABLE public.doctors (
     id UUID PRIMARY KEY REFERENCES public.profiles(id) ON DELETE CASCADE,
     specialty TEXT NOT NULL DEFAULT 'General',
@@ -613,7 +1340,7 @@ CREATE TABLE public.doctors (
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
 );
 
--- 3. جدول المرضى (PATIENTS)
+-- 4. CREATE PATIENTS TABLE
 CREATE TABLE public.patients (
     id UUID PRIMARY KEY REFERENCES public.profiles(id) ON DELETE CASCADE,
     date_of_birth DATE,
@@ -622,9 +1349,56 @@ CREATE TABLE public.patients (
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
 );
 
---- =============================================================
---- ⚙️ تريجرات التحديث التلقائي للوقت
---- =============================================================
+-- 5. NEW: CREATE MEDICAL SERVICES TABLE (جدول إدارة الخدمات الطبية للعيادة)
+CREATE TABLE public.medical_services (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name_en TEXT NOT NULL UNIQUE,          -- مثال: 'Consultation'
+    name_ar TEXT NOT NULL UNIQUE,          -- مثال: 'كشف عام'
+    price NUMERIC(10, 2) NOT NULL,         -- سعر الخدمة
+    duration_minutes INT DEFAULT 30 CONSTRAINT check_service_duration CHECK (duration_minutes >= 5),
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
+);
+
+-- 6. CREATE DOCTOR SCHEDULES TABLE (جدول مواعيد الأطباء المتاحة)
+CREATE TABLE public.doctor_schedules (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    doctor_id UUID REFERENCES public.doctors(id) ON DELETE CASCADE NOT NULL,
+    day_of_week TEXT NOT NULL CONSTRAINT check_day_of_week CHECK (day_of_week IN ('SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY')),
+    start_time TIME NOT NULL, -- وقت بداية الشيفت "16:00:00"
+    end_time TIME NOT NULL,   -- وقت نهاية الشيفت "20:00:00"
+    slot_duration INTEGER NOT NULL DEFAULT 30 CONSTRAINT check_slot_duration CHECK (slot_duration >= 5), -- مدة الكشف بالدقائق
+    is_active BOOLEAN NOT NULL DEFAULT TRUE, -- لتعطيل اليوم مؤقتاً في الإجازات
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
+    
+    -- قيد يمنع إنشاء شيفتين لنفس الدكتور في نفس اليوم من الأسبوع
+    CONSTRAINT unique_doctor_day_schedule UNIQUE (doctor_id, day_of_week)
+);
+
+-- 7. CREATE BOOKINGS TABLE (مع دعم حقل الـ service كـ TEXT صريح والملاحظات)
+CREATE TABLE public.bookings (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    patient_id UUID REFERENCES public.patients(id) ON DELETE CASCADE NOT NULL, 
+    doctor_id UUID REFERENCES public.doctors(id) ON DELETE CASCADE NOT NULL,  
+    name TEXT NOT NULL,                     -- اسم المريض وقت الحجز
+    phone TEXT NOT NULL,                    -- رقم هاتف المريض
+    service TEXT NOT NULL,                  -- اسم الخدمة كـ TEXT صريح متوافق 100% مع السكيما والـ Mapper بتوعك
+    booking_date DATE NOT NULL,             -- تاريخ اليوم فقط (YYYY-MM-DD)
+    time_slot TEXT NOT NULL,                -- الساعة المحددة للحجز (مثل "16:30")
+    notes TEXT,                             -- حقل الملاحظات الطبية أو الشكوى الحاليّة
+    status TEXT DEFAULT 'PENDING' CONSTRAINT booking_status_check CHECK (status IN ('PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED')),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT TIMEZONE('utc'::text, NOW()) NOT NULL
+);
+
+-- 8. THE MAGICAL PREVENT OVERBOOKING INDEX
+CREATE UNIQUE INDEX unique_active_doctor_booking_slot 
+ON public.bookings (doctor_id, booking_date, time_slot) 
+WHERE status IN ('PENDING', 'CONFIRMED');
+
+-- 9. REUSE THE AUTOMATIC UPDATED_AT TRIGGER FUNCTION
 CREATE OR REPLACE FUNCTION public.handle_updated_at()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -633,118 +1407,204 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+-- 10. ATTACH TRIGGERS TO ALL TABLES (بما فيهم جدول الخدمات الجديد)
 CREATE TRIGGER set_profiles_updated_at BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
 CREATE TRIGGER set_doctors_updated_at BEFORE UPDATE ON public.doctors FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
 CREATE TRIGGER set_patients_updated_at BEFORE UPDATE ON public.patients FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
+CREATE TRIGGER set_medical_services_updated_at BEFORE UPDATE ON public.medical_services FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
+CREATE TRIGGER set_doctor_schedules_updated_at BEFORE UPDATE ON public.doctor_schedules FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
+CREATE TRIGGER set_bookings_updated_at BEFORE UPDATE ON public.bookings FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
+</file>
 
+<file path="supabase/snippets/reset_all.sql">
+-- 1. DROP THE TRIGGER TO PREVENT BLOCKED DELETIONS
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 
---- =============================================================
---- 🚀 الـ Sign Up Trigger الذكي والمعدل بالكامل لـ PATIENT والأدوار الأخرى
---- =============================================================
+-- 2. RESET ALL DATA IN PUBLIC SCHEMAS (WIPE OUT EVERYTHING)
+TRUNCATE TABLE public.bookings RESTART IDENTITY CASCADE;
+TRUNCATE TABLE public.doctor_schedules RESTART IDENTITY CASCADE;
+TRUNCATE TABLE public.patients RESTART IDENTITY CASCADE;
+TRUNCATE TABLE public.doctors RESTART IDENTITY CASCADE;
+TRUNCATE TABLE public.profiles RESTART IDENTITY CASCADE;
+
+-- 3. RESET ALL SUPABASE AUTH DATA (WIPE OUT USERS & SESSIONS)
+TRUNCATE TABLE auth.refresh_tokens CASCADE;
+TRUNCATE TABLE auth.identities CASCADE;
+TRUNCATE TABLE auth.sessions CASCADE;
+TRUNCATE TABLE auth.users CASCADE;
+
+-- 4. CREATE THE FIXED SIGNUP TRIGGER FUNCTION
 CREATE OR REPLACE FUNCTION public.handle_new_user_signup()
 RETURNS TRIGGER AS $$
 DECLARE
     user_role TEXT;
+    base_username TEXT;
 BEGIN
-    -- جلب الـ role من الـ metadata المرسلة من الفرونتيد (الافتراضي هو PATIENT)
+    -- جلب الـ role وتعيين PATIENT كافتراضي
     user_role := COALESCE(NEW.raw_user_meta_data->>'role', 'PATIENT');
+    
+    -- تجهيز الـ base_username وتنظيفه
+    base_username := COALESCE(
+        NEW.raw_user_meta_data->>'username', 
+        NEW.raw_user_meta_data->>'fullName', 
+        SPLIT_PART(NEW.email, '@', 1)
+    );
 
-    -- إدخال البيانات في البروفايل الأساسي أولاً (سواء كان مريض، دكتور، أدمن، أو ريسيبشن)
+    -- إدخال البيانات في جدول Profiles
     INSERT INTO public.profiles (id, username, email, role, status)
     VALUES (
         NEW.id,
-        COALESCE(NEW.raw_user_meta_data->>'username', SPLIT_PART(NEW.email, '@', 1)),
+        LOWER(REGEXP_REPLACE(base_username, '\s+', '_', 'g')) || '_' || SUBSTRING(NEW.id::text FROM 1 FOR 4),
         NEW.email,
         user_role,
         'ACTIVE'
     );
 
-    -- التفرع بناءً على نوع الحساب المظبوط
+    -- إدخال البيانات في الجداول الفرعية بناءً على الـ Role
     IF user_role = 'DOCTOR' THEN
         INSERT INTO public.doctors (id, specialty, license_number, experience_years)
-        VALUES (NEW.id, 'General', 'PENDING_' || SUBSTRING(NEW.id::text FROM 1 FOR 5), 0);
+        VALUES (
+            NEW.id, 
+            'General', 
+            'PENDING_' || NEW.id::text, -- تم استخدام الـ id كامل لضمان عدم التكرار والـ Crash نهائياً
+            0
+        );
+    ELSIF user_role = 'PATIENT' THEN
+        INSERT INTO public.patients (id, date_of_birth)
+        VALUES (
+            NEW.id, 
+            NULL -- تركه فارغ لكي يقوم المريض بتحديثه بنفسه بدلاً من تاريخ اليوم العشوائي
+        );
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- 5. RE-ATTACH THE TRIGGER
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user_signup();
+
+-- 6. SECURITY & ROW LEVEL SECURITY (RLS) POLICIES
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Allow users to read profiles" ON public.profiles;
+DROP POLICY IF EXISTS "Allow users to update their own profile" ON public.profiles;
+
+-- البوليسي الأولى: قراءة البروفايلات (مفتوحة لعمليات البحث وعرض الدكاترة في الـ Frontend)
+CREATE POLICY "Allow users to read profiles"
+ON public.profiles
+FOR SELECT 
+TO authenticated, anon 
+USING (true);
+
+-- البوليسي الثانية: التعديل (تضمن أمنياً إن كل مستخدم يعدل بيانات نفسه فقط)
+CREATE POLICY "Allow users to update their own profile"
+ON public.profiles
+FOR UPDATE
+TO authenticated
+USING (auth.uid() = id)
+WITH CHECK (auth.uid() = id);
+</file>
+
+<file path="supabase/snippets/trigger.sql">
+CREATE OR REPLACE FUNCTION public.handle_new_user_signup()
+RETURNS TRIGGER AS $$
+DECLARE
+    user_role TEXT;
+BEGIN
+    -- جلب الـ role وتعيين PATIENT كافتراضي
+    user_role := COALESCE(NEW.raw_user_meta_data->>'role', 'PATIENT');
+
+    -- 1. إدخال البيانات في جدول Profiles الأساسي
+    INSERT INTO public.profiles (id, username, email, role, status)
+    VALUES (
+        NEW.id,
+        COALESCE(
+            NEW.raw_user_meta_data->>'username', 
+            NEW.raw_user_meta_data->>'fullName', 
+            SPLIT_PART(NEW.email, '@', 1)
+        ) || '_' || SUBSTRING(NEW.id::text FROM 1 FOR 4),
+        NEW.email,
+        user_role,
+        'ACTIVE'
+    );
+
+    -- 2. إدخال البيانات في الجداول الفرعية بناءً على الـ Role
+    IF user_role = 'DOCTOR' THEN
+        INSERT INTO public.doctors (id, specialty, license_number, experience_years)
+        VALUES (
+            NEW.id, 
+            'General', 
+            'PENDING_' || gen_random_uuid(), -- استخدام UUID عشوائي لمنع تكرار رقم الرخصة نهائياً
+            0
+        );
         
     ELSIF user_role = 'PATIENT' THEN
         INSERT INTO public.patients (id, date_of_birth)
-        VALUES (NEW.id, CURRENT_DATE);
-        
+        VALUES (
+            NEW.id, 
+            NULL -- جعل تاريخ الميلاد فارغ حتى يقوم المريض بتحديثه بنفسه
+        );
     END IF;
 
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- ربط التريجر بجدول الـ Auth الرئيسي
+-- إعادة إنشاء التريجر للتأكيد
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user_signup();
 </file>
 
-<file path="supabase/snippets/static user.sql">
-INSERT INTO auth.users (
-    instance_id, id, aud, role, email, encrypted_password, 
-    email_confirmed_at, recovery_sent_at, last_sign_in_at, 
-    raw_app_meta_data, raw_user_meta_data, is_super_admin, 
-    created_at, updated_at, phone, phone_confirmed_at, 
-    phone_change, phone_change_token, email_change_token_current, 
-    email_change_token_new, email_change, email_change_sent_at, 
-    is_sso_user, deleted_at
-) 
-VALUES (
-    '00000000-0000-0000-0000-000000000000', 
-    gen_random_uuid(), -- توليد معرف فريد تلقائي
-    'authenticated', 
-    'authenticated', 
-    'reception@test.com', -- 👈 إيميل الريسيبشانيست التجريبي
-    extensions.crypt('password123', extensions.gen_salt('bf')), -- 👈 الباسورد الملتزمة بالتشفير password123
-    NOW(), NULL, NULL, 
-    '{"provider": "email", "providers": ["email"]}', 
-    '{"full_name": "Receptionist User", "phone": "0100200300", "role": "RECEPTIONIST"}', -- 👈 الـ Metadata اللي بيقراها الـ Trigger
-    FALSE, NOW(), NOW(), NULL, NULL, '', '', '', '', '', NULL, FALSE, NULL
-);
-</file>
+<file path="supabase/snippets/Untitled query 667.sql">
+-- 1. إضافة عمود الـ service_id كـ مصفوفة وعمود الاسم لجدول الدكاترة
+ALTER TABLE public.doctors 
+ADD COLUMN IF NOT EXISTS service_id UUID[],
+ADD COLUMN IF NOT EXISTS name_ar VARCHAR(255); -- إضافة عمود الاسم باللغة العربية
 
-<file path="supabase/snippets/Trigger.sql">
-CREATE OR REPLACE FUNCTION public.handle_new_user_signup()
-RETURNS TRIGGER AS $$
-DECLARE
-    user_role TEXT;
-BEGIN
-    user_role := COALESCE(NEW.raw_user_meta_data->>'role', 'PATIENT');
+-- 2. تنظيف جدول الدكاترة فقط ومسح أي داتا قديمة فيه
+TRUNCATE TABLE public.doctors CASCADE;
 
-    -- 1. السطر بينزل في الـ profiles لأي نوع حساب (مريض، دكتور، أدمن، ريسيبشن)
-    INSERT INTO public.profiles (id, username, email, role, status)
-    VALUES (
-        NEW.id,
-        COALESCE(NEW.raw_user_meta_data->>'username', SPLIT_PART(NEW.email, '@', 1)),
-        NEW.email,
-        user_role,
-        'ACTIVE'
-    );
-
-    -- 2. التفرع الذكي لحماية الجداول الفرعية
-    IF user_role = 'DOCTOR' THEN
-        INSERT INTO public.doctors (id, specialty, license_number, experience_years)
-        VALUES (NEW.id, 'General', 'PENDING_' || SUBSTRING(NEW.id::text FROM 1 FOR 5), 0);
-        
-    ELSIF user_role = 'PATIENT' THEN -- 👈 التعديل الجوهري هنا
-        INSERT INTO public.patients (id, date_of_birth)
-        VALUES (NEW.id, CURRENT_DATE);
-        
-    -- ملحوظة: لو الحساب ADMIN أو RECEPTIONIST مش هيدخل الـ IFs دي خالص
-    -- وهيكتفي بالنزول في جدول الـ profiles فقط، وده المطلوب بالظبط!
-    END IF;
-
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
-
--- إعادة ربط التريجر للتأكيد
-DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
-CREATE TRIGGER on_auth_user_created
-  AFTER INSERT ON auth.users
-  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user_signup();
+-- 3. إدخال الدكاترة مباشرة مع الأسماء والـ IDs بتاعة الخدمات جوه الـ Array
+INSERT INTO public.doctors (id, name_ar, specialty, license_number, experience_years, bio, service_id) VALUES
+(
+    '11111111-1111-1111-1111-111111111111', 
+    'د. محمد أحمد عثمان', -- الاسم هنا
+    'General Medicine', 
+    'LC-100293', 
+    12, 
+    'استشاري الطب العام والباطنة، خبرة أكثر من 12 عاماً في علاج الأمراض المزمنة ومتابعة الحالات الحرجة.',
+    ARRAY['a4ae5afa-cf82-4173-83de-8c203c7669ac'::UUID] 
+),
+(
+    '22222222-2222-2222-2222-222222222222', 
+    'د. سارة محمود علي', -- الاسم هنا
+    'Dentistry', 
+    'LC-400582', 
+    8, 
+    'أخصائية جراحة وتجميل الأسنان، متخصصة في ابتسامة هوليود وتبييض الأسنان بأحدث تقنيات الليزر.',
+    ARRAY['d17d2d55-07e6-47f8-b315-89c5e7c0a1b7'::UUID] 
+),
+(
+    '33333333-3333-3333-3333-333333333333', 
+    'د. خالد عبد الرحمن', -- الاسم هنا
+    'Pediatrics', 
+    'LC-200911', 
+    15, 
+    'أستاذ طب الأطفال وحديثي الولادة بمستشفيات جامعة الأزهر، خبير في متابعة نمو الأطفال وتغذيتهم الصحية.',
+    ARRAY['d7093f56-3c69-4fd0-a3b8-37277ea5d2a0'::UUID, '73471d69-c42e-49bc-af2e-5f9e532a3c82'::UUID]
+)
+ON CONFLICT (id) DO UPDATE SET
+    name_ar = EXCLUDED.name_ar, -- تحديث الاسم عند التضارب
+    specialty = EXCLUDED.specialty,
+    license_number = EXCLUDED.license_number,
+    experience_years = EXCLUDED.experience_years,
+    bio = EXCLUDED.bio,
+    service_id = EXCLUDED.service_id;
 </file>
 
 <file path="tsconfig.json">
@@ -792,6 +1652,27 @@ CREATE TRIGGER on_auth_user_created
   "bracketSpacing": true,
   "plugins": ["prettier-plugin-tailwindcss"]
 }
+</file>
+
+<file path="next.config.ts">
+import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.js");
+
+const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
+    ],
+  },
+};
+
+
+export default withNextIntl(nextConfig);
 </file>
 
 <file path="replace-colors.js">
@@ -1208,6 +2089,20 @@ export interface DashboardItemVariants {
     hidden?: MotionState;
     show?: MotionState;
 }
+</file>
+
+<file path="src/app/[locale]/(main)/dashboard/r/page.tsx">
+import React from 'react'
+
+function page() {
+    return (
+        <div className='min-h-screen'>
+            receptionist dashboard
+        </div>
+    )
+}
+
+export default page
 </file>
 
 <file path="src/app/[locale]/(main)/faq/_components/faq-accordion-items.tsx">
@@ -1809,7 +2704,7 @@ function AuthBtns() {
             {/* Login Link */}
             <Link
                 href="/login"
-                className="text-[15px] font-medium text-foreground/75 hover:text-primary transition-colors px-3 py-2"
+                className="text-[15px] shrink-0 font-medium text-foreground/75 hover:text-primary transition-colors px-3 py-2"
             >
                 {t('login.title')}
             </Link>
@@ -3097,17 +3992,24 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
 export { Textarea }
 </file>
 
-<file path="src/i18n/navigation.js">
-import { createNavigation } from 'next-intl/navigation';
-import { defineRouting } from 'next-intl/routing';
+<file path="src/i18n/request.js">
+import { getRequestConfig } from 'next-intl/server';
+import { routing } from './navigation';
+import { hasLocale } from 'next-intl';
 
-export const routing = defineRouting({
-    locales: ['en', 'ar'],
-    defaultLocale: 'ar'
+export default getRequestConfig(async ({ requestLocale }) => {
+    // This typically corresponds to the `[locale]` segment
+    const requested = await requestLocale;
+
+   const locale = hasLocale(routing.locales, requested)
+    ? requested
+    : routing.defaultLocale;
+
+    return {
+        locale,
+        messages: (await import(`./messages/${locale}.json`)).default
+    };
 });
-
-export const { Link, redirect, usePathname, useRouter, getPathname } =
-    createNavigation(routing);
 </file>
 
 <file path="src/lib/actions/testimonials/add-testimonial.action.ts">
@@ -3275,6 +4177,67 @@ export const testimonialSchema = (t: Translations) =>
 export type TestimonialFormFields = z.infer<
   ReturnType<typeof testimonialSchema>
 >;
+</file>
+
+<file path="src/lib/schema/users/user.schema.ts">
+import { z } from "zod";
+
+const BaseUserFields = z.object({
+    id: z.string().uuid("Invalid user ID (UUID)"),
+    username: z.string().min(3, "Username must be at least 3 characters long"),
+    email: z.string().email("Invalid email address"),
+    status: z.enum(['PENDING', 'ACTIVE', 'SUSPENDED']),
+    createdAt: z.coerce.date(),
+    imgUrl: z.string().url("Invalid image URL").nullable().optional(),
+});
+
+const DoctorUserSchema = BaseUserFields.extend({
+    role: z.literal('DOCTOR'),
+    doctorProfile: z.object({
+        licenseNumber: z.string().min(1, "Medical license number is required"),
+        specialties: z.array(z.string().min(1, "Specialty ID cannot be empty"))
+            .min(1, "At least one specialty is required"),
+        experienceYears: z.number().int().min(0, "Years of experience cannot be negative"),
+    }),
+});
+
+const PatientUserSchema = BaseUserFields.extend({
+    role: z.literal('PATIENT'),
+    patientProfile: z.object({
+        phone: z.string().min(10, "Phone number must be at least 10 digits long"),
+        dateOfBirth: z.string().date("Invalid date of birth").optional(),
+        bloodType: z.enum(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']).optional(),
+        medicalHistory: z.array(z.string()).optional(),
+    }),
+});
+
+const ResUserSchema = BaseUserFields.extend({
+    role: z.literal('RECEPTIONIST'),
+    receptionistProfile: z.object({
+        phone: z.string().optional(),
+        shift: z.enum(['MORNING', 'EVENING', 'NIGHT']),
+    }),
+});
+
+const AdminUserSchema = BaseUserFields.extend({
+    role: z.literal('ADMIN'),
+    adminProfile: z.object({
+        superAdmin: z.boolean(),
+    }),
+});
+
+export const UserSchema = z.discriminatedUnion('role', [
+    PatientUserSchema,
+    DoctorUserSchema,
+    AdminUserSchema,
+    ResUserSchema,
+]);
+
+export type User = z.infer<typeof UserSchema>;
+export type PatientUser = z.infer<typeof PatientUserSchema>;
+export type DoctorUser = z.infer<typeof DoctorUserSchema>;
+export type ResUser = z.infer<typeof ResUserSchema>;
+export type AdminUser = z.infer<typeof AdminUserSchema>;
 </file>
 
 <file path="src/lib/services/testimonials/index.ts">
@@ -3743,28 +4706,6 @@ s3_secret_key = "env(S3_SECRET_KEY)"
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":80,\"commaStyle\":\"trailing\"}"
 </file>
 
-<file path="supabase/snippets/Untitled query 714.sql">
--- 1. تصفير البيانات القديمة من الجداول عشان ما تعملش تعارض مع الشرط الجديد
-TRUNCATE TABLE public.patients CASCADE;
-TRUNCATE TABLE public.doctors CASCADE;
-TRUNCATE TABLE public.profiles CASCADE;
-
--- 2. حذف الشرط القديم (لو موجود)
-ALTER TABLE public.profiles 
-DROP CONSTRAINT IF EXISTS text_role_check;
-
--- 3. إضافة الشرط الجديد النظيف بالحروف الكبيرة (Uppercase)
-ALTER TABLE public.profiles 
-ADD CONSTRAINT text_role_check 
-CHECK (role IN ('DOCTOR', 'PATIENT', 'ADMIN','RECEPTIONIST'));
-</file>
-
-<file path="supabase/snippets/Untitled query 838.sql">
-ALTER TABLE public.profiles DISABLE ROW LEVEL SECURITY;
-ALTER TABLE public.doctors DISABLE ROW LEVEL SECURITY;
-ALTER TABLE public.patients DISABLE ROW LEVEL SECURITY;
-</file>
-
 <file path="test-ts.ts">
 import en from './src/i18n/messages/en.json'; type T = keyof typeof en; const a: T = 'services';
 </file>
@@ -3799,34 +4740,12 @@ import en from './src/i18n/messages/en.json'; type T = keyof typeof en; const a:
 }
 </file>
 
-<file path="next.config.ts">
-import type { NextConfig } from "next";
-import createNextIntlPlugin from "next-intl/plugin";
-
-const withNextIntl = createNextIntlPlugin("./src/i18n/request.js");
-
-const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-    ],
-  },
-};
-
-
-export default withNextIntl(nextConfig);
-</file>
-
 <file path="public/data/data.types.ts">
 export interface NavigationLink {
   pathname: string;
   labelKey: string;
 }
 
-/** Static / non-translatable doctor data stored in the constant */
 export interface DoctorStatic {
   image: string;
   licenseNumber: string;
@@ -3835,13 +4754,11 @@ export interface DoctorStatic {
   education: EducationStatic[];
 }
 
-/** The static part of an education entry (year + institution stay in English) */
 export interface EducationStatic {
   institution: string;
   year: string;
 }
 
-/** Full doctor shape used in components — assembled from constant + i18n */
 export interface Doctor extends DoctorStatic {
   name: string;
   specialty: string;
@@ -3858,14 +4775,11 @@ export interface DoctorStats {
   branches: number;
 }
 
-// 
-
 export interface SocialLink {
   iconName: string;
   href: string;
   label: string;
 }
-//
 
 export interface ReviewItem {
   id: string;
@@ -3873,6 +4787,12 @@ export interface ReviewItem {
   name: string;
   rating: number;
   message: string;
+}
+
+export interface ServiceType {
+  id: string;
+  icon: string;
+  slug: string;
 }
 </file>
 
@@ -3917,48 +4837,6 @@ export interface User {
     };
     createdAt: string;
     updatedAt: string;
-}
-</file>
-
-<file path="src/app/[locale]/(auth)/register/schema/register.schema.ts">
-import { z } from 'zod'
-
-export const registerSchema = z.object({
-    fullName: z
-        .string()
-        .min(3, 'fullName_error'),
-
-    email: z
-        .string()
-        .email('email_error'),
-
-    phone: z
-        .string()
-        .min(11, 'phone_error'),
-
-    password: z
-        .string()
-        .min(9, 'password_error'),
-
-    confirmPassword: z
-        .string(),
-
-    role: z.enum(['PATIENT', 'DOCTOR', 'ADMIN', 'RECEPTIONIST']),
-})
-    .refine((data) => data.password === data.confirmPassword, {
-        message: 'confirmPassword_error',
-        path: ['confirmPassword'],
-    })
-
-export type registerPayload = z.infer<typeof registerSchema>
-
-export const registerDefaultValues: registerPayload = {
-    fullName: '',
-    email: '',
-    phone: '',
-    password: '',
-    confirmPassword: '',
-    role: 'PATIENT', //-> default
 }
 </file>
 
@@ -4723,6 +5601,7 @@ const ROLE_TABLE_MAP: Record<string, string> = {
 };
 
 function useUser() {
+
     const { data: authUser, isLoading: isAuthLoading } = useQuery({
         queryKey: ['auth-user-session'],
         queryFn: async () => {
@@ -5293,26 +6172,6 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
 export { Input }
 </file>
 
-<file path="src/i18n/request.js">
-import { getRequestConfig } from 'next-intl/server';
-import { routing } from './navigation';
-import { hasLocale } from 'next-intl';
-
-export default getRequestConfig(async ({ requestLocale }) => {
-    // This typically corresponds to the `[locale]` segment
-    const requested = await requestLocale;
-
-   const locale = hasLocale(routing.locales, requested)
-    ? requested
-    : routing.defaultLocale;
-
-    return {
-        locale,
-        messages: (await import(`./messages/${locale}.json`)).default
-    };
-});
-</file>
-
 <file path="src/lib/animations/navbar-animation.ts">
 export const mobileMenuVariants = {
   hidden: {
@@ -5639,89 +6498,46 @@ export default function FormComponent({
 }
 </file>
 
-<file path="src/app/[locale]/(auth)/register/hooks/useRegister.ts">
-'use client'
+<file path="src/app/[locale]/(auth)/register/schema/register.schema.ts">
+import { z } from 'zod'
 
-import { toast } from "sonner"
-import { registerPayload } from "../schema/register.schema"
-import { supabaseBrowser } from "@/lib/api/client"
-import { useMutation } from "@tanstack/react-query"
-import { useTranslations } from "next-intl"
-import { useRouter } from "@/i18n/navigation"
+export const registerSchema = z.object({
+    fullName: z
+        .string()
+        .min(3, 'fullName_error'),
 
-// error translator
-const mapAuthResponseToKey = (statusOrMessage: string, isSuccess = false): string => {
-    if (isSuccess) {
-        return 'success.account_created';
-    }
+    email: z
+        .string()
+        .email('email_error'),
 
-    const msg = statusOrMessage.toLowerCase();
+    phone: z
+        .string()
+        .min(11, 'phone_error'),
 
-    if (msg.includes('user already exists') || msg.includes('already registered')) {
-        return 'errors.email_taken';
-    }
-    if (msg.includes('network') || msg.includes('fetch')) {
-        return 'errors.network_error';
-    }
+    password: z
+        .string()
+        .min(9, 'password_error'),
 
-    return 'errors.generic_register_error';
-};
+    confirmPassword: z
+        .string(),
 
-function useRegister() {
-    const router = useRouter()
-    const t = useTranslations("auth.register")
+    role: z.enum(['PATIENT', 'DOCTOR', 'ADMIN', 'RECEPTIONIST']),
+})
+    .refine((data) => data.password === data.confirmPassword, {
+        message: 'confirmPassword_error',
+        path: ['confirmPassword'],
+    })
 
-    // done
-    const signUpWithPassword = useMutation({
-        mutationFn: async (data: registerPayload) => {
+export type registerPayload = z.infer<typeof registerSchema>
 
-            // auth.users
-            const { data: authData, error: authError } = await supabaseBrowser.auth.signUp({
-                email: data.email,
-                password: data.password,
-                options: {
-                    data: {
-                        full_name: data.fullName,
-                        phone: data.phone,
-                        role: data.role || 'PATIENT',
-                        username: data.fullName || data.email.split('@')[0],
-                    },
-                },
-            });
-
-            if (authError) throw authError;
-
-            return authData;
-        },
-
-        onSuccess: () => {
-            const successKey = mapAuthResponseToKey('', true);
-            toast.success(t(successKey as any));
-            router.push('/login');
-        },
-
-        onError: (error: any) => {
-            // console.error("ERROR:", error)
-            const translationKey = mapAuthResponseToKey(error?.message);
-            toast.error(t(translationKey as any));
-        },
-    });
-
-    const signUpWithProvider = async (providerName: string) => {
-    }
-
-    return {
-        signUpWithProvider,
-        signUpWithPassword: signUpWithPassword.mutate,
-        isLoading: signUpWithPassword.isPending,
-        isError: signUpWithPassword.isError,
-        errorMessage: signUpWithPassword.error
-            ? t(mapAuthResponseToKey(signUpWithPassword.error.message) as any)
-            : null,
-    }
+export const registerDefaultValues: registerPayload = {
+    fullName: '',
+    email: '',
+    phone: '',
+    password: '',
+    confirmPassword: '',
+    role: 'PATIENT', //-> default
 }
-
-export default useRegister
 </file>
 
 <file path="src/app/[locale]/(main)/_components/doctor-profile/_components/doctor-certifications.tsx">
@@ -5802,48 +6618,6 @@ export default function DoctorCertifications({
     </div>
   );
 }
-</file>
-
-<file path="src/app/[locale]/(main)/_components/form/hooks/useWhatsApp.ts">
-import { BookingType } from '../booking.schema';
-
-const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
-
-function useWhatsApp() {
-
-    const sendToWhatsApp = (data: BookingType) => {
-
-        const text = `
-📩 *طلب حجز جديد*
-
-👤 الاسم: ${data.name}
-📧 الإيميل: ${data.email}
-📱 رقم الهاتف: ${data.phone}
-
-🛎️ الخدمة:
-• ${data.service}
-
-📅 التاريخ: ${data.date}
-⏰ الوقت: ${data.time}
-
-📝 ملاحظات:
-${data.note?.trim() ? data.note : "لا يوجد"}
-
-━━━━━━━━━━━━━━
-🚀 تم الإرسال من الموقع
-    `.trim();
-
-        const encodedText = encodeURIComponent(text);
-
-        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedText}`;
-
-        window.open(whatsappUrl, "_blank");
-    };
-
-    return { sendToWhatsApp };
-}
-
-export default useWhatsApp;
 </file>
 
 <file path="src/app/[locale]/(main)/about/_components/doctor-page-hero.tsx">
@@ -6083,70 +6857,13 @@ export default function MainLayout({
 }
 </file>
 
-<file path="src/app/[locale]/(main)/services/_components/services-hero.tsx">
-import { getTranslations } from 'next-intl/server';
-
-export default async function ServicesHero() {
-  const t = await getTranslations('services');
-
-  return (
-    <section
-      // ← fixed
-      className="relative pt-24 bg-gradient-to-br from-[--brand-action]/30 via-[--interactive-primary]/20 to-background overflow-hidden"
-    >
-      {/* Gradient orbs */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div
-          // ← fixed
-          className="absolute top-0 start-0 w-[500px] h-[500px] bg-[--brand-action] rounded-full blur-[160px] opacity-20 -translate-x-1/3 -translate-y-1/3"
-        />
-        <div
-          // ← fixed
-          className="absolute bottom-0 end-0 w-[400px] h-[400px] bg-[--interactive-primary] rounded-full blur-[160px] opacity-10 translate-x-1/3 translate-y-1/3"
-        />
-      </div>
-
-      {/* Grid pattern overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage: 'linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-        }}
-      />
-
-      <div className="container mx-auto px-4 relative z-10 text-center">
-
-        {/* Heading */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-primary mb-6 leading-tight max-w-4xl mx-auto drop-shadow-sm">
-          {t('page-title')}
-        </h1>
-
-        {/* Subtitle */}
-        <p
-          // ← fixed
-          className="text-lg sm:text-xl text-[--text-muted] max-w-2xl mx-auto leading-relaxed"
-        >
-          {t('page-subtitle')}
-        </p>
-
-        {/* Divider */}
-        <div
-          // ← fixed
-          className="mt-12 mx-auto w-20 h-1 rounded-full bg-[--border]"
-        />
-      </div>
-    </section>
-  );
-}
-</file>
-
 <file path="src/app/[locale]/(main)/services/[id]/page.tsx">
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
 import * as LucideIcons from 'lucide-react';
+import { data } from '../../../../../../public/data/data';
 
 type Props = {
   params: Promise<{
@@ -6157,6 +6874,8 @@ type Props = {
 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { services } = data
+
   const { id, locale } = await params;
   const serviceExists = services.some((s) => s.id === id);
   if (!serviceExists) return {};
@@ -6194,6 +6913,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 };
 
 export default async function ServiceDetailsPage({ params }: Props) {
+  const { services } = data
+
   const { id, locale } = await params;
   const service = services.find((s) => s.id === id);
 
@@ -6530,51 +7251,63 @@ export const supabaseBrowser = createBrowserClient(
 );
 </file>
 
+<file path="src/proxy.ts">
+import createMiddleware from 'next-intl/middleware';
+import { routing } from './i18n/navigation';
+import type { NextRequest } from 'next/server';
+
+const intlMiddleware = createMiddleware(routing);
+
+export function proxy(request: NextRequest) {
+  return intlMiddleware(request);
+}
+
+export const config = {
+  matcher: ['/', '/(ar|en)/:path*'],
+};
+</file>
+
 <file path="public/data/data.ts">
 import {
-    Stethoscope,
-    Activity,
-    Bone,
-    Settings,
-    Brain,
-    Zap,
     Phone,
     MapPin,
     Mail,
     Clock
 } from 'lucide-react';
-import { DoctorStatic, DoctorStats, NavigationLink, ReviewItem, SocialLink } from './data.types';
+import { DoctorStatic, DoctorStats, NavigationLink, ReviewItem, ServiceType, SocialLink } from './data.types';
 
-const services = [
+
+
+const services: ServiceType[] = [
     {
-        id: '1',
-        icon: Bone,
-        color: 'blue'
+        id: "dental",
+        icon: "Stethoscope",
+        slug: "dental-clinic"
     },
     {
-        id: '2',
-        icon: Activity,
-        color: 'cyan'
+        id: "derma",
+        icon: "Sparkles",
+        slug: "dermatology"
     },
     {
-        id: '3',
-        icon: Zap,
-        color: 'indigo'
+        id: "pediatric",
+        icon: "Baby",
+        slug: "pediatrics"
     },
     {
-        id: '4',
-        icon: Settings,
-        color: 'sky'
+        id: "ortho",
+        icon: "Activity",
+        slug: "orthopedics"
     },
     {
-        id: '5',
-        icon: Brain,
-        color: 'violet'
+        id: "cardio",
+        icon: "Heart",
+        slug: "cardiology"
     },
     {
-        id: '6',
-        icon: Stethoscope,
-        color: 'blue'
+        id: "ophthal",
+        icon: "Eye",
+        slug: "ophthalmology"
     }
 ];
 
@@ -6710,7 +7443,6 @@ const reviews = [
     }
 ] as ReviewItem[]
 
-/** Only non-translatable / static data lives here */
 const doctor_profile: DoctorStatic = {
     image: '/assets/images/doctor.png',
     licenseNumber: 'KSA-MED-20091234',
@@ -7137,118 +7869,89 @@ export default function VerifyPasswordForm({
 }
 </file>
 
-<file path="src/app/[locale]/(auth)/login/hooks/useLogin.ts">
+<file path="src/app/[locale]/(auth)/register/hooks/useRegister.ts">
 'use client'
+
 import { toast } from "sonner"
-import { LoginPayload } from "../schemas/login.schema"
+import { registerPayload } from "../schema/register.schema"
 import { supabaseBrowser } from "@/lib/api/client"
 import { useMutation } from "@tanstack/react-query"
-import { useRouter } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
+import { useRouter } from "@/i18n/navigation"
 
-const mapLoginResponseToKey = (statusOrMessage: string, isSuccess = false): string => {
+// error translator
+const mapAuthResponseToKey = (statusOrMessage: string, isSuccess = false): string => {
     if (isSuccess) {
-        return 'success.logged_in';
+        return 'success.account_created';
     }
+
     const msg = statusOrMessage.toLowerCase();
 
-    if (msg.includes('invalid login credentials') || msg.includes('invalid email or password')) {
-        return 'errors.invalid_credentials';
-    }
-    if (msg.includes('email_not_confirmed') || msg.includes('confirm your email')) {
-        return 'errors.email_not_confirmed';
+    if (msg.includes('user already exists') || msg.includes('already registered')) {
+        return 'errors.email_taken';
     }
     if (msg.includes('network') || msg.includes('fetch')) {
         return 'errors.network_error';
     }
 
-    return 'errors.generic_login_error';
+    return 'errors.generic_register_error';
 };
 
-function useLogin() {
+function useRegister() {
     const router = useRouter()
-    const t = useTranslations("auth.login")
+    const t = useTranslations("auth.register")
 
-    const signInWithPassword = useMutation({
-        mutationFn: async ({ email, password }: LoginPayload) => {
-            const { data, error } = await supabaseBrowser.auth.signInWithPassword({
-                email,
-                password,
+    // done
+    const signUpWithPassword = useMutation({
+        mutationFn: async (data: registerPayload) => {
+
+            // auth.users
+            const { data: authData, error: authError } = await supabaseBrowser.auth.signUp({
+                email: data.email,
+                password: data.password,
+                options: {
+                    data: {
+                        role: data.role || 'PATIENT',
+                        fullName: data.fullName,
+                        username: data.fullName || data.email.split('@')[0],
+                        phone: data.phone,
+                    },
+                },
             });
 
-            if (error) throw error;
-            return data;
-        },
-        onSuccess: () => {
-            const successKey = mapLoginResponseToKey('', true);
-            toast.success(t(successKey as any));
+            if (authError) throw authError;
 
-            router.push('/');
-            router.refresh();
+            return authData;
         },
+
+        onSuccess: () => {
+            const successKey = mapAuthResponseToKey('', true);
+            toast.success(t(successKey as any));
+            router.push('/login');
+        },
+
         onError: (error: any) => {
-            // console.error("Supabase Login Error:", error);
-            const translationKey = mapLoginResponseToKey(error?.message || '');
+            // console.error("ERROR:", error)
+            const translationKey = mapAuthResponseToKey(error?.message);
             toast.error(t(translationKey as any));
         },
     });
 
-    const signInWithProvider = useMutation({
-        // mutationFn: async () => {
-        //     const { data, error } = await supabaseBrowser.auth.signInWithOAuth({
-        //         provider: 'google',
-        //         options: {
-        //             redirectTo: `${window.location.origin}/auth/callback`,
-        //             queryParams: {
-        //                 access_type: 'offline',
-        //                 prompt: 'select_account',
-        //             },
-        //         },
-        //     });
-
-        //     if (error) throw error;
-        //     return data;
-        // },
-        // onError: (error: any) => {
-        //     console.error("Google Auth Error:", error);
-        //     toast.error(t('errors.generic_login_error' as any));
-        // },
-    })
-
-    const signOut = useMutation({
-        mutationFn: async () => {
-            const { error } = await supabaseBrowser.auth.signOut();
-            if (error) throw error;
-        },
-        onSuccess: () => {
-            toast.success(t('success.logged_out' as any));
-            router.push('/');
-            router.refresh();
-        },
-        onError: (error: any) => {
-            console.error("Logout Error:", error);
-            toast.error(t('errors.generic_logout_error' as any));
-        }
-    });
+    const signUpWithProvider = async (providerName: string) => {
+    }
 
     return {
-        signInWithPassword: signInWithPassword.mutate,
-        signOut: signOut.mutate,
-        signInWithProvider: signInWithProvider.mutate,
-
-        isLoading: signInWithPassword.isPending || signInWithProvider.isPending,
-        isSuccess: signInWithPassword.isSuccess,
-        isError: signInWithPassword.isError,
-
-        errorMessage: signInWithPassword.error
-            ? t(mapLoginResponseToKey(signInWithPassword.error.message) as any)
+        signUpWithProvider,
+        signUpWithPassword: signUpWithPassword.mutate,
+        isLoading: signUpWithPassword.isPending,
+        isError: signUpWithPassword.isError,
+        errorMessage: signUpWithPassword.error
+            ? t(mapAuthResponseToKey(signUpWithPassword.error.message) as any)
             : null,
-
-        isLoggingOut: signInWithPassword.isPending,
     }
 }
 
-export default useLogin
+export default useRegister
 </file>
 
 <file path="src/app/[locale]/(main)/_components/doctor-profile/_components/doctor-bio.tsx">
@@ -7425,41 +8128,6 @@ export default function DoctorStatsGrid({ stats, casesLabel, surgeriesLabel, bra
     </div>
   );
 }
-</file>
-
-<file path="src/app/[locale]/(main)/_components/form/booking.schema.ts">
-import { z } from 'zod'
-
-export const bookingSchema = z.object({
-    name: z
-        .string()
-        .min(3, 'errors.name_error'),
-
-    email: z
-        .string()
-        .email('errors.email_error'),
-
-    phone: z.string().regex(
-        /^01[0125][0-9]{8}$/,
-        'errors.phone_error',
-    ),
-
-    service: z
-        .string()
-        .min(1, 'errors.service_error'),
-
-    date: z
-        .string()
-        .min(1, 'errors.date_error'),
-
-    time: z
-        .string()
-        .min(1, 'errors.time_error'),
-
-    note: z.string().optional(),
-})
-
-export type BookingType = z.infer<typeof bookingSchema>
 </file>
 
 <file path="src/app/[locale]/(main)/_components/hero/_components/hero-title.tsx">
@@ -7749,6 +8417,64 @@ export default async function DoctorProfilePage(
 }
 </file>
 
+<file path="src/app/[locale]/(main)/services/_components/services-hero.tsx">
+import { getTranslations } from 'next-intl/server';
+
+export default async function ServicesHero() {
+  const t = await getTranslations('services');
+
+  return (
+    <section
+      // ← fixed
+      className="relative pt-24 bg-gradient-to-br from-[--brand-action]/30 via-[--interactive-primary]/20 to-background overflow-hidden"
+    >
+      {/* Gradient orbs */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div
+          // ← fixed
+          className="absolute top-0 start-0 w-[500px] h-[500px] bg-[--brand-action] rounded-full blur-[160px] opacity-20 -translate-x-1/3 -translate-y-1/3"
+        />
+        <div
+          // ← fixed
+          className="absolute bottom-0 end-0 w-[400px] h-[400px] bg-[--interactive-primary] rounded-full blur-[160px] opacity-10 translate-x-1/3 translate-y-1/3"
+        />
+      </div>
+
+      {/* Grid pattern overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage: 'linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+        }}
+      />
+
+      <div className="container mx-auto px-4 relative z-10 text-center">
+
+        {/* Heading */}
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-primary mb-6 leading-tight max-w-4xl mx-auto drop-shadow-sm">
+          {t('page-title')}
+        </h1>
+
+        {/* Subtitle */}
+        <p
+          // ← fixed
+          className="text-lg sm:text-xl text-[--text-muted] max-w-2xl mx-auto leading-relaxed"
+        >
+          {t('page-subtitle')}
+        </p>
+
+        {/* Divider */}
+        <div
+          // ← fixed
+          className="mt-12 mx-auto w-20 h-1 rounded-full bg-[--border]"
+        />
+      </div>
+    </section>
+  );
+}
+</file>
+
 <file path="src/app/[locale]/(main)/services/page.tsx">
 import ServicesHero from './_components/services-hero';
 import ServicesGrid from './_components/services-grid';
@@ -7840,9 +8566,9 @@ export function DesktopMenu() {
             <Link
               href={link.pathname}
               className={cn(
-                'text-[15px] font-medium transition-all duration-200 relative',
-                isActive 
-                  ? 'text-primary font-semibold' 
+                'text-[15px] font-medium shrink-0 transition-all duration-200 relative',
+                isActive
+                  ? 'text-primary font-semibold'
                   : 'text-foreground/70 hover:text-primary'
               )}
             >
@@ -7855,126 +8581,6 @@ export function DesktopMenu() {
         );
       })}
     </ul>
-  );
-}
-</file>
-
-<file path="src/components/shared/cards/service-card.tsx">
-'use client';
-
-import React, { useRef } from 'react';
-import * as LucideIcons from 'lucide-react';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Link } from '@/i18n/navigation';
-
-interface ServiceCardProps {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  index?: number;
-  features?: string[];
-  onClick?: () => void;
-  href?: string;
-}
-
-export function ServiceCard({ title, description, icon, index, features, onClick, href }: ServiceCardProps) {
-  const Icon = (LucideIcons[icon as keyof typeof LucideIcons] || LucideIcons.Stethoscope) as React.ComponentType<any>;
-  const rootRef = useRef<HTMLDivElement>(null);
-  const spotRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!rootRef.current || !spotRef.current) return;
-    const rect = rootRef.current.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    spotRef.current.style.background = `radial-gradient(
-      circle at ${x}% ${y}%,
-      rgba(11, 99, 229, 0.08) 0%,
-      transparent 65%
-    )`;
-  };
-
-  const CardContent = (
-    <div
-      ref={rootRef}
-      onMouseMove={handleMouseMove}
-      onClick={onClick}
-      className="group relative rounded-3xl p-8 transition-all duration-300 overflow-hidden flex flex-col h-full bg-card hover:bg-secondary/40 border border-border/50 hover:border-primary/20 dark:bg-card/40 dark:hover:bg-secondary/10 hover:-translate-y-1.5 shadow-xs hover:shadow-md backdrop-blur-md"
-    >
-      {/* Spotlight */}
-      <div
-        ref={spotRef}
-        className="pointer-events-none absolute -inset-10 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
-
-      {/* Top primary line that expands on hover */}
-      <div className="absolute top-0 inset-s-0 inset-e-0 h-0.75 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-
-      {/* Numbering (Optional) */}
-      {index !== undefined && (
-        <span className="absolute top-8 inset-e-8 text-5xl font-black text-border/40 transition-colors duration-300 pointer-events-none select-none z-0">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-      )}
-
-      {/* Icon Area */}
-      <div className="relative z-10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 bg-secondary text-primary dark:bg-secondary/20 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 group-hover:scale-105 group-hover:shadow-md">
-        <Icon size={26} className="transition-colors duration-300" />
-      </div>
-
-      {/* Content */}
-      <h3 className="relative z-10 text-[20px] font-bold text-foreground mb-3 group-hover:text-primary transition-colors duration-300">
-        {title}
-      </h3>
-
-      <p className="relative z-10 text-[15px] leading-relaxed text-muted-foreground mb-4 grow">
-        {description}
-      </p>
-
-      {/* Optional Features List */}
-      {features && features.length > 0 && (
-        <ul className="relative z-10 space-y-2.5 pt-4 mt-auto border-t border-border/40">
-          {features.map((feature, i) => (
-            <li key={i} className="flex items-center text-[13px] text-muted-foreground">
-              <div className="w-1.5 h-1.5 rounded-full me-2 shrink-0 bg-primary/80" />
-              {feature}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-
-  if (href) {
-    return (
-      <Link href={href} className="block h-full">
-        {CardContent}
-      </Link>
-    );
-  }
-
-  return CardContent;
-}
-
-export function ServiceCardSkeleton() {
-  return (
-    <div className="relative rounded-3xl p-8 border border-border/60 flex flex-col h-full overflow-hidden bg-card/60">
-      {/* Icon Skeleton */}
-      <Skeleton className="w-14 h-14 rounded-2xl mb-6 bg-muted/60" />
-
-      {/* Title Skeleton */}
-      <Skeleton className="h-6 w-3/4 mb-3 bg-muted/60" />
-
-      {/* Description Skeletons */}
-      <Skeleton className="h-4 w-full mb-2 bg-muted/60" />
-      <Skeleton className="h-4 w-5/6 mb-6 bg-muted/60" />
-
-      <div className="mt-auto pt-4 border-t border-border/40 space-y-2">
-        <Skeleton className="h-3.5 w-1/2 bg-muted/60" />
-        <Skeleton className="h-3.5 w-2/3 bg-muted/60" />
-      </div>
-    </div>
   );
 }
 </file>
@@ -8018,18 +8624,6 @@ export default function SectionHeader({
         className
       )}
     >
-      {/* {badge && (
-        <span
-          className={cn(
-            'inline-block text-xs font-bold uppercase tracking-widest rounded-full mb-5 px-4 py-1.5',
-            badgeText,
-            badgeBg
-          )}
-        >
-          {badge}
-        </span>
-      )} */}
-
       <Tag
         className={cn(
           'text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary',
@@ -8090,22 +8684,6 @@ export const SERVICES = [
 ];
 </file>
 
-<file path="src/proxy.ts">
-import createMiddleware from 'next-intl/middleware';
-import { routing } from './i18n/navigation';
-import type { NextRequest } from 'next/server';
-
-const intlMiddleware = createMiddleware(routing);
-
-export function proxy(request: NextRequest) {
-  return intlMiddleware(request);
-}
-
-export const config = {
-  matcher: ['/', '/(ar|en)/:path*'],
-};
-</file>
-
 <file path="src/app/[locale]/(auth)/forgot-password/_components/forgot-password-layout.tsx">
 'use client';
 
@@ -8138,6 +8716,131 @@ export default function ForgotPasswordLayout() {
 
   return <>{steps[step].form}</>;
 }
+</file>
+
+<file path="src/app/[locale]/(auth)/login/hooks/useLogin.ts">
+'use client'
+import { toast } from "sonner"
+import { LoginPayload } from "../schemas/login.schema"
+import { supabaseBrowser } from "@/lib/api/client"
+import { useMutation } from "@tanstack/react-query"
+import { useRouter } from "@/i18n/navigation"
+import { useTranslations } from "next-intl"
+
+const mapLoginResponseToKey = (statusOrMessage: string, isSuccess = false): string => {
+    console.error(statusOrMessage)
+    if (isSuccess) {
+        return 'success.logged_in';
+    }
+    const msg = statusOrMessage.toLowerCase();
+
+    if (msg.includes('invalid login credentials') || msg.includes('invalid email or password')) {
+        return 'errors.invalid_credentials';
+    }
+    if (msg.includes('email_not_confirmed') || msg.includes('confirm your email')) {
+        return 'errors.email_not_confirmed';
+    }
+    if (msg.includes('network') || msg.includes('fetch')) {
+        return 'errors.network_error';
+    }
+
+    return 'errors.generic_login_error';
+};
+
+function useLogin() {
+    const router = useRouter()
+    const t = useTranslations("auth.login")
+
+    const signInWithPassword = useMutation({
+        mutationFn: async ({ email, password }: LoginPayload) => {
+            const { data, error } = await supabaseBrowser.auth.signInWithPassword({
+                email,
+                password,
+            });
+
+            if (error) throw error;
+            return data;
+        },
+        onSuccess: async (authData) => {
+            try {
+                if (!authData?.user) throw new Error('No user found');
+
+                const { data: profile, error: profileError } = await supabaseBrowser
+                    .from('profiles')
+                    .select('role')
+                    .eq('id', authData.user.id)
+                    .single();
+
+                if (profileError || !profile) {
+                    throw profileError || new Error('Profile not found');
+                }
+
+                const successKey = mapLoginResponseToKey('', true);
+                toast.success(t(successKey as any));
+
+                if (profile.role === 'DOCTOR') {
+                    router.push('/dashboard/d');
+                } else if (profile.role === 'PATIENT') {
+                    router.push('/dashboard/p');
+                } else if (profile.role === 'RECEPTIONIST') {
+                    router.push('/dashboard/r');
+                } else if (profile.role === 'ADMIN') {
+                    router.push('/dashboard/a');
+                } else {
+                    router.push('/');
+                }
+
+                router.refresh();
+            } catch (innerError: any) {
+                const translationKey = mapLoginResponseToKey(innerError?.message || '');
+                toast.error(t(translationKey as any));
+            }
+        },
+        onError: (error: any) => {
+            const translationKey = mapLoginResponseToKey(error?.message || '');
+            toast.error(t(translationKey as any));
+        },
+    });
+
+    const signInWithProvider = useMutation({
+        // كود الـ Provider كما هو
+    })
+
+    const signOut = useMutation({
+        mutationFn: async () => {
+            const { error } = await supabaseBrowser.auth.signOut();
+            if (error) throw error;
+        },
+        onSuccess: () => {
+            toast.success(t('success.logged_out' as any));
+            router.push('/');
+            router.refresh();
+        },
+        onError: (error: any) => {
+            console.error("Logout Error:", error);
+            toast.error(t('errors.generic_logout_error' as any));
+        }
+    });
+
+
+    return {
+        signInWithPassword: signInWithPassword.mutate,
+        signOut: signOut.mutate,
+        signInWithProvider: signInWithProvider.mutate,
+
+        isLoading: signInWithPassword.isPending || signInWithProvider.isPending,
+        isSuccess: signInWithPassword.isSuccess,
+        isError: signInWithPassword.isError,
+
+        errorMessage: signInWithPassword.error
+            ? t(mapLoginResponseToKey(signInWithPassword.error.message) as any)
+            : null,
+
+        isLoggingOut: signInWithPassword.isPending,
+    }
+}
+
+export default useLogin;
 </file>
 
 <file path="src/app/[locale]/(auth)/register/page.tsx">
@@ -8607,6 +9310,126 @@ export default async function HomeServices() {
 }
 </file>
 
+<file path="src/components/shared/cards/service-card.tsx">
+'use client';
+
+import React, { useRef } from 'react';
+import * as LucideIcons from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Link } from '@/i18n/navigation';
+
+interface ServiceCardProps {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  index?: number;
+  features?: string[];
+  onClick?: () => void;
+  href?: string;
+}
+
+export function ServiceCard({ title, description, icon, index, features, onClick, href }: ServiceCardProps) {
+  const Icon = (LucideIcons[icon as keyof typeof LucideIcons] || LucideIcons.Stethoscope) as React.ComponentType<any>;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const spotRef = useRef<HTMLDivElement>(null);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!rootRef.current || !spotRef.current) return;
+    const rect = rootRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    spotRef.current.style.background = `radial-gradient(
+      circle at ${x}% ${y}%,
+      rgba(11, 99, 229, 0.08) 0%,
+      transparent 65%
+    )`;
+  };
+
+  const CardContent = (
+    <div
+      ref={rootRef}
+      onMouseMove={handleMouseMove}
+      onClick={onClick}
+      className="group relative rounded-3xl p-8 transition-all duration-300 overflow-hidden flex flex-col h-full bg-card hover:bg-secondary/40 border border-border/50 hover:border-primary/20 dark:bg-card/40 dark:hover:bg-secondary/10 hover:-translate-y-1.5 shadow-xs hover:shadow-md backdrop-blur-md"
+    >
+      {/* Spotlight */}
+      <div
+        ref={spotRef}
+        className="pointer-events-none absolute -inset-10 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
+
+      {/* Top primary line that expands on hover */}
+      <div className="absolute top-0 inset-s-0 inset-e-0 h-0.75 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+
+      {/* Numbering (Optional) */}
+      {index !== undefined && (
+        <span className="absolute top-8 inset-e-8 text-5xl font-black text-border/40 transition-colors duration-300 pointer-events-none select-none z-0">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      )}
+
+      {/* Icon Area */}
+      <div className="relative z-10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 bg-secondary text-primary dark:bg-secondary/20 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 group-hover:scale-105 group-hover:shadow-md">
+        <Icon size={26} className="transition-colors duration-300" />
+      </div>
+
+      {/* Content */}
+      <h3 className="relative z-10 text-[20px] font-bold text-foreground mb-3 group-hover:text-primary transition-colors duration-300">
+        {title}
+      </h3>
+
+      <p className="relative z-10 text-[15px] leading-relaxed text-muted-foreground mb-4 grow">
+        {description}
+      </p>
+
+      {/* Optional Features List */}
+      {features && features.length > 0 && (
+        <ul className="relative z-10 space-y-2.5 pt-4 mt-auto border-t border-border/40">
+          {features.map((feature, i) => (
+            <li key={i} className="flex items-center text-[13px] text-muted-foreground">
+              <div className="w-1.5 h-1.5 rounded-full me-2 shrink-0 bg-primary/80" />
+              {feature}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+
+  if (href) {
+    return (
+      <Link href={href} className="block h-full">
+        {CardContent}
+      </Link>
+    );
+  }
+
+  return CardContent;
+}
+
+export function ServiceCardSkeleton() {
+  return (
+    <div className="relative rounded-3xl p-8 border border-border/60 flex flex-col h-full overflow-hidden bg-card/60">
+      {/* Icon Skeleton */}
+      <Skeleton className="w-14 h-14 rounded-2xl mb-6 bg-muted/60" />
+
+      {/* Title Skeleton */}
+      <Skeleton className="h-6 w-3/4 mb-3 bg-muted/60" />
+
+      {/* Description Skeletons */}
+      <Skeleton className="h-4 w-full mb-2 bg-muted/60" />
+      <Skeleton className="h-4 w-5/6 mb-6 bg-muted/60" />
+
+      <div className="mt-auto pt-4 border-t border-border/40 space-y-2">
+        <Skeleton className="h-3.5 w-1/2 bg-muted/60" />
+        <Skeleton className="h-3.5 w-2/3 bg-muted/60" />
+      </div>
+    </div>
+  );
+}
+</file>
+
 <file path="src/app/[locale]/(main)/_components/doctor-profile/DoctorProfile.tsx">
 "use client"
 import { Button } from '@/components/ui/button';
@@ -8896,56 +9719,6 @@ export default async function Testimonials() {
 
     </Section>
 
-  );
-}
-</file>
-
-<file path="src/app/[locale]/(main)/services/_components/services-grid.tsx">
-import { getTranslations } from 'next-intl/server';
-import { ServiceCard } from '@/components/shared/cards/service-card';
-import { data } from '../../../../../../public/data/data';
-
-export default async function ServicesGrid() {
-  const t = await getTranslations('services');
-  const tItems = await getTranslations('services.items');
-  const { services } = data;
-
-  const servicesData = await Promise.all(
-    services.map(async (service, index) => ({
-      ...service,
-      title: tItems(`${service.id}.title` as any),
-      description: tItems(`${service.id}.description` as any),
-      index,
-      features: [t('feature-1'), t('feature-2')]
-    }))
-  );
-
-  return (
-    <section className="relative pt-15 pb-24 bg-slate-50/50 dark:bg-slate-950/20 overflow-hidden">
-      {/* Decorative background blobs */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-10 inset-s-0 w-96 h-96 bg-primary/5 rounded-full blur-[120px] opacity-40" />
-        <div className="absolute bottom-10 inset-e-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[120px] opacity-40" />
-      </div>
-
-      <div className="container mx-auto px-4 relative z-10">
-
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {servicesData.map((service) => (
-            <ServiceCard
-              key={service.id}
-              id={service.id}
-              title={service.title}
-              description={service.description}
-              icon={service.icon.name || 'Stethoscope'}
-              index={service.index}
-              features={service.features}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 </file>
@@ -9252,8 +10025,8 @@ export default async function RootLayout({ children }: Props) {
     <NextIntlClientProvider>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
         <ReactQueryProvider>
-        <Toaster />
-        <UserEmailProvider>{children}</UserEmailProvider>
+          <Toaster />
+          <UserEmailProvider>{children}</UserEmailProvider>
         </ReactQueryProvider>
       </ThemeProvider>
     </NextIntlClientProvider>
@@ -9624,7 +10397,6 @@ import type { Metadata } from 'next';
 import Hero from './_components/hero/Hero';
 import { Testimonials } from './_components/testimonials';
 import { DoctorProfile } from './_components/doctor-profile';
-import Booking from './_components/form/Booking';
 import HomeFAQ from './_components/testimonials/home-faq';
 import HomeServices from './services/home-services';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
@@ -9687,16 +10459,61 @@ export default function Home() {
         <Testimonials />
       </ScrollReveal>
 
-      <div className='grid lg:grid-cols-2 grid-cols-1 px-4 max-w-7xl'>
-        <ScrollReveal delay={0.1}>
-          <HomeFAQ />
-        </ScrollReveal>
-        <ScrollReveal delay={0.1}>
-          <Booking />
-        </ScrollReveal>
-      </div>
+      <ScrollReveal delay={0.1}>
+        <HomeFAQ />
+      </ScrollReveal>
 
     </main>
+  );
+}
+</file>
+
+<file path="src/app/[locale]/(main)/services/_components/services-grid.tsx">
+import { getTranslations } from 'next-intl/server';
+import { ServiceCard } from '@/components/shared/cards/service-card';
+import { data } from '../../../../../../public/data/data';
+
+export default async function ServicesGrid() {
+  const t = await getTranslations('services');
+  const tItems = await getTranslations('services.items');
+  const { services } = data;
+
+  const servicesData = await Promise.all(
+    services.map(async (service, index) => ({
+      ...service,
+      title: tItems(`${service.id}.title` as any),
+      description: tItems(`${service.id}.description` as any),
+      index,
+      features: [t('feature-1'), t('feature-2')]
+    }))
+  );
+
+  return (
+    <section className="relative pt-15 pb-24 bg-slate-50/50 dark:bg-slate-950/20 overflow-hidden">
+      {/* Decorative background blobs */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-10 inset-s-0 w-96 h-96 bg-primary/5 rounded-full blur-[120px] opacity-40" />
+        <div className="absolute bottom-10 inset-e-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[120px] opacity-40" />
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
+
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {servicesData.map((service) => (
+            <ServiceCard
+              key={service.id}
+              id={service.id}
+              title={service.title}
+              description={service.description}
+              icon={service.icon.name || 'Stethoscope'}
+              index={service.index}
+              features={service.features}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 </file>
@@ -9871,330 +10688,6 @@ export function MobileMenu() {
 }
 </file>
 
-<file path="src/app/[locale]/(main)/_components/form/Booking.tsx">
-'use client'
-
-import Section from '@/components/shared/section'
-import {
-    Form,
-    FormControl,
-    FormField,
-    FormItem,
-    FormLabel,
-} from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
-import { bookingSchema, BookingType } from './booking.schema'
-import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/button'
-import { Textarea } from '@/components/ui/textarea'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import useWhatsApp from './hooks/useWhatsApp'
-import { Loader2, CalendarDays, Clock, User, Mail, Phone, StickyNote, Stethoscope, CheckCircle2 } from 'lucide-react'
-import SectionHeader from '@/components/shared/section-header'
-import { data } from '../../../../../../public/data/data'
-
-function Booking() {
-    const t = useTranslations('booking')
-    const sTranslation = useTranslations('services.items')
-
-    const { sendToWhatsApp } = useWhatsApp()
-    const { services } = data
-    const form = useForm<BookingType>({
-        resolver: zodResolver(bookingSchema),
-        defaultValues: {
-            name: '',
-            email: '',
-            phone: '',
-            service: '',
-            date: '',
-            time: '',
-            note: '',
-        },
-    })
-
-    const onSubmit = async (data: BookingType) => {
-        console.log(data)
-        sendToWhatsApp(data)
-    }
-
-    return (
-        <Section id='booking' className="relative overflow-hidden">
-            <div className="relative z-10 max-w-4xl mx-auto flex items-start flex-col w-full">
-
-                {/* Section Header */}
-                <SectionHeader
-                    badge={t('title')}
-                    title={t('title')}
-                    theme="light"
-                    className="mb-8 w-full flex items-start"
-                />
-
-                {/* Form Card */}
-                <div className="bg-card/80 backdrop-blur-md border border-border/60 rounded-3xl shadow-2xl shadow-accent/5 p-6 sm:p-8 lg:p-10 w-full">
-                    <Form {...form}>
-                        <form
-                            onSubmit={form.handleSubmit(onSubmit)}
-                            className="space-y-8"
-                        >
-                            {/* ── Personal Info ───────────────────────────────── */}
-                            <div >
-                                <h3 className="flex items-center gap-2 text-base font-semibold text-foreground mb-5 pb-3 border-b border-border">
-                                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-foreground">
-                                        <User size={15} />
-                                    </span>
-                                    {t('details.name')}
-                                </h3>
-                                <div className="grid md:grid-cols-2 gap-5 w-full h-full">
-                                    {/* Name */}
-                                    <FormField
-                                        control={form.control}
-                                        name="name"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                                <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                                                    <User size={13} className="text-foreground" />
-                                                    {t('details.name')}
-                                                </FormLabel>
-                                                <FormControl>
-                                                    <Input
-                                                        placeholder={t('placeholders.name_placeholder')}
-                                                        autoComplete="name"
-                                                        className="h-11 bg-background border-border/70 focus-visible:ring-accent/30 focus-visible:border-accent transition-all"
-                                                        {...field}
-                                                    />
-                                                </FormControl>
-                                                {form.formState.errors.name && (
-                                                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
-                                                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
-                                                        {t(form.formState.errors.name.message as any)}
-                                                    </p>
-                                                )}
-                                            </FormItem>
-                                        )}
-                                    />
-
-                                    {/* Phone */}
-                                    <FormField
-                                        control={form.control}
-                                        name="phone"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                                <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                                                    <Phone size={13} className="text-foreground" />
-                                                    {t('details.phone')}
-                                                </FormLabel>
-                                                <FormControl>
-                                                    <Input
-                                                        placeholder="+20 100 000 0000"
-                                                        autoComplete="tel"
-                                                        className="h-11 bg-background border-border/70 focus-visible:ring-accent/30 focus-visible:border-accent transition-all"
-                                                        {...field}
-                                                    />
-                                                </FormControl>
-                                                {form.formState.errors.phone && (
-                                                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
-                                                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
-                                                        {t(form.formState.errors.phone.message as any)}
-                                                    </p>
-                                                )}
-                                            </FormItem>
-                                        )}
-                                    />
-
-                                    {/* Email */}
-                                    <FormField
-                                        control={form.control}
-                                        name="email"
-                                        render={({ field }) => (
-                                            <FormItem className='col-span-2'>
-                                                <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                                                    <Mail size={13} className="text-primary" />
-                                                    {t('details.email')}
-                                                </FormLabel>
-                                                <FormControl>
-                                                    <Input
-                                                        placeholder={t('placeholders.email_placeholder')}
-                                                        autoComplete="email"
-                                                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
-                                                        {...field}
-                                                    />
-                                                </FormControl>
-                                                {form.formState.errors.email && (
-                                                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
-                                                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
-                                                        {t(form.formState.errors.email.message as any)}
-                                                    </p>
-                                                )}
-                                            </FormItem>
-                                        )}
-                                    />
-
-                                    {/* Date */}
-                                    <FormField
-                                        control={form.control}
-                                        name="date"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                                <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                                                    <CalendarDays size={13} className="text-foreground" />
-                                                    {t('details.date')}
-                                                </FormLabel>
-                                                <FormControl>
-                                                    <Input
-                                                        type="date"
-                                                        className="h-11 bg-background border-border/70 focus-visible:ring-accent/30 focus-visible:border-accent transition-all"
-                                                        {...field}
-                                                    />
-                                                </FormControl>
-                                                {form.formState.errors.date && (
-                                                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
-                                                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
-                                                        {t(form.formState.errors.date.message as any)}
-                                                    </p>
-                                                )}
-                                            </FormItem>
-                                        )}
-                                    />
-
-                                    {/* Time */}
-                                    <FormField
-                                        control={form.control}
-                                        name="time"
-                                        render={({ field }) => (
-                                            <FormItem>
-                                                <FormLabel className="text-muted-foreground font-medium flex items-center gap-1.5">
-                                                    <Clock size={13} className="text-foreground" />
-                                                    {t('details.Time')}
-                                                </FormLabel>
-                                                <FormControl>
-                                                    <Input
-                                                        type="time"
-                                                        className="h-11 bg-background border-border/70 focus-visible:ring-primary/30 focus-visible:border-primary transition-all"
-                                                        {...field}
-                                                    />
-                                                </FormControl>
-                                                {form.formState.errors.time && (
-                                                    <p className="text-xs text-destructive mt-1 flex items-center gap-1">
-                                                        <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
-                                                        {t(form.formState.errors.time.message as any)}
-                                                    </p>
-                                                )}
-                                            </FormItem>
-                                        )}
-                                    />
-                                </div>
-                            </div>
-
-                            {/* ── Services ────────────────────────────────────── */}
-                            <div>
-                                <h3 className="flex items-center gap-2 text-base font-semibold text-foreground mb-5 pb-3 border-b border-border">
-                                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-foreground">
-                                        <Stethoscope size={15} />
-                                    </span>
-                                    {t('details.service')}
-                                </h3>
-                                <FormField
-                                    control={form.control}
-                                    name="service"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <div className="grid sm:grid-cols-2 gap-3">
-                                                {services.map((s) => (
-                                                    <FormField
-                                                        key={s.id}
-                                                        control={form.control}
-                                                        name="service"
-                                                        render={({ field }) => {
-                                                            const isChecked = field.value?.includes(s.id)
-                                                            return (
-                                                                <FormItem
-                                                                    className={`flex items-center gap-3 border rounded-xl p-4 leading-none cursor-pointer transition-all duration-200 ${isChecked
-                                                                        ? 'border-primary/60 bg-primary/5 shadow-sm shadow-primary/10'
-                                                                        : 'border-border/60 hover:border-primary/30 hover:bg-muted/40'
-                                                                        }`}
-                                                                >
-
-                                                                    <FormLabel className="font-medium cursor-pointer leading-none flex-1 flex items-center gap-2">
-                                                                        {isChecked && <CheckCircle2 size={14} className="text-primary shrink-0" />}
-                                                                        {sTranslation(`${s.id}.title`)}
-                                                                    </FormLabel>
-                                                                </FormItem>
-                                                            )
-                                                        }}
-                                                    />
-                                                ))}
-                                            </div>
-
-                                            {form.formState.errors.service && (
-                                                <p className="text-xs text-destructive mt-2 flex items-center gap-1">
-                                                    <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
-                                                    {t(form.formState.errors.service.message as any)}
-                                                </p>
-                                            )}
-                                        </FormItem>
-                                    )}
-                                />
-                            </div>
-
-                            {/* ── Notes ──────────────────────────────────────── */}
-                            <div>
-                                <h3 className="flex items-center gap-2 text-base font-semibold text-foreground mb-5 pb-3 border-b border-border">
-                                    <span className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-foreground">
-                                        <StickyNote size={15} />
-                                    </span>
-                                    {t('details.note')}
-                                </h3>
-                                <FormField
-                                    control={form.control}
-                                    name="note"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormControl>
-                                                <Textarea
-                                                    placeholder={t('details.note')}
-                                                    className="min-h-[130px] bg-background border-border/70 focus-visible:ring-accent/30 focus-visible:border-accent transition-all resize-none"
-                                                    {...field}
-                                                />
-                                            </FormControl>
-                                            {form.formState.errors.note && (
-                                                <p className="text-xs text-destructive mt-1 flex items-center gap-1">
-                                                    <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
-                                                    {t(form.formState.errors.note.message as any)}
-                                                </p>
-                                            )}
-                                        </FormItem>
-                                    )}
-                                />
-                            </div>
-
-                            {/* ── Submit ─────────────────────────────────────── */}
-                            <Button
-                                type="submit"
-                                disabled={form.formState.isSubmitting}
-                                className="w-full h-13 text-base font-bold rounded-2xl bg-gradient-to-r from-accent to-secondary text-accent-foreground hover:opacity-90 shadow-lg shadow-accent/25 transition-all duration-300 hover:scale-[1.01] animate-cta-pulse"
-                            >
-                                {form.formState.isSubmitting ? (
-                                    <span className="flex items-center gap-2">
-                                        {t('loading')}
-                                        <Loader2 size={18} className="animate-spin" />
-                                    </span>
-                                ) : (
-                                    t('confirm')
-                                )}
-                            </Button>
-                        </form>
-                    </Form>
-                </div>
-            </div>
-        </Section>
-    )
-}
-
-export default Booking
-</file>
-
 <file path="src/components/layout/navbar/navbar.tsx">
 'use client'
 import { DesktopMenu } from './_components/desktop-menu';
@@ -10211,7 +10704,6 @@ import Avatar from './_components/navbar-avatar';
 export default function Navbar() {
   const t = useTranslations("auth")
   const { user } = useUser()
-  console.log(user)
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/80 backdrop-blur-md transition-all duration-300">
@@ -10464,7 +10956,8 @@ export default async function RootLayout({ children, params }: LayoutProps) {
       "profile": {
         "PATIENT": "مريض",
         "ADMIN": "مدير النظام",
-        "DOCTOR": "طبيب"
+        "DOCTOR": "طبيب",
+        "RECEPTIONIST": "موظف استقبال"
       }
     },
     "login": {
@@ -10890,7 +11383,8 @@ export default async function RootLayout({ children, params }: LayoutProps) {
       "profile": {
         "PATIENT": "Patient",
         "ADMIN": "Admin",
-        "DOCTOR": "Doctor"
+        "DOCTOR": "Doctor",
+        "RECEPTIONIST": "Receptionist"
       }
     },
     "login": {

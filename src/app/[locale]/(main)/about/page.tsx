@@ -65,7 +65,7 @@ export default async function AboutCenterPage() {
   if (doctors.length === 1) {
     return (
       <main className="min-h-screen bg-gradient-to-br from-background via-background/90 to-background/80 pt-24 pb-16">
-        <div className="container mx-auto px-4 xl:px-20 text-center mb-8 lg:mb-12">
+        <div className="container mx-auto px-4 xl:px-20 text-start lg:text-center mb-8 lg:mb-12">
           <h1 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">{t('single-doctor-title')}</h1>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">{t('single-doctor-subtitle')}</p>
         </div>
@@ -93,7 +93,7 @@ export default async function AboutCenterPage() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-background via-background/90 to-background/80">
       {/* Hero Section */}
-      <div className="relative overflow-hidden py-16 sm:py-20 border-b border-white/10">
+      <div className="relative overflow-hidden py-16 sm:py-20 border-b border-border">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-[-20%] start-[-10%] w-[50%] h-[50%] rounded-full bg-primary/10 blur-[120px]" />
         </div>
@@ -111,12 +111,12 @@ export default async function AboutCenterPage() {
 
       {/* Center Intro & Vision */}
       <section className="py-16 lg:py-24 relative z-10">
-        <div className="container mx-auto px-4 xl:px-20 text-center max-w-4xl space-y-6">
+        <div className="container mx-auto px-4 xl:px-20 text-start lg:text-center max-w-4xl space-y-6">
           <ScrollReveal delay={0.1}>
-            <h2 className="text-3xl lg:text-4xl font-bold text-white">
+            <h2 className="text-3xl lg:text-4xl font-bold text-foreground">
               {t('intro-title')}
             </h2>
-            <p className="text-blue-100/70 text-lg leading-relaxed">
+            <p className="text-foreground/70 text-lg leading-relaxed">
               {t('intro-text')}
             </p>
           </ScrollReveal>
@@ -124,7 +124,7 @@ export default async function AboutCenterPage() {
       </section>
 
       {/* If there are MULTIPLE doctors, render the Grid! */}
-      <section className="py-16 lg:py-24 bg-white/5 relative z-10 border-t border-white/10">
+      <section className="py-16 lg:py-24 bg-primary/5 relative z-10 border-t border-border">
         <div className="container mx-auto px-4 xl:px-20 space-y-12 lg:space-y-16">
           <ScrollReveal delay={0.2}>
             <SectionHeader

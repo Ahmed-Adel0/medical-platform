@@ -3,8 +3,10 @@ RETURNS TRIGGER AS $$
 DECLARE
     user_role TEXT;
 BEGIN
+    -- جلب الـ role وتعيين PATIENT كافتراضي
     user_role := COALESCE(NEW.raw_user_meta_data->>'role', 'PATIENT');
 
+    -- 1. إدخال البيانات في جدول Profiles الأساسي
     INSERT INTO public.profiles (id, username, email, role, status)
     VALUES (
         NEW.id,
@@ -18,19 +20,29 @@ BEGIN
         'ACTIVE'
     );
 
+    -- 2. إدخال البيانات في الجداول الفرعية بناءً على الـ Role
     IF user_role = 'DOCTOR' THEN
         INSERT INTO public.doctors (id, specialty, license_number, experience_years)
-        VALUES (NEW.id, 'General', 'PENDING_' || SUBSTRING(NEW.id::text FROM 1 FOR 5), 0);
+        VALUES (
+            NEW.id, 
+            'General', 
+            'PENDING_' || gen_random_uuid(), -- استخدام UUID عشوائي لمنع تكرار رقم الرخصة نهائياً
+            0
+        );
         
     ELSIF user_role = 'PATIENT' THEN
         INSERT INTO public.patients (id, date_of_birth)
-        VALUES (NEW.id, CURRENT_DATE);
+        VALUES (
+            NEW.id, 
+            NULL -- جعل تاريخ الميلاد فارغ حتى يقوم المريض بتحديثه بنفسه
+        );
     END IF;
 
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
+-- إعادة إنشاء التريجر للتأكيد
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users

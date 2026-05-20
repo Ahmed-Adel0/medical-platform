@@ -35,5 +35,5 @@ export const registerDefaultValues: registerPayload = {
     phone: '',
     password: '',
     confirmPassword: '',
-    role: 'RECEPTIONIST', //-> default
+    role: 'PATIENT', //-> default
 }

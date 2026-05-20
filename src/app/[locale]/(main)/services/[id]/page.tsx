@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
 import * as LucideIcons from 'lucide-react';
+import { data } from '../../../../../../public/data/data';
 
 type Props = {
   params: Promise<{
@@ -13,6 +14,8 @@ type Props = {
 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { services } = data
+
   const { id, locale } = await params;
   const serviceExists = services.some((s) => s.id === id);
   if (!serviceExists) return {};
@@ -50,6 +53,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 };
 
 export default async function ServiceDetailsPage({ params }: Props) {
+  const { services } = data
+
   const { id, locale } = await params;
   const service = services.find((s) => s.id === id);
 
