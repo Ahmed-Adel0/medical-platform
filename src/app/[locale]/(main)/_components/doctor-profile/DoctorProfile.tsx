@@ -9,6 +9,7 @@ import DoctorCertifications from './_components/doctor-certifications';
 import { useTranslations } from 'next-intl';
 import { data } from '../../../../../../public/data/data';
 import { EducationItem } from '../../../../../../public/data/data.types';
+import { Link } from '@/i18n/navigation';
 
 export const scrollToSection = () => {
   const el = document.getElementById("booking");
@@ -93,7 +94,8 @@ export default function DoctorProfile() {
             />
 
             {/* CTA Button */}
-            <Button
+            <Link
+              href="/booking"
               onClick={scrollToSection}
               // ← fixed
               className="self-start h-auto inline-flex items-center gap-2 px-8 py-4 text-base font-bold text-[--brand-action-text] rounded-full bg-gradient-to-r from-[--brand-action] to-[--interactive-primary] shadow-lg shadow-[--brand-action]/30 hover:opacity-90 transition-all border-none animate-cta-pulse"
@@ -112,7 +114,7 @@ export default function DoctorProfile() {
                   d="M17 8l4 4m0 0l-4 4m4-4H3"
                 />
               </svg>
-            </Button>
+            </Link>
 
           </div>
         </div>

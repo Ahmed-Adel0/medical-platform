@@ -12,7 +12,6 @@ type Props = {
   }>;
 };
 
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { services } = data
 
@@ -64,7 +63,8 @@ export default async function ServiceDetailsPage({ params }: Props) {
 
   const t = await getTranslations('services');
   const tItems = await getTranslations('services.items');
-  const Icon = (LucideIcons[service.icon as keyof typeof LucideIcons] || LucideIcons.Stethoscope) as React.ComponentType<any>;
+  const iconName = (service.icon as any)?.name || 'Stethoscope';
+  const Icon = (LucideIcons[iconName as keyof typeof LucideIcons] || LucideIcons.Stethoscope) as React.ComponentType<any>;
 
   return (
     <main className="min-h-screen bg-muted/50 pt-24 pb-16">

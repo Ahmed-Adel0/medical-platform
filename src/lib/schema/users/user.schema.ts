@@ -9,7 +9,7 @@ const BaseUserFields = z.object({
     imgUrl: z.string().url("Invalid image URL").nullable().optional(),
 });
 
-const DoctorUserSchema = BaseUserFields.extend({
+export const DoctorUserSchema = BaseUserFields.extend({
     role: z.literal('DOCTOR'),
     doctorProfile: z.object({
         licenseNumber: z.string().min(1, "Medical license number is required"),

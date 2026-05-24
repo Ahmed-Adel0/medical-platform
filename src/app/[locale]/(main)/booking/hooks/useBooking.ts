@@ -1,68 +1,147 @@
-'use client'
+'use client';
 
-import { supabaseBrowser } from '@/lib/api/client'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { toast } from 'sonner'
-import { BookingType } from '../schemas/booking.inputs.schema'
-import useUser from '@/app/[locale]/hooks/useGetUser'
-import { fetchServices } from '@/lib/services/booking/fetch.service'
-import { fetchDoctorsWithServices } from '@/lib/services/users/fetch-doctors.service'
+import { supabaseBrowser } from '@/lib/api/client';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
+import useUser from '@/app/[locale]/hooks/useGetUser';
+import { fetchServices } from '@/lib/services/services/fetch-service.service';
+import { fetchDoctorsWithServices } from '@/lib/services/users/doctors/fetch-doctors.service';
+import { SupabaseBookingSchema } from '@/lib/schema/booking/booking.schema';
+import { fetchBookings } from '@/lib/services/booking/fetch-bookings.service';
+import { cancelBooking } from '@/lib/services/booking/cancel-booking.service';
+import { fetchDepartments } from '@/lib/services/departments/fetch-departments.service';
+import useDoctor from '../../dashboard/r/doctors/hooks/useDoctor';
+
+function isPastAppointment(bookingDate: string, timeSlot: string): boolean {
+    const [h, m] = timeSlot.slice(0, 5).split(':').map(Number);
+    const apptEnd = new Date(`${bookingDate}T00:00:00`);
+    apptEnd.setHours(h, m, 0, 0);
+    return apptEnd < new Date();
+}
 
 export default function useBooking() {
-    const { user } = useUser()
+    const queryClient = useQueryClient();
+    const { user } = useUser();
+    const { doctors, isLoading: isLoadingDoctors } = useDoctor();
+    const t = useTranslations('booking');
 
     const createBookingMutation = useMutation({
-        mutationFn: async (formData: BookingType) => {
-            if (!user) {
-                throw new Error("u need to login first")
+        mutationFn: async (formData: SupabaseBookingSchema) => {
+            if (!user) throw new Error('Unauthorized');
+
+            if (!formData.schedule_id || !formData.appointmentDate || !/^\d{4}-\d{2}-\d{2}$/.test(formData.appointmentDate)) {
+                throw new Error('incomplete_data');
             }
 
-            const { error } = await supabaseBrowser
-                .from("bookings")
+            const selectedDate = new Date(formData.appointmentDate);
+            selectedDate.setHours(0, 0, 0, 0);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (selectedDate < today) throw new Error('لا يمكن الحجز في تاريخ سابق');
+
+            if (formData.time_slot && isPastAppointment(formData.appointmentDate, formData.time_slot)) {
+                throw new Error('هذا الموعد قد انتهى، برجاء اختيار موعد آخر');
+            }
+
+            const { data: conflict } = await supabaseBrowser
+                .from('bookings')
+                .select('id')
+                .eq('doctor_id', formData.doctor_id)
+                .eq('booking_date', formData.appointmentDate)
+                .eq('time_slot', formData.time_slot)
+                .neq('status', 'CANCELLED')
+                .maybeSingle();
+
+            if (conflict) throw new Error('هذا الموعد تم حجزه للتو، برجاء اختيار موعد آخر');
+
+            const { data: bookingData, error: bookingError } = await supabaseBrowser
+                .from('bookings')
                 .insert({
-                    patient_id: user.id,
+                    patient_id: formData.patient_id,
                     doctor_id: formData.doctor_id,
+                    schedule_id: formData.schedule_id,
                     name: formData.name,
                     phone: formData.phone,
                     service: formData.service,
-                    booking_date: formData.date,
-                    time_slot: formData.time,
+                    booking_date: formData.appointmentDate,
+                    time_slot: formData.time_slot || null,
+                    duration: formData.duration || null,
                     notes: formData.note || null,
-                    status: 'PENDING'
+                    status: 'PENDING',
                 })
+                .select();
 
-            if (error) throw new Error(error.message)
+            if (bookingError) {
+                if (bookingError.code === '23505') throw new Error('هذا الموعد تم حجزه للتو، برجاء اختيار موعد آخر');
+                throw bookingError;
+            }
+
+            return bookingData;
         },
+        onMutate: () => toast.loading(t('loading'), { id: 'booking-action' }),
         onSuccess: () => {
-            toast.success('تم حجز الموعد بنجاح!')
+            queryClient.invalidateQueries({ queryKey: ['bookings'] });
+            queryClient.invalidateQueries({ queryKey: ['schedules'] });
+            toast.success(t('confirm'), { id: 'booking-action' });
         },
-        onError: (error: any) => {
-            toast.error(error.message || 'حدث خطأ ما')
-        }
-    })
+        onError: (error: Error) => toast.error(error.message, { id: 'booking-action' }),
+    });
 
-    const { data: services = [], isLoading: isLoadingServices } = useQuery({
-        queryKey: ['medical_services'],
-        queryFn: async () => {
-            return await fetchServices(supabaseBrowser)
-        }
-    })
+    const { data: bookings = [], isLoading: isLoadingBookings } = useQuery({
+        queryKey: ['bookings'],
+        queryFn: () => fetchBookings(supabaseBrowser),
+        select: (data) => {
+            const now = new Date();
+            return data.map((b) => {
+                if (
+                    b.status === 'PENDING' || b.status === 'CONFIRMED'
+                    && b.booking_date
+                    && b.time_slot
+                    && isPastAppointment(b.booking_date, b.time_slot)
+                ) {
+                    return { ...b, status: 'COMPLETED' };
+                }
+                return b;
+            });
+        },
+    });
 
-    const { data: doctors = [], isLoading: isLoadingDoctors } = useQuery({
-        queryKey: ['doctors_with_services'],
-        queryFn: async () => {
-            return await fetchDoctorsWithServices(supabaseBrowser)
-        }
-    })
+    const updateStatusMutation = useMutation({
+        mutationFn: async ({ id, status }: { id: string; status: string }) => {
+            const { error } = await supabaseBrowser.from('bookings').update({ status }).eq('id', id);
+            if (error) throw error;
+        },
+        onMutate: () => toast.loading(t('loading'), { id: 'update-status' }),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['bookings'] });
+            toast.success(t('confirm'), { id: 'update-status' });
+        },
+        onError: () => toast.error(t('errors.service_error'), { id: 'update-status' }),
+    });
+
+    const cancelBookingMutation = useMutation({
+        mutationFn: cancelBooking,
+        onMutate: () => toast.loading(t('loading'), { id: 'cancel-booking' }),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['bookings'] });
+            queryClient.invalidateQueries({ queryKey: ['schedules'] });
+            toast.success(t('confirm'), { id: 'cancel-booking' });
+        },
+        onError: () => toast.error(t('errors.service_error'), { id: 'cancel-booking' }),
+    });
 
     return {
         createBooking: createBookingMutation.mutate,
-        services,
+        updateBookingStatus: updateStatusMutation.mutate,
+        cancelBooking: cancelBookingMutation.mutate,
         doctors,
-        isLoadingServices,
-        isLoadingDoctors,
-        isLoading: createBookingMutation.isPending,
-        isError: createBookingMutation.isError,
+        bookings,
+        isLoading:
+            createBookingMutation.isPending ||
+            isLoadingDoctors ||
+            isLoadingBookings,
+        isUpdating: updateStatusMutation.isPending || cancelBookingMutation.isPending,
         isSuccess: createBookingMutation.isSuccess,
-    }
+    };
 }

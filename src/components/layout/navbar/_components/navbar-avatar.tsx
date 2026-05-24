@@ -22,8 +22,7 @@ function Avatar({
     const clientRouter = role.trim().charAt(0).toLocaleLowerCase()
 
     return (
-        <Link
-            href={`/dashboard/${clientRouter}`}
+        <div
             className={`relative flex items-center justify-center rounded-full overflow-hidden shrink-0 bg-muted border border-border select-none ${className}`}
             style={{ width: size, height: size }}
         >
@@ -44,7 +43,7 @@ function Avatar({
                     {avatarInitials}
                 </span>
             )}
-        </Link>
+        </div>
     )
 }
 

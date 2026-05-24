@@ -112,6 +112,7 @@
     "form-title": "تقديم تقييم",
     "form-first-field": "الاسم",
     "form-second-field": "تقييم الخدمة",
+    "form-third-field": "رأيك بالتفصيل",
     "name-placeholder": "ادخل الاسم",
     "review": "رأيك بالتفصيل",
     "review-placeholder": "أدخل رأيك بالتفصيل ",
@@ -119,6 +120,7 @@
     "submitting": "جاري الإرسال...",
     "page-title": "ثقة مرضانا أولويتنا",
     "page-subtitle": "نفخر بتقديم رعاية صحية متميزة تترك أثراً إيجابياً في حياة مرضانا. إليكم ما يقوله أولئك الذين وضعوا ثقتهم في ميد تروست.",
+    "page-description": "نحن فخورون بتقديم رعاية صحية متميزة تترك تأثيراً إيجابياً على حياة مرضانا. إليك ما يقوله أولئك الذين وضعوا ثقتهم في ميد تروست.",
     "page-form-title": "شاركنا تجربتك",
     "page-form-subtitle": "رأيك يساعدنا على تطوير خدماتنا لتقديم أفضل رعاية ممكنة",
     "form-button": "أكتب مراجعة",
@@ -358,7 +360,7 @@
       "name": "الاسم بالكامل",
       "phone": "رقم الهاتف",
       "email": "البريد الإلكتروني",
-      "service": "اختر الخدمة",
+      "service": "اختيار الخدمة الطبية",
       "date": "اختر التاريخ",
       "Time": "اختر الوقت",
       "note": "اكتب ملاحظاتك"
@@ -366,10 +368,13 @@
     "errors": {
       "name_error": "يرجى إدخال 3 أحرف على الأقل",
       "phone_error": "يرجى إدخال رقم هاتف صحيح",
-      "email_error": "يرجى إدخال بريد إلكتروني صحيح",
       "service_error": "يرجى اختيار خدمة واحدة على الأقل",
+      "doctorId_error": "يرجى اختيار الطبيب",
       "date_error": "يرجى إدخال تاريخ صحيح",
-      "time_error": "يرجى إدخال وقت صحيح"
+      "time_error": "يرجى إدخال وقت صحيح",
+      "incomplete_data": "بيانات الحجز غير مكتملة.",
+      "duplicate_error": "عذراً، هذا الموعد محجوز بالفعل.",
+      "unauthorized": "يجب تسجيل الدخول للحجز."
     },
     "placeholders": {
       "email_placeholder": "أدخل بريدك الإلكتروني",
@@ -416,6 +421,271 @@
       "6": {
         "title": "فحوصات دورية",
         "description": "برامج فحص شاملة للكشف المبكر عن الأمراض والحفاظ على صحتك العامة."
+      }
+    }
+  },
+  "dashboard": {
+    "sidebar": {
+      "overview": "نظرة عامة",
+      "bookings": "الحجوزات",
+      "departments": "الأقسام",
+      "doctors": "الأطباء",
+      "services": "الخدمات",
+      "reviews": "التقييمات",
+      "patients": "المرضى",
+      "analytics": "التحليلات",
+      "admin": "إدارة المنصة",
+      "version": "إصدار المنصة"
+    },
+    "header": {
+      "search": "بحث...",
+      "notifications": "الإشعارات",
+      "notifications_help": "اضغط على إشعار لعرض التفاصيل.",
+      "notification_from": "تقييم جديد من {patient}",
+      "notification_comment": "{comment}",
+      "overview": "نظرة عامة على لوحة التحكم",
+      "bookings": "إدارة الحجوزات",
+      "departments": "الأقسام",
+      "doctors": "الأطباء",
+      "services": "الخدمات",
+      "reviews": "الإشراف على التقييمات",
+      "patients": "إدارة المرضى",
+      "analytics": "التحليلات"
+    },
+    "overview": {
+      "totalPatients": "إجمالي المرضى",
+      "todayBookings": "حجوزات اليوم",
+      "monthlyRevenue": "الإيرادات الشهرية",
+      "topService": "الخدمة الأكثر طلباً",
+      "bookingsChart": "الحجوزات — آخر 7 أشهر",
+      "doctorsChart": "الحجوزات لكل طبيب",
+      "recentBookings": "أحدث الحجوزات",
+      "viewAll": "عرض الكل ←",
+      "totalBookings": "كل الحجوزات"
+    },
+    "bookings": {
+      "filters": {
+        "all": "الكل",
+        "pending": "معلق",
+        "confirmed": "مؤكد",
+        "completed": "مكتمل",
+        "cancelled": "ملغي",
+        "rescheduled": "معاد جدولته"
+      },
+      "table": {
+        "patient": "المريض",
+        "doctor": "الطبيب",
+        "dateTime": "التاريخ والوقت",
+        "status": "الحالة",
+        "actions": "الإجراءات"
+      },
+      "actions": {
+        "confirm": "تأكيد",
+        "reschedule": "إعادة جدولة",
+        "complete": "إكمال",
+        "cancel": "إلغاء"
+      },
+      "empty": "لا توجد حجوزات تطابق هذا التصفية.",
+      "count": "{count} حجز"
+    },
+    "departments": {
+      "addClinic": "إضافة قسم",
+      "clinicName": "اسم القسم",
+      "address": "الموقع/الغرفة",
+      "phone": "التحويلة/الهاتف",
+      "managerName": "رئيس القسم",
+      "doctorsCount": "{count} أطباء",
+      "editClinic": "تعديل القسم",
+      "addNewClinic": "إضافة قسم جديد",
+      "createClinic": "إنشاء قسم",
+      "saveChanges": "حفظ التغييرات",
+      "cancel": "إلغاء",
+      "empty": "لا توجد أقسام بعد. أضف قسمك الأول.",
+      "count": "{count} قسم مسجل"
+    },
+    "doctors": {
+      "addDoctor": "إضافة طبيب",
+      "fullName": "الاسم الكامل",
+      "photo": "صورة",
+      "avatarUrl": "عنوان الصورة الرمزية",
+      "username": "اسم المستخدم",
+      "email": "البريد الإلكتروني",
+      "specialty": "التخصص",
+      "clinic": "القسم",
+      "bio": "السيرة الذاتية",
+      "licenseNumber": "رقم الترخيص",
+      "experienceYears": "سنوات الخبرة",
+      "editDoctor": "تعديل الطبيب",
+      "addNewDoctor": "إضافة طبيب جديد",
+      "saveChanges": "حفظ التغييرات",
+      "cancel": "إلغاء",
+      "submit": "إرسال",
+      "loading": "جاري التحميل...",
+      "empty": "لا يوجد أطباء بعد.",
+      "selectClinic": "اختر القسم",
+      "count": "{count} طبيب مسجل"
+    },
+    "services": {
+      "addService": "إضافة خدمة",
+      "serviceName": "اسم الخدمة",
+      "serviceNamePlaceholder": "ادخل اسم الخدمة",
+      "description": "الوصف",
+      "price": "السعر (ج.م)",
+      "duration": "المدة (دقائق)",
+      "deactivate": "إلغاء تفعيل",
+      "activate": "تفعيل",
+      "editService": "تعديل الخدمة",
+      "addNewService": "إضافة خدمة جديدة",
+      "saveChanges": "حفظ التغييرات",
+      "cancel": "إلغاء",
+      "loadingDepartments": "جاري تحميل الأقسام",
+      "selectDepartment": "اختر القسم",
+      "empty": "لا توجد خدمات بعد.",
+      "count": "{count} خدمة متاحة"
+    },
+    "reviews": {
+      "filters": {
+        "all": "الكل",
+        "pending": "معلق",
+        "approved": "مقبول",
+        "rejected": "مرفوض"
+      },
+      "pending": "معلق",
+      "approved": "مقبول",
+      "rejected": "مرفوض",
+      "approve": "قبول",
+      "reject": "رفض",
+      "delete": "حذف",
+      "empty": "لا توجد تقييمات.",
+      "count": "{count} تقييم",
+      "addNewReview": "إضافة تقييم جديد",
+      "addReview": "إضافة تقييم",
+      "cancel": "إلغاء",
+      "doctorId": "معرف الطبيب",
+      "clinicId": "معرف العيادة",
+      "rating": "التقييم",
+      "comment": "التعليق"
+    },
+    "patients": {
+      "returningPatients": "المرضى العائدون",
+      "totalBookings": "إجمالي الحجوزات",
+      "ageGender": "{age} سنة · {gender}",
+      "table": {
+        "patient": "المريض",
+        "phone": "الهاتف",
+        "ageGender": "العمر · الجنس",
+        "bookings": "الحجوزات",
+        "lastVisit": "آخر زيارة",
+        "joined": "تاريخ الانضمام"
+      },
+      "joined": "تاريخ الانضمام",
+      "empty": "لا يوجد مرضى مسجلين بعد.",
+      "count": "{count} مريض مسجل"
+    },
+    "analytics": {
+      "conversion": "متوسط معدل التحويل",
+      "totalBookings": "إجمالي الحجوزات (5 أشهر)",
+      "totalRevenue": "إجمالي الإيرادات",
+      "traffic": "حركة الموقع — الزوار الشهريون",
+      "conversionRate": "معدل التحويل (%)",
+      "topDepartments": "أفضل الأقسام من حيث الإيرادات",
+      "bookings": "الحجوزات — آخر 5 أشهر"
+    },
+    "status": {
+      "pending": "قيد الانتظار",
+      "confirmed": "مؤكد",
+      "completed": "مكتمل",
+      "cancelled": "ملغي",
+      "rescheduled": "أعيد جدولته",
+      "approved": "مقبول",
+      "rejected": "مرفوض",
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "data": {
+      "departments": {
+        "c1": {
+          "name": "قسم أمراض القلب",
+          "address": "المبنى الرئيسي، الطابق الثاني، غرفة 201"
+        },
+        "c2": {
+          "name": "قسم الأمراض الجلدية",
+          "address": "الجناح الشمالي، الطابق الأول، غرفة 105"
+        },
+        "c3": {
+          "name": "قسم جراحة العظام",
+          "address": "المبنى الرئيسي، الطابق الأرضي، غرفة 10"
+        }
+      },
+      "doctors": {
+        "d1": {
+          "name": "د. أحمد مصطفى",
+          "bio": "أخصائي قلب معتمد لديه 15 عاماً من الخبرة في عمليات القسطرة التداخلية وإدارة قصور القلب."
+        },
+        "d2": {
+          "name": "د. سارة السيد",
+          "bio": "أخصائية في الأمراض الجلدية التجميلية والعلاجية، تقدم علاجات متطورة لمشاكل البشرة والإجراءات التجميلية."
+        },
+        "d3": {
+          "name": "د. عمر فاروق",
+          "bio": "خبير في جراحة استبدال المفاصل والطب الرياضي، يساعد المرضى على استعادة حركتهم والعيش بنشاط."
+        }
+      },
+      "services": {
+        "s1": {
+          "name": "استشارة أمراض القلب",
+          "description": "تقييم شامل لصحة القلب يشمل تخطيط القلب وتحليل ضغط الدم."
+        },
+        "s2": {
+          "name": "تحليل وعلاج البشرة",
+          "description": "تحليل متطور للبشرة مع خطة علاج مخصصة باستخدام أحدث التقنيات."
+        },
+        "s3": {
+          "name": "تقييم آلام المفاصل",
+          "description": "تقييم شامل للعظام والمفاصل مع تحليل الأشعة السينية والتوصيات العلاجية."
+        },
+        "s4": {
+          "name": "جلسة علاج طبيعي",
+          "description": "جلسة علاج طبيعي فردية مع معالج معتمد ومؤهل."
+        }
+      },
+      "specialties": {
+        "Cardiology": "طب القلب",
+        "Internal Medicine": "الأمراض الباطنية",
+        "Dermatology": "الأمراض الجلدية",
+        "Cosmetics": "التجميل",
+        "Orthopedics": "طب العظام",
+        "Physiotherapy": "العلاج الطبيعي"
+      },
+      "names": {
+        "Dr Nadia Hassan": "د. نادية حسن",
+        "Dr Khaled Saleh": "د. خالد صالح",
+        "Dr Ahmed Mostafa": "د. أحمد مصطفى",
+        "Dr Sara El-Sayed": "د. سارة السيد",
+        "Dr Omar Farouk": "د. عمر فاروق",
+        "Layla Ibrahim": "ليلى إبراهيم",
+        "Mohamed Tarek": "محمد طارق",
+        "Nour Mahmoud": "نور محمود",
+        "Hassan Ali": "حسن علي",
+        "Abdelrahman Mohamed": "عبد الرحمن محمد",
+        "Ahmed Adel": "أحمد عادل",
+        "Yara": "يارا",
+        "marwan": "مروان",
+        "yasmina": "ياسمينة",
+        "Asmaa": "أسماء",
+        "Hady Wahba": "هادي وهبة",
+        "Dr Ahmed": "د. أحمد",
+        "Dr Sara": "د. سارة",
+        "Dr Omar": "د. عمر"
+      },
+      "months": {
+        "Nov": "نوفمبر",
+        "Dec": "ديسمبر",
+        "Jan": "يناير",
+        "Feb": "فبراير",
+        "Mar": "مارس",
+        "Apr": "أبريل",
+        "May": "مايو"
       }
     }
   }

@@ -19,6 +19,7 @@ export function BookingNoteField({ form, isLoading }: Props) {
 
     return (
         <div className="space-y-8">
+
             <div>
                 <H3>
                     <span className="flex items-center justify-center w-7 h-7 rounded-full bg-secondary/20 text-foreground">

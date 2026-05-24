@@ -1,16 +1,13 @@
 import type { Metadata } from 'next';
-import { Alexandria } from 'next/font/google';
 import '@/app/globals.css';
 import Providers from '@/components/providers';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/navigation';
 
-const alexandria = Alexandria({
-  subsets: ['arabic', 'latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
+const alexandria = {
+  variable: '',
+};
 
 type LayoutProps = {
   children: React.ReactNode;

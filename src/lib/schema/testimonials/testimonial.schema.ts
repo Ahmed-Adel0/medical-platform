@@ -3,6 +3,8 @@ import { Translations } from '@/lib/types/global';
 
 export const testimonialSchema = (t: Translations) =>
   z.object({
+    id: z.string().uuid().optional(),
+
     name: z
       .string()
       .min(3, t('validation.username-min-required'))
@@ -13,7 +15,7 @@ export const testimonialSchema = (t: Translations) =>
       ),
 
     rating: z.number(),
-
+    status: z.enum(["PENDING", "APPROVED", "REJECTED"]).default("PENDING"),
     message: z.string().nonempty(t('validation.message-required')),
   });
 

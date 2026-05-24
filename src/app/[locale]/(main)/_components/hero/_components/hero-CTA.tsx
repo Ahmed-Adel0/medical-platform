@@ -36,24 +36,26 @@ export default function HeroCTA({ primary, secondary }: Props) {
             className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto items-center lg:items-start mt-14 sm:mt-0"
             style={{ perspective: 1000 }}
         >
-            <motion.button
-                onMouseMove={(e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    x.set(e.clientX - rect.left - rect.width / 2);
-                    y.set(e.clientY - rect.top - rect.height / 2);
-                }}
-                onMouseLeave={() => {
-                    x.set(0);
-                    y.set(0);
-                }}
-                onClick={scrollToSection}
-                style={{ rotateX, rotateY }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto px-10 sm:px-16 py-3 sm:py-4 text-sm sm:text-base bg-gradient-to-r from-accent to-secondary text-foreground rounded-full font-bold shadow-lg shadow-accent/30 transition-all hover:opacity-90 animate-cta-pulse"
-            >
-                {primary}
-            </motion.button>
+            <Link href="/booking">
+                <motion.button
+                    onMouseMove={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        x.set(e.clientX - rect.left - rect.width / 2);
+                        y.set(e.clientY - rect.top - rect.height / 2);
+                    }}
+                    onMouseLeave={() => {
+                        x.set(0);
+                        y.set(0);
+                    }}
+                    onClick={scrollToSection}
+                    style={{ rotateX, rotateY }}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-full sm:w-auto px-10 sm:px-16 py-3 sm:py-4 text-sm sm:text-base bg-gradient-to-r from-accent to-secondary text-foreground rounded-full font-bold shadow-lg shadow-accent/30 transition-all hover:opacity-90 animate-cta-pulse"
+                >
+                    {primary}
+                </motion.button>
+            </Link>
 
             <Link href='/services' className="w-full sm:w-auto">
                 <motion.button
