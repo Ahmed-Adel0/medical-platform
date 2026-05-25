@@ -5,8 +5,9 @@ import { ArrowRight } from 'lucide-react';
 import { data } from '../../../../../public/data/data';
 import ServiceCard from './_components/service-card';
 import Container from '@/components/shared/Container';
+import React from 'react';
 
-export default async function HomeServices() {
+async function HomeServices() {
   const t = await getTranslations('services');
   const { services } = data
 
@@ -57,3 +58,5 @@ export default async function HomeServices() {
     </section>
   );
 }
+
+export default React.memo(HomeServices)

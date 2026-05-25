@@ -13,14 +13,13 @@ import useUser from '@/app/[locale]/hooks/useGetUser';
 import useLogin from '@/app/[locale]/(auth)/login/hooks/useLogin';
 
 const pageTitleKeys: Record<string, string> = {
-  '/dashboard': 'overview',
-  '/dashboard/bookings': 'bookings',
-  '/dashboard/clinics': 'clinics',
-  '/dashboard/doctors': 'doctors',
-  '/dashboard/services': 'services',
-  '/dashboard/reviews': 'reviews',
-  '/dashboard/patients': 'patients',
-  '/dashboard/analytics': 'analytics',
+  '/dashboard/r/bookings': 'bookings',
+  '/dashboard/r/departments': 'departments',
+  '/dashboard/r/doctors': 'doctors',
+  '/dashboard/r/services': 'services',
+  '/dashboard/r/reviews': 'reviews',
+  '/dashboard/r/patients': 'patients',
+  '/dashboard/r/analytics': 'analytics',
 };
 
 export function DashboardHeader({
@@ -83,7 +82,7 @@ export function DashboardHeader({
             tag: n.id,
           });
         } catch (e) {
-          // ignore
+          console.error(e)
         }
       }
     });

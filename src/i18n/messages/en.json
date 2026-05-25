@@ -368,10 +368,16 @@
     "errors": {
       "name_error": "please enter a 3 characters at least",
       "phone_error": "please enter a valid phone number",
-      "email_error": "please enter a valid email address",
       "service_error": "please choose 1 at least",
+      "doctorId_error": "Please select a doctor",
       "date_error": "please enter a valid date",
-      "time_error": "please enter a valid time"
+      "time_error": "please enter a valid time",
+      "incomplete_data": "Booking details are incomplete.",
+      "duplicate_error": "Sorry, this appointment is already booked.",
+      "unauthorized": "You must be logged in to book.",
+      "past_date": "Cannot book an appointment for a past date.",
+      "past_appointment": "This appointment time has already passed. Please select another time.",
+      "appointment_booked": "This appointment was just booked. Please select another time."
     },
     "placeholders": {
       "email_placeholder": "enter your email",
@@ -425,7 +431,7 @@
     "sidebar": {
       "overview": "Overview",
       "bookings": "Bookings",
-      "clinics": "Departments",
+      "departments": "Departments",
       "doctors": "Doctors",
       "services": "Services",
       "reviews": "Reviews",
@@ -442,12 +448,13 @@
       "notification_comment": "{comment}",
       "overview": "Dashboard Overview",
       "bookings": "Bookings Management",
-      "clinics": "Departments",
+      "department": "Departments",
       "doctors": "Doctors",
       "services": "Services",
       "reviews": "Reviews Moderation",
       "patients": "Patients Management",
-      "analytics": "Analytics"
+      "analytics": "Analytics",
+      "departments": "Departments"
     },
     "overview": {
       "totalPatients": "Total Patients",
@@ -457,7 +464,8 @@
       "bookingsChart": "Bookings — Last 7 Months",
       "doctorsChart": "Bookings per Doctor",
       "recentBookings": "Recent Bookings",
-      "viewAll": "View all →"
+      "viewAll": "View all →",
+      "totalBookings": "Total Bookings"
     },
     "bookings": {
       "filters": {
@@ -484,7 +492,7 @@
       "empty": "No bookings found for this filter.",
       "count": "{count} booking"
     },
-    "clinics": {
+    "departments": {
       "addClinic": "Add Department",
       "clinicName": "Department Name",
       "address": "Location/Room",
@@ -503,13 +511,20 @@
       "addDoctor": "Add Doctor",
       "fullName": "Full Name",
       "photo": "Photo",
+      "avatarUrl": "Avatar URL",
+      "username": "Username",
+      "email": "Email",
       "specialty": "Specialty",
       "clinic": "Department",
       "bio": "Bio",
+      "licenseNumber": "License Number",
+      "experienceYears": "Years of Experience",
       "editDoctor": "Edit Doctor",
       "addNewDoctor": "Add New Doctor",
       "saveChanges": "Save Changes",
       "cancel": "Cancel",
+      "submit": "Submit",
+      "loading": "Loading...",
       "empty": "No doctors yet.",
       "selectClinic": "Select Department",
       "count": "{count} doctors registered"
@@ -517,6 +532,7 @@
     "services": {
       "addService": "Add Service",
       "serviceName": "Service Name",
+      "serviceNamePlaceholder": "Enter service name",
       "description": "Description",
       "price": "Price (EGP)",
       "duration": "Duration (min)",
@@ -526,6 +542,8 @@
       "addNewService": "Add New Service",
       "saveChanges": "Save Changes",
       "cancel": "Cancel",
+      "loadingDepartments": "Loading departments",
+      "selectDepartment": "Select Department",
       "empty": "No services yet.",
       "count": "{count} services available"
     },
@@ -543,7 +561,14 @@
       "reject": "Reject",
       "delete": "Delete",
       "empty": "No reviews found.",
-      "count": "{count} reviews"
+      "count": "{count} reviews",
+      "addNewReview": "Add New Review",
+      "addReview": "Add Review",
+      "cancel": "Cancel",
+      "doctorId": "Doctor ID",
+      "clinicId": "Clinic ID",
+      "rating": "Rating",
+      "comment": "Comment"
     },
     "patients": {
       "returningPatients": "Returning Patients",
@@ -567,7 +592,7 @@
       "totalRevenue": "Total Revenue",
       "traffic": "Site Traffic — Monthly Visitors",
       "conversionRate": "Conversion Rate (%)",
-      "topClinics": "Top Departments by Revenue",
+      "topDepartments": "Top Departments by Revenue",
       "bookings": "Bookings — Last 5 Months"
     },
     "status": {
@@ -582,7 +607,7 @@
       "inactive": "Inactive"
     },
     "data": {
-      "clinics": {
+      "departments": {
         "c1": {
           "name": "Cardiology Department",
           "address": "Main Building, Floor 2, Room 201"

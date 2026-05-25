@@ -19,18 +19,18 @@ import { useTranslations, useLocale } from 'next-intl';
 
 const navItems = [
   {
-    href: '/dashboard',
+    href: '/dashboard/r',
     labelKey: 'overview',
     icon: LayoutDashboard,
     exact: true,
   },
-  { href: '/dashboard/bookings', labelKey: 'bookings', icon: CalendarDays },
-  { href: '/dashboard/clinics', labelKey: 'clinics', icon: Building2 },
-  { href: '/dashboard/doctors', labelKey: 'doctors', icon: Stethoscope },
-  { href: '/dashboard/services', labelKey: 'services', icon: Sparkles },
-  { href: '/dashboard/reviews', labelKey: 'reviews', icon: Star },
-  { href: '/dashboard/patients', labelKey: 'patients', icon: Users },
-  { href: '/dashboard/analytics', labelKey: 'analytics', icon: BarChart3 },
+  { href: '/dashboard/r/bookings', labelKey: 'bookings', icon: CalendarDays },
+  { href: '/dashboard/r/departments', labelKey: 'departments', icon: Building2 },
+  { href: '/dashboard/r/doctors', labelKey: 'doctors', icon: Stethoscope },
+  { href: '/dashboard/r/services', labelKey: 'services', icon: Sparkles },
+  { href: '/dashboard/r/reviews', labelKey: 'reviews', icon: Star },
+  { href: '/dashboard/r/patients', labelKey: 'patients', icon: Users },
+  { href: '/dashboard/r/analytics', labelKey: 'analytics', icon: BarChart3 },
 ];
 
 interface DashboardSidebarProps {
@@ -43,20 +43,17 @@ export function DashboardSidebar({
   onClose,
 }: DashboardSidebarProps) {
   const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState(false);
-  const [isRtl, setIsRtl] = useState(false);
-  const t = useTranslations('dashboard.sidebar');
   const locale = useLocale();
+  const [collapsed, setCollapsed] = useState(false);
+  const [isRtl, setIsRtl] = useState(locale === 'ar');
+  const t = useTranslations('dashboard.sidebar');
 
   useEffect(() => {
-    // Prefer checking the document direction when available, fallback to locale
+    // Only update RTL state after hydration to avoid mismatch
     if (typeof window !== 'undefined' && window.document?.documentElement) {
       setIsRtl(window.document.documentElement.dir === 'rtl');
-      return;
     }
-    // Server or no document: infer from locale (e.g., 'ar')
-    setIsRtl(locale === 'ar');
-  }, [locale]);
+  }, []);
 
   const isActive = (item: (typeof navItems)[0]) => {
     if (item.exact) return pathname === item.href;

@@ -15,8 +15,8 @@ export default async function RootLayout({ children }: Props) {
     <NextIntlClientProvider>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
         <ReactQueryProvider>
-        <Toaster />
-        <UserEmailProvider>{children}</UserEmailProvider>
+          <Toaster />
+          <UserEmailProvider>{children}</UserEmailProvider>
         </ReactQueryProvider>
       </ThemeProvider>
     </NextIntlClientProvider>

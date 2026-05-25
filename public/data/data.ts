@@ -1,47 +1,43 @@
 import {
-    Stethoscope,
-    Activity,
-    Bone,
-    Settings,
-    Brain,
-    Zap,
     Phone,
     MapPin,
     Mail,
     Clock
 } from 'lucide-react';
-import { DoctorStatic, DoctorStats, NavigationLink, ReviewItem, SocialLink } from './data.types';
+import { DoctorStatic, DoctorStats, NavigationLink, ReviewItem, ServiceType, SocialLink } from './data.types';
 
-const services = [
+
+
+const services: ServiceType[] = [
     {
-        id: '1',
-        icon: Bone,
-        color: 'blue'
+        id: "dental",
+        icon: "Stethoscope",
+        slug: "dental-clinic"
     },
     {
-        id: '2',
-        icon: Activity,
-        color: 'cyan'
+        id: "derma",
+        icon: "Sparkles",
+        slug: "dermatology"
     },
     {
-        id: '3',
-        icon: Zap,
-        color: 'indigo'
+        id: "pediatric",
+        icon: "Baby",
+        slug: "pediatrics"
     },
     {
-        id: '4',
-        icon: Settings,
-        color: 'sky'
+        id: "ortho",
+        icon: "Activity",
+        slug: "orthopedics"
     },
     {
-        id: '5',
-        icon: Brain,
-        color: 'violet'
+        id: "cardio",
+        icon: "Heart",
+        slug: "cardiology"
     },
     {
-        id: '6',
-        icon: Stethoscope,
-        color: 'blue'
+        id: "ophthal",
+        icon: "Eye",
+        slug: "ophthalmology"
     }
 ];
 
@@ -177,7 +173,6 @@ const reviews = [
     }
 ] as ReviewItem[]
 
-/** Only non-translatable / static data lives here */
 const doctor_profile: DoctorStatic = {
     image: '/assets/images/doctor.png',
     licenseNumber: 'KSA-MED-20091234',

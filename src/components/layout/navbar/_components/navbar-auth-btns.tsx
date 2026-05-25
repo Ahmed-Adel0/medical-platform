@@ -11,7 +11,7 @@ function AuthBtns() {
             {/* Login Link */}
             <Link
                 href="/login"
-                className="text-[15px] font-medium text-foreground/75 hover:text-primary transition-colors px-3 py-2"
+                className="text-[15px] shrink-0 font-medium text-foreground/75 hover:text-primary transition-colors px-3 py-2"
             >
                 {t('login.title')}
             </Link>

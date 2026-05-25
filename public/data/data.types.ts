@@ -3,7 +3,6 @@ export interface NavigationLink {
   labelKey: string;
 }
 
-/** Static / non-translatable doctor data stored in the constant */
 export interface DoctorStatic {
   image: string;
   licenseNumber: string;
@@ -12,13 +11,11 @@ export interface DoctorStatic {
   education: EducationStatic[];
 }
 
-/** The static part of an education entry (year + institution stay in English) */
 export interface EducationStatic {
   institution: string;
   year: string;
 }
 
-/** Full doctor shape used in components — assembled from constant + i18n */
 export interface Doctor extends DoctorStatic {
   name: string;
   specialty: string;
@@ -35,14 +32,11 @@ export interface DoctorStats {
   branches: number;
 }
 
-// 
-
 export interface SocialLink {
   iconName: string;
   href: string;
   label: string;
 }
-//
 
 export interface ReviewItem {
   id: string;
@@ -50,4 +44,10 @@ export interface ReviewItem {
   name: string;
   rating: number;
   message: string;
+}
+
+export interface ServiceType {
+  id: string;
+  icon: string;
+  slug: string;
 }

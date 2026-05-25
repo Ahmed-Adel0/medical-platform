@@ -39,10 +39,10 @@ function useRegister() {
                 password: data.password,
                 options: {
                     data: {
-                        full_name: data.fullName,
-                        phone: data.phone,
                         role: data.role || 'PATIENT',
+                        fullName: data.fullName,
                         username: data.fullName || data.email.split('@')[0],
+                        phone: data.phone,
                     },
                 },
             });

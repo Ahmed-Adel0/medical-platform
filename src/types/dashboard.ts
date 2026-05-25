@@ -101,20 +101,14 @@ export type Booking = {
 
 // ─── Review ────────────────────────────────────────────────────────────────
 
-export type ReviewStatus = 'pending' | 'approved' | 'rejected';
+export type ReviewStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
 export type Review = {
   id: string;
-  patientId: string;
-  patientName: string;
-  patientAvatar: string | null;
-  doctorId: string;
-  doctorName: string;
-  clinicId: string;
-  clinicName: string;
-  rating: number;
-  comment: string;
-  status: ReviewStatus;
+  userId: string;        // the auth user who submitted the review
+  rating: number;        // 1–5
+  description: string | null;
+  status: ReviewStatus;  // default: PENDING
   createdAt: string;
 };
 
@@ -127,7 +121,7 @@ export type StatCard = {
   change: number; // % change vs last period
   trend: 'up' | 'down' | 'neutral';
   icon: string;
-  color: 'blue' | 'green' | 'amber' | 'rose';
+  color: 'blue' | 'green' | 'amber' | 'rose' | 'indigo' | 'teal';
 };
 
 export type ChartDataPoint = {

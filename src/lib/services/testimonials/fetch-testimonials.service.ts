@@ -1,7 +1,9 @@
-import { SupabaseClient } from '@supabase/supabase-js';
-import { Testimonial } from '@/lib/types/testimonials/testimonials';
+'use server'
+import { createClient } from '@/lib/api/server';
 
-export async function fetchTestimonialsService(client: SupabaseClient) {
+export async function fetchTestimonialsService() {
+  const client = await createClient()
+
   const { data, error } = await client
     .from('Testimonials')
     .select('*')

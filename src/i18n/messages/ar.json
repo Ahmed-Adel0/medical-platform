@@ -112,6 +112,7 @@
     "form-title": "تقديم تقييم",
     "form-first-field": "الاسم",
     "form-second-field": "تقييم الخدمة",
+    "form-third-field": "رأيك بالتفصيل",
     "name-placeholder": "ادخل الاسم",
     "review": "رأيك بالتفصيل",
     "review-placeholder": "أدخل رأيك بالتفصيل ",
@@ -119,6 +120,7 @@
     "submitting": "جاري الإرسال...",
     "page-title": "ثقة مرضانا أولويتنا",
     "page-subtitle": "نفخر بتقديم رعاية صحية متميزة تترك أثراً إيجابياً في حياة مرضانا. إليكم ما يقوله أولئك الذين وضعوا ثقتهم في ميد تروست.",
+    "page-description": "نحن فخورون بتقديم رعاية صحية متميزة تترك تأثيراً إيجابياً على حياة مرضانا. إليك ما يقوله أولئك الذين وضعوا ثقتهم في ميد تروست.",
     "page-form-title": "شاركنا تجربتك",
     "page-form-subtitle": "رأيك يساعدنا على تطوير خدماتنا لتقديم أفضل رعاية ممكنة",
     "form-button": "أكتب مراجعة",
@@ -358,7 +360,7 @@
       "name": "الاسم بالكامل",
       "phone": "رقم الهاتف",
       "email": "البريد الإلكتروني",
-      "service": "اختر الخدمة",
+      "service": "اختيار الخدمة الطبية",
       "date": "اختر التاريخ",
       "Time": "اختر الوقت",
       "note": "اكتب ملاحظاتك"
@@ -366,10 +368,16 @@
     "errors": {
       "name_error": "يرجى إدخال 3 أحرف على الأقل",
       "phone_error": "يرجى إدخال رقم هاتف صحيح",
-      "email_error": "يرجى إدخال بريد إلكتروني صحيح",
       "service_error": "يرجى اختيار خدمة واحدة على الأقل",
+      "doctorId_error": "يرجى اختيار الطبيب",
       "date_error": "يرجى إدخال تاريخ صحيح",
-      "time_error": "يرجى إدخال وقت صحيح"
+      "time_error": "يرجى إدخال وقت صحيح",
+      "incomplete_data": "بيانات الحجز غير مكتملة.",
+      "duplicate_error": "عذراً، هذا الموعد محجوز بالفعل.",
+      "unauthorized": "يجب تسجيل الدخول للحجز.",
+      "past_date": "لا يمكن الحجز في تاريخ سابق.",
+      "past_appointment": "هذا الموعد قد انتهى، برجاء اختيار موعد آخر.",
+      "appointment_booked": "هذا الموعد تم حجزه للتو، برجاء اختيار موعد آخر."
     },
     "placeholders": {
       "email_placeholder": "أدخل بريدك الإلكتروني",
@@ -423,7 +431,7 @@
     "sidebar": {
       "overview": "نظرة عامة",
       "bookings": "الحجوزات",
-      "clinics": "الأقسام",
+      "departments": "الأقسام",
       "doctors": "الأطباء",
       "services": "الخدمات",
       "reviews": "التقييمات",
@@ -440,7 +448,7 @@
       "notification_comment": "{comment}",
       "overview": "نظرة عامة على لوحة التحكم",
       "bookings": "إدارة الحجوزات",
-      "clinics": "الأقسام",
+      "departments": "الأقسام",
       "doctors": "الأطباء",
       "services": "الخدمات",
       "reviews": "الإشراف على التقييمات",
@@ -455,7 +463,8 @@
       "bookingsChart": "الحجوزات — آخر 7 أشهر",
       "doctorsChart": "الحجوزات لكل طبيب",
       "recentBookings": "أحدث الحجوزات",
-      "viewAll": "عرض الكل ←"
+      "viewAll": "عرض الكل ←",
+      "totalBookings": "كل الحجوزات"
     },
     "bookings": {
       "filters": {
@@ -482,7 +491,7 @@
       "empty": "لا توجد حجوزات تطابق هذا التصفية.",
       "count": "{count} حجز"
     },
-    "clinics": {
+    "departments": {
       "addClinic": "إضافة قسم",
       "clinicName": "اسم القسم",
       "address": "الموقع/الغرفة",
@@ -501,13 +510,20 @@
       "addDoctor": "إضافة طبيب",
       "fullName": "الاسم الكامل",
       "photo": "صورة",
+      "avatarUrl": "عنوان الصورة الرمزية",
+      "username": "اسم المستخدم",
+      "email": "البريد الإلكتروني",
       "specialty": "التخصص",
       "clinic": "القسم",
       "bio": "السيرة الذاتية",
+      "licenseNumber": "رقم الترخيص",
+      "experienceYears": "سنوات الخبرة",
       "editDoctor": "تعديل الطبيب",
       "addNewDoctor": "إضافة طبيب جديد",
       "saveChanges": "حفظ التغييرات",
       "cancel": "إلغاء",
+      "submit": "إرسال",
+      "loading": "جاري التحميل...",
       "empty": "لا يوجد أطباء بعد.",
       "selectClinic": "اختر القسم",
       "count": "{count} طبيب مسجل"
@@ -515,6 +531,7 @@
     "services": {
       "addService": "إضافة خدمة",
       "serviceName": "اسم الخدمة",
+      "serviceNamePlaceholder": "ادخل اسم الخدمة",
       "description": "الوصف",
       "price": "السعر (ج.م)",
       "duration": "المدة (دقائق)",
@@ -524,6 +541,8 @@
       "addNewService": "إضافة خدمة جديدة",
       "saveChanges": "حفظ التغييرات",
       "cancel": "إلغاء",
+      "loadingDepartments": "جاري تحميل الأقسام",
+      "selectDepartment": "اختر القسم",
       "empty": "لا توجد خدمات بعد.",
       "count": "{count} خدمة متاحة"
     },
@@ -541,7 +560,14 @@
       "reject": "رفض",
       "delete": "حذف",
       "empty": "لا توجد تقييمات.",
-      "count": "{count} تقييم"
+      "count": "{count} تقييم",
+      "addNewReview": "إضافة تقييم جديد",
+      "addReview": "إضافة تقييم",
+      "cancel": "إلغاء",
+      "doctorId": "معرف الطبيب",
+      "clinicId": "معرف العيادة",
+      "rating": "التقييم",
+      "comment": "التعليق"
     },
     "patients": {
       "returningPatients": "المرضى العائدون",
@@ -565,7 +591,7 @@
       "totalRevenue": "إجمالي الإيرادات",
       "traffic": "حركة الموقع — الزوار الشهريون",
       "conversionRate": "معدل التحويل (%)",
-      "topClinics": "أفضل الأقسام من حيث الإيرادات",
+      "topDepartments": "أفضل الأقسام من حيث الإيرادات",
       "bookings": "الحجوزات — آخر 5 أشهر"
     },
     "status": {
@@ -580,7 +606,7 @@
       "inactive": "غير نشط"
     },
     "data": {
-      "clinics": {
+      "departments": {
         "c1": {
           "name": "قسم أمراض القلب",
           "address": "المبنى الرئيسي، الطابق الثاني، غرفة 201"

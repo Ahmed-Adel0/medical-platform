@@ -1,3 +1,4 @@
+import { PatientUser } from '@/lib/schema/users/user.schema';
 import { cn } from '@/lib/utils';
 
 interface DataTableProps<T> {
@@ -72,8 +73,8 @@ export function DataTable<T>({
                       {col.render
                         ? col.render(row)
                         : String(
-                            (row as Record<string, unknown>)[col.key] ?? '',
-                          )}
+                          (row as Record<string, unknown>)[col.key] ?? '',
+                        )}
                     </td>
                   ))}
                 </tr>

@@ -51,7 +51,7 @@ interface StatusBadgeProps {
 export function StatusBadgeWidget({ status, className }: StatusBadgeProps) {
   const t = useTranslations('dashboard.status');
   const config = statusConfig[status] ?? { labelKey: status, className: 'bg-muted text-muted-foreground' };
-  
+
   const label = t.has(config.labelKey) ? t(config.labelKey) : config.labelKey;
 
   return (

@@ -1,0 +1,100 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String   @unique @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@map("profiles")
+}
+
+model Patient {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name      String
+  email     String   @unique
+  phone     String
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  bookings Booking[]
+
+  @@map("patients")
+}
+
+model Doctor {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name      String
+  email     String   @unique
+  specialty String?
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  schedules DoctorSchedule[]
+  bookings  Booking[]
+
+  @@map("doctors")
+}
+
+model MedicalService {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name_en   String
+  name_ar   String
+  price     Float
+  category  String?
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@map("medical_services")
+}
+
+model DoctorSchedule {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  doctorId      String   @db.Uuid
+  dayOfWeek     String   // SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY
+  startTime     String   // HH:MM format
+  endTime       String   // HH:MM format
+  slotDuration  Int      @default(30) // in minutes
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  doctor   Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@map("doctor_schedules")
+}
+
+model Appointment {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  patientId         String   @db.Uuid
+  doctorId          String   @db.Uuid
+  scheduleId        String   @db.Uuid
+  appointmentDate   String   // YYYY-MM-DD format - the actual calendar date
+  appointmentTime   String   // HH:MM format
+  service           String   // service name or ID
+  notes             String?
+  status            String   @default("PENDING") // PENDING, CONFIRMED, CANCELLED, COMPLETED
+  createdAt         DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  patient  Patient? @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor   Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  // PRODUCTION-READY: Composite unique constraint prevents double-booking on the same day/schedule
+  @@unique([scheduleId, appointmentDate])
+  // Additional index for faster queries on status
+  @@index([doctorId, appointmentDate])
+  @@index([status])
+
+  @@map("bookings")
+}

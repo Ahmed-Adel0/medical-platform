@@ -6,12 +6,13 @@ import { FooterBottom } from './_components/footer-bottom';
 import { usePathname } from '@/i18n/navigation';
 
 export default function Footer() {
-  const pathname = usePathname();
 
-  if (typeof window !== 'undefined' && pathname?.includes('/dashboard')) {
+  const pathname = usePathname();
+  const isDashboard = pathname?.includes('/dashboard');
+
+  if (isDashboard) {
     return null;
   }
-
   return (
     <footer className="bg-secondary/5 text-foreground border-border/50 border-t">
       {/* Top accent line */}

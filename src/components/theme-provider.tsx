@@ -28,9 +28,11 @@ function applyThemeClass(theme: Theme | undefined) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = React.useState<Theme | undefined>(undefined);
+  const [theme, setThemeState] = React.useState<Theme | undefined>('system');
+  const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
+    setMounted(true);
     try {
       const stored = localStorage.getItem('theme') as Theme | null;
       const initial: Theme = (stored as Theme) || 'system';
@@ -48,7 +50,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         const next = typeof t === 'function' ? (t as any)(prev) : t;
         try {
           localStorage.setItem('theme', next);
-        } catch {}
+        } catch { }
         applyThemeClass(next);
         return next;
       });
@@ -66,7 +68,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 export function useTheme() {
   const ctx = React.useContext(ThemeContext);
   if (!ctx) {
-    return { theme: undefined, setTheme: (_: any) => {} } as ThemeContextValue;
+    return { theme: undefined, setTheme: (_: any) => { } } as ThemeContextValue;
   }
   return ctx;
 }

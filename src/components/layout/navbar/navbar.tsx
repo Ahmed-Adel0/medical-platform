@@ -3,24 +3,20 @@ import { DesktopMenu } from './_components/desktop-menu';
 import { MobileMenu } from './_components/mobile-menu';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { LanguageSwitcher } from './_components/language-switcher';
-import { useTranslations } from 'next-intl';
 import { ModeToggle } from '@/components/shared/mode-toggle';
 import Image from 'next/image';
 import useUser from '@/app/[locale]/hooks/useGetUser';
 import AuthBtns from './_components/navbar-auth-btns';
 import Avatar from './_components/navbar-avatar';
 import { useEffect, useRef, useState } from 'react';
-import useLogin from '@/app/[locale]/(auth)/login/hooks/useLogin';
+import NavbarAvatarMenu from './_components/navbar-avatar-menu';
 
 export default function Navbar() {
-  const t = useTranslations('auth');
+
   const { user } = useUser();
-  console.log(user);
   const pathname = usePathname();
-  const router = useRouter();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
-  const { signOut } = useLogin();
 
   useEffect(() => {
     function onDoc(e: MouseEvent) {
@@ -33,7 +29,7 @@ export default function Navbar() {
   }, []);
 
   // Hide navbar entirely when inside dashboard routes
-  if (typeof window !== 'undefined' && pathname?.includes('/dashboard')) {
+  if (pathname?.includes('/dashboard')) {
     return null;
   }
 
@@ -85,63 +81,7 @@ export default function Navbar() {
                 </button>
 
                 {menuOpen && (
-                  <div className="bg-card absolute right-0 z-50 mt-2 w-48 overflow-hidden rounded-lg border shadow-lg">
-                    <div className="px-4 py-3 text-sm">
-                      <div className="font-medium">{user?.username}</div>
-                      <div className="text-muted-foreground text-xs">
-                        {user?.role}
-                      </div>
-                    </div>
-                    <div className="border-t" />
-                    <div className="flex flex-col p-2">
-                      <button
-                        onClick={() => {
-                          setMenuOpen(false);
-                          router.push('/profile');
-                        }}
-                        className="hover:bg-muted rounded px-3 py-2 text-left text-sm"
-                      >
-                        {t.has?.('profile') ? t('profile' as any) : 'Profile'}
-                      </button>
-
-                      {user?.role === 'ADMIN' && (
-                        <button
-                          onClick={() => {
-                            const current =
-                              localStorage.getItem('assignedReceptionist') ||
-                              '';
-                            const val = prompt(
-                              'Assign receptionist id/email',
-                              current || '',
-                            );
-                            if (val !== null) {
-                              localStorage.setItem('assignedReceptionist', val);
-                              alert('Assigned receptionist updated');
-                            }
-                          }}
-                          className="hover:bg-muted rounded px-3 py-2 text-left text-sm"
-                        >
-                          {t.has?.('assign_receptionist')
-                            ? t('assign_receptionist' as any)
-                            : 'Assign receptionist'}
-                        </button>
-                      )}
-
-                      <button
-                        onClick={() => {
-                          setMenuOpen(false);
-                          try {
-                            signOut();
-                          } catch (e) {
-                            console.error(e);
-                          }
-                        }}
-                        className="text-destructive hover:bg-muted rounded px-3 py-2 text-left text-sm"
-                      >
-                        {t.has?.('logout') ? t('logout' as any) : 'Sign out'}
-                      </button>
-                    </div>
-                  </div>
+                  <NavbarAvatarMenu setMenuOpen={setMenuOpen} />
                 )}
               </div>
             ) : (
