@@ -96,7 +96,7 @@ export default function useBooking() {
             const now = new Date();
             return data.map((b) => {
                 if (
-                    b.status === 'PENDING' || b.status === 'CONFIRMED'
+                    (b.status === 'PENDING' || b.status === 'CONFIRMED')
                     && b.booking_date
                     && b.time_slot
                     && isPastAppointment(b.booking_date, b.time_slot)
