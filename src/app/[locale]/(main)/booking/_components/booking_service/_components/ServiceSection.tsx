@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { Stethoscope, AlertCircle } from 'lucide-react'
 import { ServiceCard } from './ServiceCard'
 import { BookingType } from '../../../schemas/booking.inputs.schema'
+import useDepartment from '@/app/[locale]/(main)/dashboard/r/departments/hooks/useDepartment'
 
 interface MedicalService {
     id: string;
@@ -18,11 +19,11 @@ interface MedicalService {
 
 interface ServiceSectionProps {
     form: UseFormReturn<BookingType>
-    services: MedicalService[]
 }
 
-export function ServiceSection({ form, services }: ServiceSectionProps) {
+export function ServiceSection({ form }: ServiceSectionProps) {
     const t = useTranslations('booking')
+    const { departments } = useDepartment()
 
     return (
         <div className="space-y-4">
@@ -45,11 +46,11 @@ export function ServiceSection({ form, services }: ServiceSectionProps) {
                         <div className="grid sm:grid-cols-2 gap-3">
 
                             {/* map */}
-                            {services.map((s) => (
+                            {departments.map((d) => (
                                 <ServiceCard
-                                    key={s.id}
-                                    service={s}
-                                    isChecked={field.value === s.id}
+                                    key={d.id}
+                                    service={d}
+                                    isChecked={field.value === d.id}
                                     onSelect={(id) => {
                                         field.onChange(id)
                                         form.setValue('doctor_id', '')

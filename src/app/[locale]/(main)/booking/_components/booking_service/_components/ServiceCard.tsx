@@ -29,11 +29,8 @@ export function ServiceCard({ service, isChecked, onSelect }: ServiceCardProps) 
         >
             <FormLabel className="font-medium cursor-pointer leading-none flex-1 flex items-center gap-2 m-0">
                 {isChecked && <CheckCircle2 size={14} className="text-primary shrink-0" />}
-                {service.name_ar}
+                {service.name}
             </FormLabel>
-            <span className="text-xs font-semibold text-muted-foreground">
-                {service.price} ج.م
-            </span>
         </div>
     )
 }

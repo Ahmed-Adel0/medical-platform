@@ -1,8 +1,9 @@
 'use client'
 
 import { UseFormReturn } from 'react-hook-form'
-import { FormControl, FormField, FormItem, FormMessage, FormLabel } from '@/components/ui/form'
-import { cn } from '@/lib/utils' // تأكد من وجود دالة cn لتسهيل دمج الكلاسات
+import { FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
+import { cn } from '@/lib/utils'
+import { CheckCircle2 } from 'lucide-react'
 import useDepartment from '../../../departments/hooks/useDepartment'
 
 interface DepartmentsProps {
@@ -15,35 +16,40 @@ function Departments({ form }: DepartmentsProps) {
     return (
         <FormField
             control={form.control}
-            name="doctorProfile.specialties"
+            name="doctorProfile.specialty"
             render={({ field }) => (
                 <FormItem>
-                    <FormLabel className="text-base">التخصصات المتاحة</FormLabel>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
-                        {departments.map((s) => {
-                            const isSelected = Array.isArray(field.value) && field.value.includes(s.id);
-
+                    <FormLabel className="text-base font-semibold">
+                        القسم الطبي
+                        <span className="mr-1 text-xs text-muted-foreground font-normal">(اختر قسماً واحداً)</span>
+                    </FormLabel>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-3">
+                        {departments.map((dept) => {
+                            const isSelected = field.value === dept.id
                             return (
                                 <div
-                                    key={s.id}
-                                    onClick={() => {
-                                        const currentValues = Array.isArray(field.value) ? field.value : [];
-                                        if (isSelected) {
-                                            field.onChange(currentValues.filter((v: string) => v !== s.id));
-                                        } else {
-                                            field.onChange([...currentValues, s.id]);
+                                    key={dept.id}
+                                    role="radio"
+                                    aria-checked={isSelected}
+                                    tabIndex={0}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                            e.preventDefault()
+                                            field.onChange(dept.id)
                                         }
                                     }}
+                                    onClick={() => field.onChange(dept.id)}
                                     className={cn(
-                                        "cursor-pointer rounded-md border p-4 transition-all duration-200",
+                                        'cursor-pointer rounded-xl border p-4 transition-all duration-200 select-none flex items-center justify-between gap-2',
                                         isSelected
-                                            ? "border-primary bg-primary/5 ring-1 ring-primary"
-                                            : "border-slate-200 hover:bg-slate-50"
+                                            ? 'border-primary bg-primary/5 ring-2 ring-primary/50 shadow-sm'
+                                            : 'border-border hover:border-primary/40 hover:bg-muted/40'
                                     )}
                                 >
-                                    <span className="text-sm font-medium">{s.name}</span>
+                                    <span className="text-sm font-medium leading-tight">{dept.name}</span>
+                                    {isSelected && <CheckCircle2 size={16} className="text-primary shrink-0" />}
                                 </div>
-                            );
+                            )
                         })}
                     </div>
                     <FormMessage />

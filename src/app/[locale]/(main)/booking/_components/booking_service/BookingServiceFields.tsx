@@ -1,8 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useWatch } from 'react-hook-form';
-import { UseFormReturn } from 'react-hook-form';
+import { useState, useEffect, useMemo } from 'react';
+import { useWatch, UseFormReturn } from 'react-hook-form';
 import { ServiceSection } from './_components/ServiceSection';
 import { DoctorSection } from '../DoctorSection';
 import { ScheduleSection } from '../ScheduleSection';
@@ -47,32 +46,29 @@ function getActualDateString(targetDayName: string): string {
 }
 
 export function BookingServiceFields({ form, services, doctors }: BookingServiceFieldsProps) {
-    const selectedServiceId = useWatch({ control: form.control, name: 'service' });
+    const selectedDepartmentId = useWatch({ control: form.control, name: 'department_id' });
     const selectedDoctorId = useWatch({ control: form.control, name: 'doctor_id' });
     const appointmentDate = useWatch({ control: form.control, name: 'appointmentDate' });
+
     const [selectedDayTab, setSelectedDayTab] = useState<string>('');
     const { data: slots = [] } = useSchedule(selectedDoctorId || undefined, appointmentDate || '');
 
-    const availableDoctors = doctors.filter((doc: any) => {
-        if (!selectedServiceId) return true;
-        const directIds = doc.service_ids ?? doc.service_id;
-        if (Array.isArray(directIds)) {
-            return directIds.some((id) => String(id).trim() === selectedServiceId.trim());
-        }
-        const embeddedServices = doc.services ?? doc.medical_services;
-        return Array.isArray(embeddedServices) && embeddedServices.some((s) => String(s.id).trim() === selectedServiceId.trim());
-    });
+    const availableDoctors = useMemo(() => {
+        if (!selectedDepartmentId) return doctors;
+        return doctors.filter((doc: any) => {
+            return String(doc.department_id || '').trim() === String(selectedDepartmentId).trim();
+        });
+    }, [doctors, selectedDepartmentId]);
 
     useEffect(() => {
-        setSelectedDayTab('');
-        form.setValue('appointmentDate', '');
-        form.setValue('date', '');
-        form.setValue('time_slot', '');
-    }, [selectedDoctorId, selectedServiceId, form]);
+        if (selectedDoctorId && !availableDoctors.find(d => d.id === selectedDoctorId)) {
+            form.setValue('doctor_id', '');
+        }
+    }, [selectedDepartmentId, availableDoctors, selectedDoctorId, form]);
 
     return (
         <div className="space-y-8">
-            <ServiceSection form={form} services={services} />
+            <ServiceSection form={form} />
 
             <DoctorSection form={form} availableDoctors={availableDoctors} />
 

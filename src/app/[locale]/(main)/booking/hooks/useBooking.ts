@@ -1,16 +1,13 @@
 'use client';
-
 import { supabaseBrowser } from '@/lib/api/client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
 import useUser from '@/app/[locale]/hooks/useGetUser';
-import { fetchServices } from '@/lib/services/services/fetch-service.service';
-import { fetchDoctorsWithServices } from '@/lib/services/users/doctors/fetch-doctors.service';
 import { SupabaseBookingSchema } from '@/lib/schema/booking/booking.schema';
 import { fetchBookings } from '@/lib/services/booking/fetch-bookings.service';
 import { cancelBooking } from '@/lib/services/booking/cancel-booking.service';
-import { fetchDepartments } from '@/lib/services/departments/fetch-departments.service';
+import { updateBookingStatusWithNotification } from '@/lib/services/booking/update-booking-with-notification';
 import useDoctor from '../../dashboard/r/doctors/hooks/useDoctor';
 
 function isPastAppointment(bookingDate: string, timeSlot: string): boolean {
@@ -28,20 +25,20 @@ export default function useBooking() {
 
     const createBookingMutation = useMutation({
         mutationFn: async (formData: SupabaseBookingSchema) => {
-            if (!user) throw new Error('Unauthorized');
+            if (!user) throw new Error('errors.unauthorized');
 
             if (!formData.schedule_id || !formData.appointmentDate || !/^\d{4}-\d{2}-\d{2}$/.test(formData.appointmentDate)) {
-                throw new Error('incomplete_data');
+                throw new Error('errors.incomplete_data');
             }
 
             const selectedDate = new Date(formData.appointmentDate);
             selectedDate.setHours(0, 0, 0, 0);
             const today = new Date();
             today.setHours(0, 0, 0, 0);
-            if (selectedDate < today) throw new Error('لا يمكن الحجز في تاريخ سابق');
+            if (selectedDate < today) throw new Error('errors.past_date');
 
             if (formData.time_slot && isPastAppointment(formData.appointmentDate, formData.time_slot)) {
-                throw new Error('هذا الموعد قد انتهى، برجاء اختيار موعد آخر');
+                throw new Error('errors.past_appointment');
             }
 
             const { data: conflict } = await supabaseBrowser
@@ -53,7 +50,7 @@ export default function useBooking() {
                 .neq('status', 'CANCELLED')
                 .maybeSingle();
 
-            if (conflict) throw new Error('هذا الموعد تم حجزه للتو، برجاء اختيار موعد آخر');
+            if (conflict) throw new Error('errors.appointment_booked');
 
             const { data: bookingData, error: bookingError } = await supabaseBrowser
                 .from('bookings')
@@ -73,7 +70,7 @@ export default function useBooking() {
                 .select();
 
             if (bookingError) {
-                if (bookingError.code === '23505') throw new Error('هذا الموعد تم حجزه للتو، برجاء اختيار موعد آخر');
+                if (bookingError.code === '23505') throw new Error('errors.appointment_booked');
                 throw bookingError;
             }
 
@@ -85,7 +82,11 @@ export default function useBooking() {
             queryClient.invalidateQueries({ queryKey: ['schedules'] });
             toast.success(t('confirm'), { id: 'booking-action' });
         },
-        onError: (error: Error) => toast.error(error.message, { id: 'booking-action' }),
+        onError: (error: Error) => {
+            const errorKey = error.message.startsWith('errors.') ? error.message : 'errors.service_error';
+            const errorMessage = t(errorKey as any);
+            toast.error(errorMessage, { id: 'booking-action' });
+        },
     });
 
     const { data: bookings = [], isLoading: isLoadingBookings } = useQuery({
@@ -109,15 +110,26 @@ export default function useBooking() {
 
     const updateStatusMutation = useMutation({
         mutationFn: async ({ id, status }: { id: string; status: string }) => {
-            const { error } = await supabaseBrowser.from('bookings').update({ status }).eq('id', id);
-            if (error) throw error;
+            const result = await updateBookingStatusWithNotification({
+                id,
+                status: status as 'PENDING' | 'CONFIRMED' | 'CANCELLED',
+            });
+
+            if (!result.success) {
+                throw new Error(result.error || 'Failed to update booking');
+            }
+
+            return result;
         },
         onMutate: () => toast.loading(t('loading'), { id: 'update-status' }),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['bookings'] });
             toast.success(t('confirm'), { id: 'update-status' });
         },
-        onError: () => toast.error(t('errors.service_error'), { id: 'update-status' }),
+        onError: (error) => {
+            const errorMessage = error instanceof Error ? error.message : t('errors.service_error');
+            toast.error(errorMessage, { id: 'update-status' });
+        },
     });
 
     const cancelBookingMutation = useMutation({

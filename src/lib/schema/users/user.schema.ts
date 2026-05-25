@@ -13,8 +13,7 @@ export const DoctorUserSchema = BaseUserFields.extend({
     role: z.literal('DOCTOR'),
     doctorProfile: z.object({
         licenseNumber: z.string().min(1, "Medical license number is required"),
-        specialties: z.array(z.string().min(1, "Specialty ID cannot be empty"))
-            .min(1, "At least one specialty is required"),
+        specialty: z.string().min(1, "يجب اختيار قسم واحد"),
         experienceYears: z.number().int().min(0, "Years of experience cannot be negative"),
     }),
 });

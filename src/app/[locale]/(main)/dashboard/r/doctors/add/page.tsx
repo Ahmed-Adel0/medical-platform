@@ -7,19 +7,8 @@ import { useTranslations } from 'next-intl';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { z } from 'zod';
-
-import {
-    DoctorUserSchema,
-    UserSchema,
-} from '@/lib/schema/users/user.schema';
-import {
-    Form,
-    FormControl,
-    FormField,
-    FormItem,
-    FormLabel,
-    FormMessage,
-} from '@/components/ui/form';
+import { DoctorUserSchema } from '@/lib/schema/users/user.schema';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import SubmitButton from '@/components/shared/submit-button';
 import { createUserService } from '@/lib/services/users/users/create-user.service';
@@ -36,11 +25,7 @@ const ROLES: { value: Role; label: string }[] = [
 
 const BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as const;
 const SHIFTS = ['MORNING', 'EVENING', 'NIGHT'] as const;
-const SHIFT_LABELS: Record<string, string> = {
-    MORNING: 'صباحي',
-    EVENING: 'مسائي',
-    NIGHT: 'ليلي',
-};
+const SHIFT_LABELS: Record<string, string> = { MORNING: 'صباحي', EVENING: 'مسائي', NIGHT: 'ليلي' };
 
 const DoctorFormSchema = DoctorUserSchema.omit({ id: true, createdAt: true, status: true });
 
@@ -85,34 +70,10 @@ const schemaMap = {
 } as const;
 
 const defaultValuesMap: Record<Role, object> = {
-    DOCTOR: {
-        role: 'DOCTOR',
-        username: '',
-        email: '',
-        imgUrl: '',
-        doctorProfile: { licenseNumber: '', specialties: [], experienceYears: 1 },
-    },
-    PATIENT: {
-        role: 'PATIENT',
-        username: '',
-        email: '',
-        imgUrl: '',
-        patientProfile: { phone: '', dateOfBirth: '', bloodType: undefined },
-    },
-    RECEPTIONIST: {
-        role: 'RECEPTIONIST',
-        username: '',
-        email: '',
-        imgUrl: '',
-        receptionistProfile: { phone: '', shift: 'MORNING' },
-    },
-    ADMIN: {
-        role: 'ADMIN',
-        username: '',
-        email: '',
-        imgUrl: '',
-        adminProfile: { superAdmin: false },
-    },
+    DOCTOR: { role: 'DOCTOR', username: '', email: '', imgUrl: '', doctorProfile: { licenseNumber: '', specialty: '', experienceYears: 1 } },
+    PATIENT: { role: 'PATIENT', username: '', email: '', imgUrl: '', patientProfile: { phone: '', dateOfBirth: '', bloodType: undefined } },
+    RECEPTIONIST: { role: 'RECEPTIONIST', username: '', email: '', imgUrl: '', receptionistProfile: { phone: '', shift: 'MORNING' } },
+    ADMIN: { role: 'ADMIN', username: '', email: '', imgUrl: '', adminProfile: { superAdmin: false } },
 };
 
 export default function AddUserPage() {
@@ -147,12 +108,11 @@ export default function AddUserPage() {
     });
 
     const onSubmit = (data: any) => mutate(data);
-    const onError = (errors: any) => console.log('Form Errors:', errors);
+    const onError = (errors: any) => console.error('Form validation errors:', errors);
 
     return (
         <main className="flex justify-center">
             <div className="w-full space-y-6">
-
                 <div className="flex rounded-xl border border-slate-200 p-1 gap-1 bg-slate-50">
                     {ROLES.map(({ value, label }) => (
                         <button
@@ -173,13 +133,10 @@ export default function AddUserPage() {
 
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit, onError)} className="space-y-6">
-
                         <FormField name="imgUrl" control={form.control} render={({ field }) => (
                             <FormItem>
                                 <FormLabel>رابط الصورة</FormLabel>
-                                <FormControl>
-                                    <Input {...field} value={field.value ?? ''} placeholder="https://..." />
-                                </FormControl>
+                                <FormControl><Input {...field} value={field.value ?? ''} placeholder="https://..." /></FormControl>
                                 <FormMessage />
                             </FormItem>
                         )} />
@@ -214,12 +171,7 @@ export default function AddUserPage() {
                                     <FormItem>
                                         <FormLabel>سنوات الخبرة</FormLabel>
                                         <FormControl>
-                                            <Input
-                                                type="number"
-                                                min={0}
-                                                {...field}
-                                                onChange={(e) => field.onChange(Number(e.target.value))}
-                                            />
+                                            <Input type="number" min={0} {...field} onChange={(e) => field.onChange(Number(e.target.value))} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -249,14 +201,9 @@ export default function AddUserPage() {
                                         <FormItem>
                                             <FormLabel>فصيلة الدم</FormLabel>
                                             <FormControl>
-                                                <select
-                                                    {...field}
-                                                    className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm"
-                                                >
+                                                <select {...field} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm">
                                                     <option value="">اختر فصيلة الدم</option>
-                                                    {BLOOD_TYPES.map((bt) => (
-                                                        <option key={bt} value={bt}>{bt}</option>
-                                                    ))}
+                                                    {BLOOD_TYPES.map((bt) => <option key={bt} value={bt}>{bt}</option>)}
                                                 </select>
                                             </FormControl>
                                             <FormMessage />
@@ -280,17 +227,9 @@ export default function AddUserPage() {
                                         <FormLabel>الوردية</FormLabel>
                                         <div className="flex gap-3">
                                             {SHIFTS.map((shift) => (
-                                                <button
-                                                    key={shift}
-                                                    type="button"
-                                                    onClick={() => field.onChange(shift)}
-                                                    className={[
-                                                        'flex-1 rounded-lg border py-2 text-sm font-medium transition-all duration-200',
-                                                        field.value === shift
-                                                            ? 'border-primary bg-primary/5 text-primary ring-1 ring-primary'
-                                                            : 'border-slate-200 text-slate-500 hover:bg-slate-50',
-                                                    ].join(' ')}
-                                                >
+                                                <button key={shift} type="button" onClick={() => field.onChange(shift)}
+                                                    className={['flex-1 rounded-lg border py-2 text-sm font-medium transition-all duration-200',
+                                                        field.value === shift ? 'border-primary bg-primary/5 text-primary ring-1 ring-primary' : 'border-slate-200 text-slate-500 hover:bg-slate-50'].join(' ')}>
                                                     {SHIFT_LABELS[shift]}
                                                 </button>
                                             ))}
@@ -306,17 +245,10 @@ export default function AddUserPage() {
                                 <FormItem className="flex items-center justify-between rounded-lg border p-4">
                                     <div>
                                         <FormLabel className="text-base">صلاحية المدير الأعلى</FormLabel>
-                                        <p className="text-sm text-muted-foreground">
-                                            يمنح وصولاً كاملاً لجميع الإعدادات
-                                        </p>
+                                        <p className="text-sm text-muted-foreground">يمنح وصولاً كاملاً لجميع الإعدادات</p>
                                     </div>
                                     <FormControl>
-                                        <input
-                                            type="checkbox"
-                                            checked={field.value}
-                                            onChange={(e) => field.onChange(e.target.checked)}
-                                            className="h-4 w-4 accent-primary"
-                                        />
+                                        <input type="checkbox" checked={field.value} onChange={(e) => field.onChange(e.target.checked)} className="h-4 w-4 accent-primary" />
                                     </FormControl>
                                 </FormItem>
                             )} />

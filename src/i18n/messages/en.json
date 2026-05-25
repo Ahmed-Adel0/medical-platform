@@ -374,7 +374,10 @@
       "time_error": "please enter a valid time",
       "incomplete_data": "Booking details are incomplete.",
       "duplicate_error": "Sorry, this appointment is already booked.",
-      "unauthorized": "You must be logged in to book."
+      "unauthorized": "You must be logged in to book.",
+      "past_date": "Cannot book an appointment for a past date.",
+      "past_appointment": "This appointment time has already passed. Please select another time.",
+      "appointment_booked": "This appointment was just booked. Please select another time."
     },
     "placeholders": {
       "email_placeholder": "enter your email",
