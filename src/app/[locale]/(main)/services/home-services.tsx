@@ -1,62 +1,93 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import SectionHeader from '@/components/shared/section-header';
+import { ScrollReveal } from '@/components/shared/scroll-reveal';
 import { ArrowRight } from 'lucide-react';
 import { data } from '../../../../../public/data/data';
-import ServiceCard from './_components/service-card';
+import { ServiceCard } from '@/components/shared/cards/service-card';
 import Container from '@/components/shared/Container';
-import React from 'react';
+import Section from '@/components/shared/section';
+import { Button } from '@/components/ui/button';
 
-async function HomeServices() {
+export default async function HomeServices() {
   const t = await getTranslations('services');
-  const { services } = data
+  const tItems = await getTranslations('services.items');
+  const { services } = data;
+
+  const servicesData = services.map((service, index) => ({
+    ...service,
+    title: tItems(`${service.id}.title` as any),
+    description: tItems(`${service.id}.description` as any),
+    index,
+  }));
 
   return (
-    <section className="relative py-24 md:py-28 overflow-hidden bg-container border-y border-border/30">
+    <Section className="bg-container border-border/30 relative overflow-hidden border-y py-24 md:py-28">
       {/* Subtle background decoration */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 inset-s-1/4 w-80 h-80 bg-primary/5 rounded-full blur-[100px]" />
-        <div className="absolute bottom-0 inset-e-1/4 w-64 h-64 bg-cyan-500/5 rounded-full blur-[100px]" />
+      <div className="pointer-events-none absolute inset-0">
+        <div className="bg-primary/5 absolute inset-s-1/4 top-0 h-80 w-80 rounded-full blur-[100px]" />
+        <div className="absolute inset-e-1/4 bottom-0 h-64 w-64 rounded-full bg-cyan-500/5 blur-[100px]" />
       </div>
 
-      <Container className="mx-auto relative z-10">
+      <Container className="relative z-10 mx-auto">
         {/* Section Header */}
-        <SectionHeader
-          badge={t('section-badge')}
-          title={
-            <>
-              {t('section-title-start')}
-              <span className="text-primary">{t('section-title-highlight')}</span>
-              {t('section-title-end')}
-            </>
-          }
-          subtitle={t('section-subtitle')}
-          theme="light"
-          className="mb-16"
-        />
+        <ScrollReveal yOffset={24}>
+          <SectionHeader
+            badge={t('section-badge')}
+            title={
+              <>
+                {t('section-title-start')}
+                <span className="text-primary">
+                  {t('section-title-highlight')}
+                </span>
+                {t('section-title-end')}
+              </>
+            }
+            subtitle={t('section-subtitle')}
+            theme="light"
+            className="mb-16"
+          />
+        </ScrollReveal>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service) => (
-            <ServiceCard key={service.id} service={service} />
+        <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {servicesData.map((service, index) => (
+            <ScrollReveal
+              key={service.id}
+              delay={index * 0.1}
+              yOffset={36}
+              className="h-full"
+            >
+              <div className="h-full min-h-0 flex-1">
+                <ServiceCard
+                  id={service.id}
+                  title={service.title}
+                  description={service.description}
+                  icon={service.icon.name || 'Stethoscope'}
+                  index={index}
+                />
+              </div>
+            </ScrollReveal>
           ))}
         </div>
 
-        {/* CTA */}
-        <div className="mt-16 text-center">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary text-primary-foreground font-semibold shadow-md shadow-primary/10 hover:bg-primary/95 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 text-sm hover:-translate-y-px active:translate-y-0"
+        <ScrollReveal delay={0.2} yOffset={20} className="mt-16 text-center">
+          <Button
+            asChild
+            variant="default"
+            size="lg"
+            className="rounded-full px-8 py-6"
           >
-            {t('view-all')}
-            <ArrowRight size={16} className="rtl:rotate-180 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-
+            <Link href="/services" className="group">
+              {t('view-all')}
+              <ArrowRight
+                size={16}
+                className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180"
+              />
+            </Link>
+          </Button>
+        </ScrollReveal>
       </Container>
-
-    </section>
+    </Section>
   );
 }
-
-export default React.memo(HomeServices)

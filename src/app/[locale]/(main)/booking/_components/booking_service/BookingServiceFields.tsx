@@ -11,8 +11,7 @@ import { DoctorUser } from '@/lib/schema/users/user.schema';
 
 interface MedicalService {
     id: string;
-    name_ar: string;
-    name_en: string;
+    name: string;
     price: number;
     category?: string;
     [key: string]: any;
@@ -20,7 +19,7 @@ interface MedicalService {
 
 interface BookingServiceFieldsProps {
     form: UseFormReturn<BookingType>;
-    services: MedicalService[];
+    services: any[];
     doctors: DoctorUser[];
 }
 
@@ -46,7 +45,7 @@ function getActualDateString(targetDayName: string): string {
 }
 
 export function BookingServiceFields({ form, services, doctors }: BookingServiceFieldsProps) {
-    const selectedDepartmentId = useWatch({ control: form.control, name: 'department_id' });
+    const selectedDepartmentId = useWatch({ control: form.control, name: 'department_id' as any });
     const selectedDoctorId = useWatch({ control: form.control, name: 'doctor_id' });
     const appointmentDate = useWatch({ control: form.control, name: 'appointmentDate' });
 

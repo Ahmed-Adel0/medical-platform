@@ -1,50 +1,40 @@
-'use client'
-import { Link } from '@/i18n/navigation'
-import Image from 'next/image'
+'use client';
+
+import React from 'react';
+import Image from 'next/image';
 
 interface AvatarProps {
-    imgUrl: string | null;
-    name: string;
-    role: string | 'PATIENT';
-    size?: number;
-    className?: string;
+  imgUrl?: string | null;
+  name?: string | null;
+  size?: number;
+  role?: string;
+  className?: string;
 }
 
-function Avatar({
-    imgUrl,
-    role,
-    name = "User",
-    size = 40,
-    className = ""
+export default function Avatar({
+  imgUrl,
+  name,
+  size = 40,
+  role,
+  className = '',
 }: AvatarProps) {
+  const initial = name ? name.slice(0, 2).toUpperCase() : 'US';
 
-    const avatarInitials = name.trim().charAt(0).toUpperCase();
-    const clientRouter = role.trim().charAt(0).toLocaleLowerCase()
-
-    return (
-        <div
-            className={`relative flex items-center justify-center rounded-full overflow-hidden shrink-0 bg-muted border border-border select-none ${className}`}
-            style={{ width: size, height: size }}
-        >
-            {imgUrl ? (
-                <Image
-                    src={imgUrl}
-                    alt={`${name}'s avatar`}
-                    fill
-                    sizes={`${size}px`}
-                    className="object-cover"
-                    priority={false}
-                />
-            ) : (
-                <span
-                    className="font-medium text-foreground text-center"
-                    style={{ fontSize: size * 0.4 }}
-                >
-                    {avatarInitials}
-                </span>
-            )}
-        </div>
-    )
+  return (
+    <div
+      className={`relative flex items-center justify-center rounded-full overflow-hidden bg-slate-800 text-slate-200 font-bold shrink-0 ${className}`}
+      style={{ width: size, height: size, fontSize: size * 0.35 }}
+    >
+      {imgUrl ? (
+        <Image
+          src={imgUrl}
+          alt={name || 'Avatar'}
+          fill
+          className="object-cover"
+        />
+      ) : (
+        <span>{initial}</span>
+      )}
+    </div>
+  );
 }
-
-export default Avatar

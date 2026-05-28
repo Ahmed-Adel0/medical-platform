@@ -26,7 +26,6 @@ export default async function fetchPatientsService() {
         patientProfile: {
             phone: item.patients?.[0]?.phone || null,
             dateOfBirth: item.patients?.[0]?.date_of_birth || null,
-            bloodType: item.patients?.[0]?.blood_type || null,
         },
     }));
 }

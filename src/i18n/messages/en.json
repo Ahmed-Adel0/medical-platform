@@ -11,6 +11,64 @@
       "secondary": "services"
     }
   },
+  "contactPage": {
+    "title": "Contact Us",
+    "subtitle": "We are glad to answer your inquiries and book your appointments at CMed Dental Clinic branches.",
+    "branch1": {
+      "name": "Riyadh Main Branch",
+      "address": "King Fahd Road, Al Murooj District, Riyadh",
+      "phone": "+966 50 123 4567"
+    },
+    "branch2": {
+      "name": "Jeddah Branch",
+      "address": "Corniche Road, Al Hamra District, Jeddah",
+      "phone": "+966 52 123 4567"
+    },
+    "branch3": {
+      "name": "Dammam Branch",
+      "address": "Prince Mohammed bin Fahd Road, Dammam",
+      "phone": "+966 53 123 4567"
+    },
+    "formTitle": "Book Your Appointment",
+    "formSubtitle": "Fill out the booking form below and our team will contact you to confirm your appointment as soon as possible.",
+    "formCta": "Fill Out the Booking Form"
+  },
+  "worksPage": {
+    "badge": "Case Gallery",
+    "title": "Smiles That Speak for Us",
+    "subtitle": "See the before and after dental treatment and cosmetic results at CMed Specialty Center.",
+    "viewAll": "View all works",
+    "viewBefore": "Before",
+    "cases": {
+      "1": {
+        "title": "Teeth Whitening",
+        "description": "Noticeable shade improvement while keeping a natural look."
+      },
+      "2": {
+        "title": "Alignment & Orthodontics",
+        "description": "Balanced correction for better alignment and a confident smile."
+      },
+      "3": {
+        "title": "Smile Makeover",
+        "description": "A tailored smile design using cosmetic veneers/crowns."
+      },
+      "4": {
+        "title": "Dental Restoration",
+        "description": "Repairing chips and discoloration to restore form and function."
+      }
+    },
+    "categories": {
+      "all": "All",
+      "whitening": "Teeth Whitening",
+      "orthodontics": "Orthodontics",
+      "implants": "Dental Implants",
+      "cosmetic": "Cosmetic Dentistry",
+      "gums": "Gum Treatment",
+      "fillings": "Cosmetic Fillings"
+    },
+    "casesCount": "cases",
+    "empty": "No cases found in this category"
+  },
   "faq": {
     "title": "FAQ",
     "subtitle": "Everything you need to know about our service",
@@ -284,13 +342,16 @@
     "intro-text": "We are a leading healthcare provider dedicated to delivering premium, evidence-based medical care. Our facility is equipped with state-of-the-art technology, and our team is committed to your health and well-being from diagnosis to recovery.",
     "team-title": "Our Medical Team",
     "team-subtitle": "Meet the experts behind our exceptional care.",
+    "view-all": "View All",
     "read-more": "Read Full Profile",
     "single-doctor-title": "About the Doctor",
     "single-doctor-subtitle": "Discover the medical expertise and qualifications ensuring your best healthcare."
   },
   "nav": {
     "home": "Home",
-    "about": "About Doctor",
+    "about": "About",
+    "team": "Team",
+    "works": "Works",
     "services": "Services",
     "faq": "FAQ",
     "contact": "Contact"
@@ -322,14 +383,14 @@
     }
   },
   "doctor": {
-    "section-badge": "Meet Your Doctor",
-    "name": "Dr. Ali Hamed",
-    "title": "Professional Medical Care",
-    "description": "Specializing in providing modern medical care with expertise and full attention to patient comfort.",
-    "section-title": "Expert Care You Can Trust",
-    "section-subtitle": "Led by a board-certified specialist committed to your recovery and wellbeing.",
-    "specialty": "Orthopedic Surgery & Sports Medicine",
-    "bio": "A board-certified orthopedic surgeon with over 15 years of experience in sports medicine and joint reconstruction. Dedicated to personalized, evidence-based care that helps patients recover faster and live better.",
+    "section-badge": "Meet Our Team",
+    "name": "Team of Experts",
+    "title": "CMed Dental Specialty Center",
+    "description": "A team of dental specialists combining experience and professionalism to provide the best care and treatments with the highest international standards.",
+    "section-title": "Our Specialist Dental Team",
+    "section-subtitle": "An elite group of distinguished doctors in all dental specialties to meet your needs efficiently.",
+    "specialty": "Dental Specialties",
+    "bio": "",
     "license": "Medical License",
     "experience": "Years of Experience",
     "education-title": "Education & Training",
@@ -351,11 +412,13 @@
       "branches": "Clinic Branches"
     },
     "cta": "Book a Consultation",
+    "view-team": "View Full Medical Team",
     "page-title": "Doctor Profile",
     "page-subtitle": "Transparency, Expertise, and Trust"
   },
   "booking": {
     "title": " Book Your Appointment",
+    "page-subtitle": "Choose the service, doctor, and time that works for you, and our team will confirm your booking.",
     "details": {
       "name": "Full Name",
       "phone": "Phone Number",
@@ -434,6 +497,7 @@
       "departments": "Departments",
       "doctors": "Doctors",
       "services": "Services",
+      "works": "works",
       "reviews": "Reviews",
       "patients": "Patients",
       "analytics": "Analytics",
@@ -691,6 +755,35 @@
         "Apr": "Apr",
         "May": "May"
       }
+    }
+  },
+  "clinic_stats": {
+    "badge": "By The Numbers",
+    "title": "Our Achievements Speak for Themselves",
+    "subtitle": "Real numbers that reflect the trust of our patients and the excellence of our medical team over the years",
+    "patients": {
+      "label": "Happy Patients",
+      "suffix": "+"
+    },
+    "experience": {
+      "label": "Years of Experience",
+      "suffix": "+"
+    },
+    "branches": {
+      "label": "Specialized Branches",
+      "suffix": ""
+    },
+    "satisfaction": {
+      "label": "Patient Satisfaction",
+      "suffix": "%"
+    },
+    "specialists": {
+      "label": "Specialist Doctors",
+      "suffix": "+"
+    },
+    "awards": {
+      "label": "Medical Excellence Awards",
+      "suffix": "+"
     }
   }
 }

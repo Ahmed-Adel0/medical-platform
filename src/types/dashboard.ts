@@ -105,9 +105,17 @@ export type ReviewStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
 export type Review = {
   id: string;
-  userId: string;        // the auth user who submitted the review
+  userId?: string;        // the auth user who submitted the review
+  patientId?: string;
+  patientName?: string;
+  patientAvatar?: string | null;
+  doctorId?: string;
+  doctorName?: string;
+  clinicId?: string;
+  clinicName?: string;
   rating: number;        // 1–5
-  description: string | null;
+  description?: string | null;
+  comment?: string | null;
   status: ReviewStatus;  // default: PENDING
   createdAt: string;
 };

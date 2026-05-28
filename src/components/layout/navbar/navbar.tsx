@@ -1,96 +1,98 @@
 'use client';
 import { DesktopMenu } from './_components/desktop-menu';
 import { MobileMenu } from './_components/mobile-menu';
-import { Link, usePathname, useRouter } from '@/i18n/navigation';
+import { Link } from '@/i18n/navigation';
 import { LanguageSwitcher } from './_components/language-switcher';
+import { useTranslations } from 'next-intl';
 import { ModeToggle } from '@/components/shared/mode-toggle';
 import Image from 'next/image';
+import { Button } from '@/components/ui/button';
 import useUser from '@/app/[locale]/hooks/useGetUser';
-import AuthBtns from './_components/navbar-auth-btns';
-import Avatar from './_components/navbar-avatar';
-import { useEffect, useRef, useState } from 'react';
-import NavbarAvatarMenu from './_components/navbar-avatar-menu';
+import Avatar from '@/components/layout/navbar/_components/navbar-avatar';
 
 export default function Navbar() {
+  const authT = useTranslations('auth');
+  const { user, isLoading } = useUser();
 
-  const { user } = useUser();
-  const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState<boolean>(false);
-  const menuRef = useRef<HTMLDivElement | null>(null);
+  const isLoggedIn = !isLoading && !!user;
+  const isGuest = !isLoading && !user;
 
-  useEffect(() => {
-    function onDoc(e: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setMenuOpen(false);
-      }
-    }
-    document.addEventListener('click', onDoc);
-    return () => document.removeEventListener('click', onDoc);
-  }, []);
-
-  // Hide navbar entirely when inside dashboard routes
-  if (pathname?.includes('/dashboard')) {
-    return null;
-  }
+  const dashboardHref =
+    user?.role === 'ADMIN' || user?.role === 'RECEPTIONIST'
+      ? '/dashboard/r'
+      : '/dashboard/p';
 
   return (
-    <header className="border-border/80 bg-background/80 sticky top-0 z-50 w-full border-b backdrop-blur-md transition-all duration-300">
-      <div className="container mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Left: Logo Section */}
+    <header className="pointer-events-none fixed top-4 z-50 w-full px-4 xl:px-20">
+      <div className="border-border/50 bg-background/70 hover:border-primary/20 pointer-events-auto container mx-auto flex items-center justify-between rounded-full border px-5 py-2.5 shadow-lg backdrop-blur-md transition-all duration-300 hover:shadow-xl">
+        {/* Logo */}
         <div className="flex items-center">
           <Link
             href="/"
-            className="flex items-center gap-2 transition-opacity hover:opacity-90"
+            className="group flex items-center transition-opacity hover:opacity-90"
           >
             <Image
               src="/assets/images/logo.png"
-              alt="Logo"
-              width={130}
-              height={44}
-              className="h-9 w-auto object-contain"
+              alt="CMed"
+              width={120}
+              height={40}
+              className="h-8 w-auto object-contain sm:h-9"
               priority
             />
           </Link>
         </div>
 
-        {/* Center: Desktop Navigation Menu */}
-        <nav className="hidden flex-1 items-center justify-center md:flex">
+        {/* Desktop Nav */}
+        <nav className="bg-secondary/5 border-border/30 mx-8 hidden flex-1 items-center justify-center rounded-full border px-6 py-1.5 lg:flex">
           <DesktopMenu />
         </nav>
 
-        {/* Right: Actions & CTA Section */}
+        {/* Right Actions */}
         <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-3 md:flex">
+          {/* Guest: Login + Register */}
+          {isGuest && (
+            <div className="mr-2 hidden items-center gap-2 lg:flex rtl:mr-0 rtl:ml-2">
+              <Button
+                asChild
+                variant="ghost"
+                className="text-foreground hover:text-primary px-4 font-medium"
+              >
+                <Link href="/login">{authT('login.title')}</Link>
+              </Button>
+              <Button
+                asChild
+                className="rounded-full px-5 font-medium shadow-md"
+              >
+                <Link href="/register">{authT('login.signup')}</Link>
+              </Button>
+            </div>
+          )}
+
+          {/* Logged in: Avatar → Dashboard */}
+          {isLoggedIn && (
+            <Link
+              href={dashboardHref}
+              className="border-primary/20 bg-primary/5 text-primary hover:bg-primary/10 mr-2 hidden items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors lg:flex rtl:mr-0 rtl:ml-2"
+            >
+              <Avatar
+                imgUrl={user?.img_url}
+                name={user?.username}
+                size={28}
+                role={user?.role}
+              />
+              <span className="max-w-[100px] truncate">{user?.username}</span>
+            </Link>
+          )}
+
+          <div className="bg-secondary/5 border-border/30 hidden items-center gap-3 rounded-full border p-1 lg:flex">
             <ModeToggle />
             <LanguageSwitcher />
-            <div className="bg-border/80 mx-2 h-6 w-[1px]" />
-
-            {user ? (
-              <div className="relative" ref={menuRef}>
-                <button
-                  onClick={() => setMenuOpen((s) => !s)}
-                  className="flex items-center gap-2 rounded-full p-1"
-                  aria-label="Account"
-                >
-                  <Avatar
-                    imgUrl={user?.imgUrl}
-                    role={user?.role}
-                    name={user?.username}
-                    className=""
-                  />
-                </button>
-
-                {menuOpen && (
-                  <NavbarAvatarMenu setMenuOpen={setMenuOpen} />
-                )}
-              </div>
-            ) : (
-              <AuthBtns />
-            )}
           </div>
 
-          {/* Mobile Navigation Trigger */}
-          <MobileMenu />
+          {/* Mobile Nav */}
+          <div className="bg-secondary/5 border-border/30 flex items-center rounded-full border p-1 lg:hidden">
+            <MobileMenu />
+          </div>
         </div>
       </div>
     </header>

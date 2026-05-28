@@ -77,7 +77,7 @@ export function DashboardHeader({
       if (!n.read) {
         try {
           // eslint-disable-next-line no-new
-          new Notification(n.patientName, {
+          new Notification(n.patientName || 'Notification', {
             body: n.comment || 'New notification',
             tag: n.id,
           });

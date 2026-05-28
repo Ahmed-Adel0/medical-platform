@@ -1,4 +1,3 @@
-
 import DoctorAvatar from '../../_components/doctor-profile/_components/doctor-avatar';
 import DoctorBio from '../../_components/doctor-profile/_components/doctor-bio';
 import DoctorStatsGrid from '../../_components/doctor-profile/_components/doctor-stats';
@@ -20,6 +19,7 @@ interface DoctorPageContentProps {
     cases: string;
     surgeries: string;
     branches: string;
+    experience: string;
   };
 }
 
@@ -34,13 +34,13 @@ export default function DoctorPageContent({
   certificationsTitle,
   statsLabels,
 }: DoctorPageContentProps) {
-  const { doctor_profile, doctor_stats } = data.doctor
+  const { doctor_profile, doctor_stats } = data.doctor;
 
   return (
-    <div className="container mx-auto px-4 xl:px-20 py-16 sm:py-20 relative z-10">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+    <div className="container relative z-10 mx-auto px-4 py-16 sm:py-20 xl:px-20">
+      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
         {/* LEFT */}
-        <div className="flex flex-col items-center lg:items-start gap-8 lg:sticky lg:top-24">
+        <div className="flex flex-col items-center gap-8 lg:sticky lg:top-24 lg:items-start">
           <DoctorAvatar image={doctor_profile.image} name={name} />
           <DoctorStatsGrid
             stats={doctor_stats}

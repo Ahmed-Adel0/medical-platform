@@ -5,11 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Brand Colors */
-  --color-brand-primary: #0B63E5;
-  --color-brand-secondary: #0F172A;
-  --color-brand-muted: #E2E8F0;
-  --color-brand-bg: #F8FAFC;
+  /* Brand Colors — CMed Dental */
+  --color-brand-primary: #1A6FD4;    /* Royal medical blue */
+  --color-brand-secondary: #0D1B3E;  /* Deep navy for headings */
+  --color-brand-accent: #E8A838;     /* Pearl gold for highlights */
+  --color-brand-muted: #EBF2FF;      /* Soft blue-white for sections */
+  --color-brand-bg: #F8FAFF;         /* Clean white-blue background */
+  --color-brand-teal: #0B9EA7;       /* Teal accent */
 
   /* Custom Spacing System */
   --spacing-section-sm: 4rem;
@@ -64,80 +66,80 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ─── Light Mode ──────────────────────────────────────────────────────────── */
+/* ─── CMed Dental — Light Mode ──────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #0F172A;
-  --card: #f4f4f490;
-  --card-foreground: #0F172A;
-  --popover: #ffffff;
-  --container: oklch(98.415% 0.00352 248.585 / 0.51);
-  --popover-foreground: #0F172A;
-  --primary: #0B63E5;
-  --primary-foreground: #ffffff;
-  --secondary: #EFF6FF;
-  --secondary-foreground: #0B63E5;
-  --muted: #F8FAFC;
-  --muted-foreground: #64748B;
-  --accent: #EFF6FF;
-  --accent-foreground: #0B63E5;
+  --background: #F8FFFE;
+  --foreground: #0A1628;
+  --card: #FFFFFF;
+  --card-foreground: #0A1628;
+  --popover: #FFFFFF;
+  --container: rgba(240, 253, 254, 0.65);
+  --popover-foreground: #0A1628;
+  --primary: #0891B2;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F0FDFE;
+  --secondary-foreground: #0891B2;
+  --muted: #ECFEFF;
+  --muted-foreground: #5A6A85;
+  --accent: #E8A838;
+  --accent-foreground: #0A1628;
   --destructive: #ef4444;
-  --border: #E2E8F0;
-  --input: #E2E8F0;
-  --ring: #0B63E5;
-  --chart-1: #0B63E5;
-  --chart-2: #3B82F6;
-  --chart-3: #1E3A8A;
-  --chart-4: #EFF6FF;
-  --chart-5: #e1e8db;
+  --border: #A5F3FC;
+  --input: #A5F3FC;
+  --ring: #0891B2;
+  --chart-1: #0891B2;
+  --chart-2: #0B9EA7;
+  --chart-3: #E8A838;
+  --chart-4: #6366f1;
+  --chart-5: #10b981;
   --radius: 0.75rem;
-  --sidebar: #F8FAFC;
-  --sidebar-foreground: #0F172A;
-  --sidebar-primary: #0B63E5;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #EFF6FF;
-  --sidebar-accent-foreground: #0B63E5;
-  --sidebar-border: #E2E8F0;
-  --sidebar-ring: #0B63E5;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0A1628;
+  --sidebar-primary: #0891B2;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F0FDFE;
+  --sidebar-accent-foreground: #0891B2;
+  --sidebar-border: #A5F3FC;
+  --sidebar-ring: #0891B2;
 }
 
-/* ─── Dark Mode ───────────────────────────────────────────────────────────── */
+/* ─── Dark Mode — True Dark System ─────────────── */
 .dark {
-  --background: #030712;
-  --foreground: #F9FAFB;
-  --card: #111827;
-  --container: oklch(12.985% 0.04254 265.146 / 0.796);
-  --card-foreground: #F9FAFB;
-  --popover: #111827;
-  --popover-foreground: #F9FAFB;
-  --primary: #3B82F6;
-  --primary-foreground: #ffffff;
-  --secondary: #1F2937;
-  --secondary-foreground: #3B82F6;
-  --muted: #1F2937;
-  --muted-foreground: #9CA3AF;
-  --accent: #1F2937;
-  --accent-foreground: #3B82F6;
+  --background: #040F1A;
+  --foreground: #E2F8FF;
+  --card: #071523;
+  --card-foreground: #E2F8FF;
+  --container: rgba(12, 36, 56, 0.65);
+  --popover: #071523;
+  --popover-foreground: #E2F8FF;
+  --primary: #22D3EE;
+  --primary-foreground: #040F1A;
+  --secondary: #0C2438;
+  --secondary-foreground: #22D3EE;
+  --muted: #0C2438;
+  --muted-foreground: #7CB9CC;
+  --accent: #FBBF24;
+  --accent-foreground: #040F1A;
   --destructive: #ef4444;
-  --border: #1F2937;
-  --input: #1F2937;
-  --ring: #3B82F6;
-  --chart-1: #3B82F6;
-  --chart-2: #60A5FA;
-  --chart-3: #2dd4bf;
-  --chart-4: #a78bfa;
-  --chart-5: #fbbf24;
-  --sidebar: #111827;
-  --sidebar-foreground: #F9FAFB;
-  --sidebar-primary: #3B82F6;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1F2937;
-  --sidebar-accent-foreground: #3B82F6;
-  --sidebar-border: #1F2937;
-  --sidebar-ring: #3B82F6;
+  --border: #1A4A60;
+  --input: #1A4A60;
+  --ring: #22D3EE;
+  --chart-1: #22D3EE;
+  --chart-2: #0B9EA7;
+  --chart-3: #FBBF24;
+  --chart-4: #6366f1;
+  --chart-5: #10b981;
+  --sidebar: #071523;
+  --sidebar-foreground: #E2F8FF;
+  --sidebar-primary: #22D3EE;
+  --sidebar-primary-foreground: #040F1A;
+  --sidebar-accent: #0C2438;
+  --sidebar-accent-foreground: #22D3EE;
+  --sidebar-border: #1A4A60;
+  --sidebar-ring: #22D3EE;
 }
 
-/* ─── Base Layer ──────────────────────────────────────────────────────────── */
+/* ─── Base Layer ─────────────────────────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -155,7 +157,7 @@
   h4,
   h5,
   h6 {
-    @apply font-sans tracking-tight text-foreground/90;
+    @apply text-foreground/90 font-sans tracking-tight;
     font-weight: 700;
   }
 
@@ -202,24 +204,21 @@
   }
 }
 
-/* ─── Utilities ───────────────────────────────────────────────────────────── */
+/* ─── Utilities ──────────────────────────────────────────────────────────────── */
 @layer utilities {
-
-  /* ── CTA Pulse animation ── */
+  /* ── CTA Pulse animation (CMed blue) ── */
   @keyframes cta-pulse {
     0% {
       transform: scale(1);
-      box-shadow: 0 0 0 0 rgba(3, 105, 161, 0.45);
+      box-shadow: 0 0 0 0 rgba(26, 111, 212, 0.4);
     }
-
     70% {
       transform: scale(1.04);
-      box-shadow: 0 0 0 14px rgba(3, 105, 161, 0);
+      box-shadow: 0 0 0 14px rgba(26, 111, 212, 0);
     }
-
     100% {
       transform: scale(1);
-      box-shadow: 0 0 0 0 rgba(3, 105, 161, 0);
+      box-shadow: 0 0 0 0 rgba(26, 111, 212, 0);
     }
   }
 
@@ -229,17 +228,9 @@
 
   /* ── Float animation ── */
   @keyframes float {
-    0% {
-      transform: translateY(0px);
-    }
-
-    50% {
-      transform: translateY(-6px);
-    }
-
-    100% {
-      transform: translateY(0px);
-    }
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
   }
 
   .animate-float {
@@ -248,18 +239,26 @@
 
   /* ── Gradient text utility ── */
   .gradient-text {
-    background: linear-gradient(135deg, var(--color-primary) 0%, #0ea5e9 100%);
+    background: linear-gradient(135deg, #1A6FD4 0%, #0B9EA7 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* ── Glass card ── */
+  /* ── Gold gradient text ── */
+  .gradient-text-gold {
+    background: linear-gradient(135deg, #E8A838 0%, #f5c842 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Glass card (light) ── */
   .glass-card {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(214, 228, 247, 0.8);
   }
 
   /* ── Section divider gradient ── */
@@ -275,7 +274,19 @@
 
   .form-input-enhanced:focus {
     border-color: var(--color-ring);
-    box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.12);
+    box-shadow: 0 0 0 3px rgba(26, 111, 212, 0.12);
     outline: none;
+  }
+
+  /* ── Shimmer effect for cards ── */
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(26, 111, 212, 0.08) 50%, transparent 100%);
+    background-size: 200% auto;
+    animation: shimmer 2.5s linear infinite;
   }
 }

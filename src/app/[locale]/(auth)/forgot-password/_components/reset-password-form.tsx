@@ -1,135 +1,122 @@
 'use client';
 
-import React from 'react';
-import { SubmitHandler, useForm } from 'react-hook-form';
-import { useTranslations } from 'next-intl';
-
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import {
-  ResetPasswordFormFields,
-  resetSchema,
-} from '@/lib/schema/forgot-password/reset-password';
-import { zodResolver } from '@hookform/resolvers/zod';
-import SubmitButton from '@/components/shared/submit-button';
+import { useEffect, useState } from 'react';
+import { supabaseBrowser } from '@/lib/api/client';
+import { toast } from 'sonner';
 import { useRouter } from '@/i18n/navigation';
+import { Loader2 } from 'lucide-react';
 
-export default function ResetPasswordForm() {
-  // Translation
-  const t = useTranslations('auth');
+// هذه الصفحة على المسار: /reset-password
+// Supabase بيعمل redirect ليها بعد الضغط على لينك الإيميل
+// مع access_token في الـ URL hash تلقائياً
 
-  // Navigation
+export default function ResetPasswordPage() {
   const router = useRouter();
+  const [ready, setReady] = useState(false);
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  // Form
-  const form = useForm({
-    mode: 'all',
-    resolver: zodResolver(resetSchema(t)),
-    defaultValues: {
-      confirmPassword: '',
-      newPassword: '',
-    },
-  });
+  useEffect(() => {
+    const {
+      data: { subscription },
+    } = supabaseBrowser.auth.onAuthStateChange((event, session) => {
+      console.log('event:', event, 'session:', session);
+      if (event === 'SIGNED_IN' && session) {
+        setReady(true);
+      }
+    });
 
-  //   !todo Replace with API states when backend integration is ready
-  const error = null;
-  const isPending = false;
+    return () => subscription.unsubscribe();
+  }, []);
 
-  // Function
-  const onsubmit: SubmitHandler<ResetPasswordFormFields> = (data) => {
-    console.log(data);
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+
+    if (password.length < 6) {
+      toast.error('كلمة المرور لازم تكون 6 أحرف على الأقل');
+      return;
+    }
+    if (password !== confirm) {
+      toast.error('كلمتا المرور غير متطابقتين');
+      return;
+    }
+
+    setLoading(true);
+    const { error } = await supabaseBrowser.auth.updateUser({ password });
+    setLoading(false);
+
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+
+    toast.success('تم تغيير كلمة المرور بنجاح');
     router.push('/login');
-  };
+  }
+
+  if (!ready) {
+    return (
+      <div className="bg-background flex min-h-screen items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <Loader2 className="text-primary h-8 w-8 animate-spin" />
+          <p className="text-muted-foreground text-sm">
+            جاري التحقق من الرابط...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <section className="flex w-full flex-1 flex-col justify-center gap-6">
-      {/* Title Part */}
-      <div className="flex flex-col border-b border-zinc-200">
-        <h1 className="text-xl font-semibold text-zinc-800 first-letter:uppercase sm:text-2xl dark:text-zinc-50">
-          {t('reset-password.create-new-password')}
-        </h1>
-        <p className="pb-3 text-sm font-normal text-zinc-800 first-letter:capitalize sm:text-base dark:text-zinc-50">
-          {t('reset-password.reset-text')}
-        </p>
-      </div>
+    <div className="bg-background flex min-h-screen items-center justify-center px-4">
+      <div className="border-border bg-card w-full max-w-md rounded-2xl border p-8 shadow-sm">
+        <div className="border-border mb-6 border-b pb-4">
+          <h1 className="text-foreground text-xl font-bold">
+            تعيين كلمة مرور جديدة
+          </h1>
+          <p className="text-muted-foreground mt-1 text-sm">
+            أدخل كلمة المرور الجديدة وتأكيدها
+          </p>
+        </div>
 
-      {/* Form  */}
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onsubmit)}>
-          <div className="space-y-3">
-            {/* Password Field */}
-            <FormField
-              name="newPassword"
-              control={form.control}
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-zinc-800 dark:text-zinc-50">
-                    {t('reset-password.form.password.old-password')}
-                  </FormLabel>
-                  {/* Field */}
-                  <FormControl>
-                    {/* Input */}
-                    <Input
-                      {...field}
-                      type="password"
-                      placeholder={'********'}
-                      className="w-full text-black placeholder:text-zinc-400 dark:text-zinc-50"
-                    />
-                  </FormControl>
-
-                  {/* Feedback */}
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            {/* New Password Field */}
-            <FormField
-              name="confirmPassword"
-              control={form.control}
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-zinc-800 dark:text-zinc-50">
-                    {t('reset-password.form.password.new-password')}
-                  </FormLabel>
-                  {/* Field */}
-                  <FormControl>
-                    {/* Input */}
-
-                    <Input
-                      {...field}
-                      type="password"
-                      placeholder={'********'}
-                      className="w-full text-black placeholder:text-zinc-400 dark:text-zinc-50"
-                    />
-
-                    {/* Toggle Password Button */}
-                  </FormControl>
-
-                  {/* Feedback */}
-                  <FormMessage />
-                </FormItem>
-              )}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="text-foreground mb-1.5 block text-sm font-medium">
+              كلمة المرور الجديدة
+            </label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="********"
+              className="border-border bg-background text-foreground placeholder:text-muted-foreground focus:border-primary w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none"
             />
           </div>
-          {/* Submit Button */}
-          <SubmitButton
-            isSubmitting={form.formState.isSubmitting}
-            isValid={form.formState.isValid}
-            text="auth.reset-password.form.submit.reset"
-            error={error}
-            isPending={isPending}
-            loading="auth.forget-password.form.submit.loading"
-          />
+
+          <div>
+            <label className="text-foreground mb-1.5 block text-sm font-medium">
+              تأكيد كلمة المرور
+            </label>
+            <input
+              type="password"
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              placeholder="********"
+              className="border-border bg-background text-foreground placeholder:text-muted-foreground focus:border-primary w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="bg-primary text-primary-foreground hover:bg-primary/90 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-medium transition-colors disabled:opacity-60"
+          >
+            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+            حفظ كلمة المرور
+          </button>
         </form>
-      </Form>
-    </section>
+      </div>
+    </div>
   );
 }

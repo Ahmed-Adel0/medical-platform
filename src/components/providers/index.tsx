@@ -3,7 +3,7 @@ import { Toaster } from '../ui/sonner';
 import ReactQueryProvider from './components/react-query-provider';
 import UserEmailProvider from './app/forget-password/email-provider';
 
-import { ThemeProvider } from '../theme-provider';
+import { ThemeProvider } from 'next-themes';
 
 type Props = {
   children: React.ReactNode;
@@ -13,7 +13,7 @@ type Props = {
 export default async function RootLayout({ children }: Props) {
   return (
     <NextIntlClientProvider>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
         <ReactQueryProvider>
           <Toaster />
           <UserEmailProvider>{children}</UserEmailProvider>

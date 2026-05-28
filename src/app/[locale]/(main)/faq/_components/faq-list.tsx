@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import { CategoryBadge } from './faq-category-badge';
 import { AccordionItem } from './faq-accordion-items';
 import Empty from '@/components/shared/empty';
-import { container, faqList, itemVar } from '@/lib/animations/faq-animation';
+import { container, itemVar } from '@/lib/animations/faq-animation';
 import { data } from '../../../../../../public/data/data';
 
 export default function FaqList() {
@@ -38,13 +38,7 @@ export default function FaqList() {
   }, [activeCategory, search, tItems]);
 
   return (
-    <motion.section
-      variants={faqList}
-      initial="hidden"
-      animate="show"
-      className="relative overflow-hidden pt-5"
-    >
-      <div className="container mx-auto max-w-3xl px-4">
+    <div className="mx-auto max-w-3xl">
         {/* Search bar */}
         <div className="relative mb-8">
           <Search className="text-muted-foreground absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2" />
@@ -100,7 +94,7 @@ export default function FaqList() {
         </p>
 
         {/* FAQ accordion */}
-        <div className='max-h-170 overflow-y-auto'>
+        <div className="max-h-170 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {filtered.length > 0 ? (
             <motion.div
               variants={container}
@@ -127,7 +121,6 @@ export default function FaqList() {
             />
           )}
         </div>
-      </div>
-    </motion.section>
+    </div>
   );
 }

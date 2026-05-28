@@ -1,100 +1,102 @@
 'use client';
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CalendarDays, Clock, User, XCircle, RefreshCw, Loader2 } from 'lucide-react';
+import { CalendarDays, Clock, User, XCircle, Loader2 } from 'lucide-react';
 import useBooking from '../../../booking/hooks/useBooking';
 
 interface PatientBookingsProps {
   variants: any;
 }
 
-// الـ Status Mapping خليه زي ما هو
-const statusColors = {
-  pending: 'text-amber-400 bg-amber-400/10 border-amber-400/20',
-  confirmed: 'text-blue-400 bg-blue-400/10 border-blue-400/20',
-  completed: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20',
-  cancelled: 'text-rose-400 bg-rose-400/10 border-rose-400/20',
-  rescheduled: 'text-purple-400 bg-purple-400/10 border-purple-400/20',
+const statusStyles = {
+  pending:     'bg-amber-50   text-amber-800   border-amber-200   dark:bg-amber-900/20  dark:text-amber-300  dark:border-amber-800/40',
+  confirmed:   'bg-blue-50    text-blue-800    border-blue-200    dark:bg-blue-900/20   dark:text-blue-300   dark:border-blue-800/40',
+  completed:   'bg-green-50   text-green-800   border-green-200   dark:bg-green-900/20  dark:text-green-300  dark:border-green-800/40',
+  cancelled:   'bg-red-50     text-red-800     border-red-200     dark:bg-red-900/20    dark:text-red-300    dark:border-red-800/40',
+  rescheduled: 'bg-purple-50  text-purple-800  border-purple-200  dark:bg-purple-900/20 dark:text-purple-300 dark:border-purple-800/40',
 };
 
-const statusTranslation = {
-  pending: 'قيد الانتظار',
-  confirmed: 'مؤكد',
-  completed: 'مكتمل',
-  cancelled: 'ملغي',
+const statusLabels = {
+  pending:     'قيد الانتظار',
+  confirmed:   'مؤكد',
+  completed:   'مكتمل',
+  cancelled:   'ملغي',
   rescheduled: 'مُعاد جدولته',
 };
 
 export default function PatientBookings({ variants }: PatientBookingsProps) {
-  // استخدام البيانات الحقيقية من السيرفر
   const { bookings, cancelBooking, isLoading, isUpdating } = useBooking();
 
   return (
     <motion.div
       variants={variants}
-      className="mt-6 rounded-3xl border border-slate-800/80 bg-slate-900/40 p-6 shadow-xl backdrop-blur-xl md:p-8"
+      className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8"
     >
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="rounded-2xl border border-blue-500/20 bg-blue-500/10 p-3 text-blue-400">
-            <CalendarDays className="h-5 w-5" />
+          <div className="rounded-xl border border-primary/20 bg-primary/10 p-2.5 text-primary">
+            <CalendarDays className="h-4 w-4" />
           </div>
-          <h3 className="text-xl font-bold text-slate-200">سجل المواعيد والحجوزات</h3>
+          <h3 className="text-lg font-bold text-foreground">سجل الحجوزات</h3>
         </div>
-        {isLoading && <Loader2 className="h-5 w-5 animate-spin text-blue-400" />}
+        {isLoading && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         <AnimatePresence>
           {bookings.map((booking: any) => (
             <motion.div
               key={booking.id}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800/50 bg-slate-950/50 p-5 transition-colors hover:border-slate-700/60 md:flex-row md:items-center"
+              exit={{ opacity: 0, scale: 0.97 }}
+              className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-secondary/40 p-4 transition-colors hover:border-primary/20 hover:bg-secondary/70 md:flex-row md:items-center"
             >
               <div className="flex-1 space-y-2">
-                <div className="flex flex-wrap items-center gap-3">
-                  <h4 className="font-bold text-slate-200">{booking.service}</h4>
-                  <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusColors[booking.status as keyof typeof statusColors] || statusColors.pending}`}>
-                    {statusTranslation[booking.status as keyof typeof statusTranslation] || booking.status}
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="text-sm font-bold text-foreground">{booking.service}</h4>
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                      statusStyles[booking.status as keyof typeof statusStyles] ?? statusStyles.pending
+                    }`}
+                  >
+                    {statusLabels[booking.status as keyof typeof statusLabels] ?? booking.status}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-4 text-sm text-slate-400">
-                  <div className="flex items-center gap-1.5">
-                    <User className="h-4 w-4 text-slate-500" />
+                <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+                  <span className="flex items-center gap-1.5">
+                    <User className="h-3.5 w-3.5" />
                     {booking.doctor_name || 'طبيب'}
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <CalendarDays className="h-4 w-4 text-slate-500" />
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <CalendarDays className="h-3.5 w-3.5" />
                     {booking.booking_date}
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="h-4 w-4 text-slate-500" />
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5" />
                     {booking.time_slot}
-                  </div>
+                  </span>
                 </div>
               </div>
 
-              <div className="mt-2 flex items-center gap-2 md:mt-0">
-                {booking.status === 'pending' && (
-                  <button
-                    disabled={isUpdating}
-                    onClick={() => cancelBooking(booking.id)}
-                    className="flex items-center gap-1.5 rounded-xl border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-400 transition-all hover:bg-rose-500/20 disabled:opacity-50"
-                  >
-                    <XCircle className="h-4 w-4" />
-                    إلغاء
-                  </button>
-                )}
-              </div>
+              {booking.status === 'pending' && (
+                <button
+                  disabled={isUpdating}
+                  onClick={() => cancelBooking(booking.id)}
+                  className="flex items-center gap-1.5 rounded-xl border border-destructive/20 bg-destructive/5 px-3 py-2 text-xs font-medium text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-50"
+                >
+                  <XCircle className="h-3.5 w-3.5" />
+                  إلغاء
+                </button>
+              )}
             </motion.div>
           ))}
         </AnimatePresence>
 
         {!isLoading && bookings.length === 0 && (
-          <div className="py-8 text-center text-slate-500">لا توجد حجوزات لعرضها.</div>
+          <p className="py-8 text-center text-sm text-muted-foreground">
+            لا توجد حجوزات لعرضها.
+          </p>
         )}
       </div>
     </motion.div>

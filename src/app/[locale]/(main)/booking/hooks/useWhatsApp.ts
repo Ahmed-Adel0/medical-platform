@@ -16,7 +16,7 @@ function useWhatsApp() {
 • ${data.service}
 
 📅 التاريخ: ${data.date}
-⏰ الوقت: ${data.time}
+⏰ الوقت: ${data.time_slot || ''}
 
 📝 ملاحظات:
 ${data.note?.trim() ? data.note : "لا يوجد"}

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef, ReactNode, useState, useEffect } from "react";
+import { useRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface ScrollRevealProps {
@@ -23,15 +23,6 @@ export function ScrollReveal({
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once, margin: "-100px" });
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  if (!isMounted) {
-    return <div ref={ref} className={cn("w-full", className)}>{children}</div>;
-  }
 
   return (
     <motion.div
@@ -43,7 +34,11 @@ export function ScrollReveal({
         delay: delay,
         ease: "easeOut",
       }}
-      className={cn("w-full", className)}
+      className={cn(
+        "w-full",
+        className?.includes("h-full") && "flex min-h-full flex-col",
+        className,
+      )}
     >
       {children}
     </motion.div>

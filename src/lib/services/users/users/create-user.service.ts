@@ -46,7 +46,7 @@ export async function createUserService(data: User) {
 
     if (data.role === 'DOCTOR') {
         baseMetadata.license_number = data.doctorProfile.licenseNumber;
-        baseMetadata.specialties = data.doctorProfile.specialties;
+        baseMetadata.specialties = data.doctorProfile.specialties || (data.doctorProfile.specialty ? [data.doctorProfile.specialty] : []);
         baseMetadata.experience_years = data.doctorProfile.experienceYears;
     }
 
@@ -73,7 +73,6 @@ export async function createUserService(data: User) {
             .update({
                 phone: data.patientProfile.phone,
                 date_of_birth: data.patientProfile.dateOfBirth ?? null,
-                blood_type: data.patientProfile.bloodType ?? null,
             })
             .eq('id', newUserId);
 
@@ -87,7 +86,7 @@ export async function createUserService(data: User) {
         const { error } = await supabaseAdmin
             .from('doctors')
             .update({
-                specialties: data.doctorProfile.specialties,
+                specialties: data.doctorProfile.specialties || (data.doctorProfile.specialty ? [data.doctorProfile.specialty] : []),
                 experience_years: data.doctorProfile.experienceYears,
             })
             .eq('id', newUserId);

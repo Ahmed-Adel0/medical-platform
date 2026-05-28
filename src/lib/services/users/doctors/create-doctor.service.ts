@@ -50,7 +50,7 @@ export async function createDoctorService(data: DoctorUser) {
             role: 'DOCTOR',
             img_url: data.imgUrl ?? null,
             license_number: data.doctorProfile.licenseNumber,
-            specialties: data.doctorProfile.specialties,
+            specialties: data.doctorProfile.specialties || (data.doctorProfile.specialty ? [data.doctorProfile.specialty] : []),
             experience_years: data.doctorProfile.experienceYears,
         }
     });
@@ -70,7 +70,7 @@ export async function createDoctorService(data: DoctorUser) {
     const { error: updateError } = await supabaseAdmin
         .from('doctors')
         .update({
-            specialties: data.doctorProfile.specialties,
+            specialties: data.doctorProfile.specialties || (data.doctorProfile.specialty ? [data.doctorProfile.specialty] : []),
             experience_years: data.doctorProfile.experienceYears,
         })
         .eq('id', newUserId);

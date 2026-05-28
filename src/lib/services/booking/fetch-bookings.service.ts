@@ -7,6 +7,7 @@ export interface BookingRecord {
     booking_date: string;
     time_slot: string;
     status: string;
+    service?: string;
     note?: string;
     created_at: string;
 }

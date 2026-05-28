@@ -1,7 +1,9 @@
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
-import DoctorPageHero from './_components/doctor-page-hero';
+import { notFound } from 'next/navigation';
 import DoctorPageContent from './_components/doctor-page-content';
+import PageHeader from '@/components/shared/page-header';
+import PageContent from '@/components/shared/page-content';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
 import { EducationItem } from '../../../../../../public/data/data.types';
 import { data } from '../../../../../../public/data/data';
@@ -13,18 +15,19 @@ type Props = {
   }>;
 };
 
-export async function generateMetadata(
-  { params }: Props
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, locale } = await params;
   const t = await getTranslations<'doctor'>({
     locale,
     namespace: 'doctor',
   });
-  // In a real app, you would fetch doctor details using `id`
-  const title = t('name');
-  const description = t('specialty');
-  const { doctor_profile } = data.doctor
+
+  const { doctor_profile, members } = data.doctor;
+  const member = members.find((m) => m.id === id);
+
+  const title = member ? member.name : t('name');
+  const description = member ? member.specialty : t('specialty');
+  const image = member ? member.image : doctor_profile.image;
 
   return {
     title,
@@ -36,7 +39,7 @@ export async function generateMetadata(
       siteName: title,
       images: [
         {
-          url: doctor_profile.image, // Use the doctor's actual image
+          url: image,
           width: 800,
           height: 800,
           alt: title,
@@ -49,54 +52,49 @@ export async function generateMetadata(
       card: 'summary_large_image',
       title,
       description,
-      images: [doctor_profile.image],
+      images: [image],
     },
   };
 }
 
-export default async function DoctorProfilePage(
-  props: { params: Promise<{ id: string; locale: string }> }
-) {
+export default async function DoctorProfilePage(props: {
+  params: Promise<{ id: string; locale: string }>;
+}) {
   const params = await props.params;
   const { id } = params;
-  const { doctor_profile } = data.doctor
+  const { doctor_profile, members } = data.doctor;
 
-  // TODO: Fetch specific doctor data based on `id`
-  // Example: const doctor = await fetchDoctorById(id);
-  // if (!doctor) notFound();
+  const member = members.find((m) => m.id === id);
+  if (!member) notFound();
 
   const t = await getTranslations('doctor');
 
-  // Merge static education entries with translated degree names
-  const education: EducationItem[] = doctor_profile.education.map((item, index) => ({
-    ...item,
-    degree: t(`education.${index}.degree`),
-  }));
+  const education: EducationItem[] = doctor_profile.education.map(
+    (item, index) => ({
+      ...item,
+      degree: t(`education.${index}.degree`),
+    }),
+  );
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-background via-background/90 to-background/80">
-      <DoctorPageHero
-        title={t('page-title')}
-        subtitle={t('page-subtitle')}
-      />
+    <main className="min-h-screen bg-gradient-to-b from-muted/30 via-background to-background">
+      <PageHeader title={member.name} subtitle={member.specialty} />
 
-      <ScrollReveal delay={0.1}>
-        <DoctorPageContent
-          name={t('name')}
-          specialty={t('specialty')}
-          bio={t('bio')}
-          licenseLabel={t('license')}
-          experienceLabel={t('experience')}
-          education={education}
-          educationTitle={t('education-title')}
-          certificationsTitle={t('certifications-title')}
-          statsLabels={{
-            cases: t('stats.cases'),
-            surgeries: t('stats.surgeries'),
-            branches: t('stats.branches'),
-          }}
-        />
-      </ScrollReveal>
+      <PageContent className="py-8 md:py-10">
+        <ScrollReveal delay={0.1}>
+          <DoctorPageContent
+            image={member.image}
+            name={member.name}
+            specialty={member.specialty}
+            bio={t('bio')}
+            licenseLabel={t('license')}
+            experienceLabel={t('experience')}
+            education={education}
+            educationTitle={t('education-title')}
+            certificationsTitle={t('certifications-title')}
+          />
+        </ScrollReveal>
+      </PageContent>
     </main>
   );
 }

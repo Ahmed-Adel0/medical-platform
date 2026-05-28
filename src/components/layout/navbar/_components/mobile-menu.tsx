@@ -15,8 +15,8 @@ import { data } from '../../../../../public/data/data';
 export function MobileMenu() {
   // Translations
   const t = useTranslations('nav');
-  const tAuth = useTranslations('auth');
-  const { navigation_links } = data
+  const authT = useTranslations('auth');
+  const { navigation_links } = data;
   // Hooks
   const pathname = usePathname();
 
@@ -24,11 +24,11 @@ export function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       {/* Trigger Button */}
       <Button
         onClick={() => setIsOpen(true)}
-        className="p-2 text-foreground"
+        className="text-foreground p-2"
         aria-label="Open menu"
         variant="ghost"
       >
@@ -43,14 +43,18 @@ export function MobileMenu() {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed inset-0 z-100 flex flex-col justify-between bg-background h-screen"
+            className="bg-background fixed inset-0 z-100 flex h-screen flex-col"
           >
             <div>
-              {/* Close Button */}
-              <div className="flex justify-end p-3">
+              {/* Top bar: language, theme, close */}
+              <div className="border-border flex items-center justify-between border-b p-3">
+                <div className="flex items-center gap-1">
+                  <LanguageSwitcher />
+                  <ModeToggle />
+                </div>
                 <Button
                   onClick={() => setIsOpen(false)}
-                  className="p-2 text-foreground"
+                  className="text-foreground p-2"
                   aria-label="Close menu"
                   variant="ghost"
                 >
@@ -59,7 +63,7 @@ export function MobileMenu() {
               </div>
 
               {/* Links List */}
-              <ul className="flex flex-col gap-4 px-6">
+              <ul className="flex flex-1 flex-col gap-4 px-6 py-6">
                 {navigation_links.map((link) => {
                   const isActive = pathname === link.pathname;
 
@@ -69,8 +73,8 @@ export function MobileMenu() {
                         href={link.pathname}
                         onClick={() => setIsOpen(false)}
                         className={cn(
-                          'text-xl font-semibold transition-colors hover:text-primary',
-                          isActive ? 'text-primary' : 'text-muted-foreground'
+                          'hover:text-primary text-xl font-semibold transition-colors',
+                          isActive ? 'text-primary' : 'text-muted-foreground',
                         )}
                       >
                         {t(link.labelKey)}
@@ -79,26 +83,27 @@ export function MobileMenu() {
                   );
                 })}
               </ul>
-            </div>
 
-            <div className='w-full px-6 flex flex-col gap-4 pb-6'>
-              {/* Auth Buttons Section */}
-              <div className="flex flex-col gap-2">
-                <Button asChild variant="outline" className="w-full justify-center rounded" onClick={() => setIsOpen(false)}>
-                  <Link href="/login">{tAuth('login.title')}</Link>
+              {/* Mobile Auth Buttons */}
+              <div className="border-border flex flex-col gap-3 border-t p-6">
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-primary/20 hover:bg-primary/5 h-12 w-full text-base font-semibold"
+                >
+                  <Link href="/login" onClick={() => setIsOpen(false)}>
+                    {authT('login.title')}
+                  </Link>
                 </Button>
                 <Button
-                  onClick={() => setIsOpen(false)}
-                  className="w-full sm:w-auto px-6 py-2 text-sm sm:text-base bg-linear-to-tl from-primary to-secondary text-white rounded font-bold shadow-2xl shadow-sidebar-primary/20 transition-colors"
+                  asChild
+                  variant="default"
+                  className="h-12 w-full text-base font-semibold shadow-md"
                 >
-                  <Link href="/register">{tAuth('register.title')}</Link>
+                  <Link href="/register" onClick={() => setIsOpen(false)}>
+                    {authT('login.signup')}
+                  </Link>
                 </Button>
-              </div>
-
-              {/* Language Switcher & Theme Toggle Section */}
-              <div className='w-full border-t border-border pt-4 flex items-center justify-between'>
-                <LanguageSwitcher />
-                <ModeToggle />
               </div>
             </div>
           </motion.div>
