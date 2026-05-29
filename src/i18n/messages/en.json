@@ -198,6 +198,9 @@
       "name": "name",
       "welcome": "welcome",
       "guest": "Guest",
+      "initializing": "Initializing dashboard...",
+      "loadingError": "An error occurred while loading data. Please try again.",
+      "verified": "Verified account",
       "profile": {
         "PATIENT": "Patient",
         "ADMIN": "Admin",

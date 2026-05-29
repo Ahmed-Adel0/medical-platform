@@ -41,7 +41,7 @@ export default function PatientDashboard() {
         <div className="flex flex-col items-center gap-4">
           <HeartPulse className="h-10 w-10 animate-pulse text-primary" />
           <p className="text-sm font-medium text-muted-foreground">
-            جاري تهيئة لوحة التحكم...
+            {t('initializing')}
           </p>
         </div>
       </div>
@@ -53,7 +53,7 @@ export default function PatientDashboard() {
       <div className="flex min-h-[85vh] items-center justify-center bg-background">
         <div className="rounded-2xl border border-destructive/20 bg-destructive/5 p-6">
           <p className="font-medium text-destructive">
-            حدث خطأ أثناء تحميل البيانات. يرجى إعادة المحاولة.
+            {t('loadingError')}
           </p>
         </div>
       </div>
@@ -90,7 +90,7 @@ export default function PatientDashboard() {
               </h1>
               <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
                 <Shield className="h-3 w-3" />
-                {t(`profile.${user.role}`)} — حساب موثق
+                {t(`profile.${user.role}`)} — {t('verified')}
               </div>
             </div>
           </div>
