@@ -55,8 +55,9 @@ export function BookingNoteField({ form, isLoading }: Props) {
             {/* Submit Button */}
             <Button
                 type="submit"
+                variant="brand"
                 disabled={isLoading}
-                className="w-full h-13 text-base font-bold rounded-2xl bg-gradient-to-r from-accent to-secondary text-accent-foreground hover:opacity-90 shadow-lg shadow-accent/25 transition-all duration-300 hover:scale-[1.01]"
+                className="w-full h-13 text-base font-bold rounded-2xl"
             >
                 {isLoading ? (
                     <span className="flex items-center gap-2">

@@ -1,10 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import React from 'react';
-import FAQHero from './_components/faq-hero';
+import PageHeader from '@/components/shared/page-header';
+import PageContent from '@/components/shared/page-content';
 import FaqList from './_components/faq-list';
-import FAQContact from './_components/faq-contact';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
+import { data } from '../../../../../public/data/data';
 
 type Props = {
   params: Promise<{
@@ -20,6 +21,7 @@ export async function generateMetadata(
     locale,
     namespace: 'faq',
   });
+  const { domainName } = data
 
   return {
     title: t('title'),
@@ -27,7 +29,7 @@ export async function generateMetadata(
     openGraph: {
       title: t('title'),
       description: t('subtitle'),
-      url: `https://medical-platform.com/${locale}/faq`,
+      url: `https://${domainName}/${locale}/faq`,
       siteName: t('title'),
       images: [
         {
@@ -49,16 +51,16 @@ export async function generateMetadata(
   };
 }
 
-export default function page() {
+export default async function FAQPage() {
+  const t = await getTranslations('faq.hero');
   return (
-    <main>
-      <FAQHero />
-      <ScrollReveal>
-        <FaqList />
-      </ScrollReveal>
-      <ScrollReveal delay={0.1}>
-        <FAQContact />
-      </ScrollReveal>
+    <main className="min-h-screen bg-background pb-12">
+      <PageHeader badge={t('badge')} title={t('title')} subtitle={t('subtitle')} />
+      <PageContent className="py-8 md:py-10">
+        <ScrollReveal>
+          <FaqList />
+        </ScrollReveal>
+      </PageContent>
     </main>
   );
 }

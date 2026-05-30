@@ -4,20 +4,14 @@ import TestimonialFeatureItem from './testimonial-feature-item';
 import Image from 'next/image';
 
 export default function TestimonialTitle() {
-  // Translation
   const t = useTranslations('testimonials');
-  return (
-    <section className="p-10">
-      {/* Title */}
-      <div className="space-y-4">
-        <h1 className="text-sidebar-primary text-2xl">{t('title')}</h1>
-        <h2 className="text-accent-foreground text-3xl font-semibold">
-          {t('text')}
-        </h2>
-        <p className="text-muted-foreground text-lg">{t('description')}</p>
-      </div>
 
-      {/* Features */}
+  return (
+    <div className="space-y-6">
+      <p className="text-lg leading-relaxed text-muted-foreground">
+        {t('description')}
+      </p>
+
       <TestimonialFeatureItem
         icon={<Lock className="size-6 text-white" />}
         title={t('text-title-first')}
@@ -30,8 +24,7 @@ export default function TestimonialTitle() {
         description={t('description-title-second')}
       />
 
-      {/* Image */}
-      <div className="relative mt-6 h-65 w-full">
+      <div className="relative mt-2 h-65 w-full">
         <Image
           src="/assets/images/clincal.png"
           alt="clinc"
@@ -40,6 +33,6 @@ export default function TestimonialTitle() {
           className="rounded-xl object-cover"
         />
       </div>
-    </section>
+    </div>
   );
 }

@@ -1,43 +1,66 @@
-import { DoctorStats } from "../../../../../../../public/data/data.types";
+"use client";
 
-function StatItem({ value, label }: { value: number; label: string }) {
-  const formatted = value >= 1000 ? `${(value / 1000).toFixed(1)}K+` : `${value}+`;
-  return (
-    <div
-      className="flex flex-col items-center justify-center p-4 rounded-2xl text-center transition-all duration-200 hover:-translate-y-0.5"
-      style={{
-        background: 'color-mix(in srgb, var(--color-surface-raised) 70%, transparent)',
-        border: '1px solid color-mix(in srgb, var(--color-brand-action) 12%, transparent)',
-        backdropFilter: 'blur(8px)',
-        WebkitBackdropFilter: 'blur(8px)',
-      }}
-    >
-      <span
-        className="text-3xl sm:text-4xl font-extrabold"
-        style={{
-          background: `linear-gradient(135deg, var(--color-brand-action), var(--color-interactive-primary))`,
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text',
-        }}
-      >
-        {formatted}
-      </span>
-      <span className="mt-1 text-xs sm:text-sm font-medium uppercase tracking-wide" style={{ color: 'var(--color-text-muted)' }}>
-        {label}
-      </span>
-    </div>
-  );
+import { motion } from "framer-motion";
+import { DoctorStats } from "../../../../../../../public/data/data.types";
+import { BriefcaseMedical, Scissors, Building2 } from "lucide-react";
+
+interface DoctorStatsGridProps {
+  stats: DoctorStats;
+  casesLabel: string;
+  surgeriesLabel: string;
+  branchesLabel: string;
 }
 
-export default function DoctorStatsGrid({ stats, casesLabel, surgeriesLabel, branchesLabel }: {
-  stats: DoctorStats; casesLabel: string; surgeriesLabel: string; branchesLabel: string;
-}) {
+export default function DoctorStatsGrid({
+  stats,
+  casesLabel,
+  surgeriesLabel,
+  branchesLabel,
+}: DoctorStatsGridProps) {
+  const items = [
+    {
+      value: stats.cases,
+      label: casesLabel,
+      icon: <BriefcaseMedical className="h-6 w-6" />,
+      suffix: "+",
+    },
+    {
+      value: stats.surgeries,
+      label: surgeriesLabel,
+      icon: <Scissors className="h-6 w-6" />,
+      suffix: "+",
+    },
+    {
+      value: stats.branches,
+      label: branchesLabel,
+      icon: <Building2 className="h-6 w-6" />,
+      suffix: "",
+    },
+  ];
+
   return (
-    <div className="grid grid-cols-3 gap-3 sm:gap-4 w-full">
-      <StatItem value={stats.cases}     label={casesLabel} />
-      <StatItem value={stats.surgeries} label={surgeriesLabel} />
-      <StatItem value={stats.branches}  label={branchesLabel} />
+    <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+      {items.map((item, index) => (
+        <motion.div
+          key={index}
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: index * 0.1 }}
+          className="flex items-center gap-4 rounded-2xl border border-border/50 bg-card/50 p-4 transition-colors hover:bg-card hover:shadow-sm"
+        >
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            {item.icon}
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-foreground">
+              {item.value}
+              {item.suffix}
+            </p>
+            <p className="text-sm text-muted-foreground">{item.label}</p>
+          </div>
+        </motion.div>
+      ))}
     </div>
   );
 }

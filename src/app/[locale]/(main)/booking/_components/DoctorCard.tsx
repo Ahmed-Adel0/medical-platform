@@ -2,10 +2,10 @@
 
 import { FormLabel } from '@/components/ui/form'
 import { CheckCircle2 } from 'lucide-react'
-import { DoctorWithServices } from '@/lib/services/users/doctors/fetch-doctors.service'
+import { DoctorUser } from '@/lib/schema/users/user.schema'
 
 interface DoctorCardProps {
-    doctor: DoctorWithServices
+    doctor: DoctorUser
     isChecked: boolean
     onSelect: (id: string) => void
 }

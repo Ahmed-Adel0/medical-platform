@@ -328,7 +328,7 @@ export const mockReviews: Review[] = [
     clinicName: 'Cardiology Department',
     rating: 5,
     comment: 'Excellent doctor! Very thorough and explained everything clearly. Highly recommended.',
-    status: 'pending',
+    status: 'PENDING',
     createdAt: '2025-05-16',
   },
   {
@@ -342,7 +342,7 @@ export const mockReviews: Review[] = [
     clinicName: 'Dermatology Department',
     rating: 4,
     comment: 'Great experience overall. The treatment worked well. Waiting time was a bit long.',
-    status: 'approved',
+    status: 'APPROVED',
     createdAt: '2025-05-14',
   },
   {
@@ -356,7 +356,7 @@ export const mockReviews: Review[] = [
     clinicName: 'Orthopedics Department',
     rating: 2,
     comment: 'Not satisfied with the service. The doctor seemed rushed and did not explain the diagnosis properly.',
-    status: 'pending',
+    status: 'PENDING',
     createdAt: '2025-05-13',
   },
   {
@@ -370,7 +370,7 @@ export const mockReviews: Review[] = [
     clinicName: 'Cardiology Department',
     rating: 5,
     comment: 'Dr. Ahmed is outstanding. Professional and caring. Will definitely come back.',
-    status: 'approved',
+    status: 'APPROVED',
     createdAt: '2025-05-11',
   },
 ];

@@ -13,7 +13,8 @@ export const DoctorUserSchema = BaseUserFields.extend({
     role: z.literal('DOCTOR'),
     doctorProfile: z.object({
         licenseNumber: z.string().min(1, "Medical license number is required"),
-        specialty: z.string().min(1, "يجب اختيار قسم واحد"),
+        specialty: z.string().min(1, "يجب اختيار قسم واحد").optional(),
+        specialties: z.array(z.string()).optional(),
         experienceYears: z.number().int().min(0, "Years of experience cannot be negative"),
     }),
 });
@@ -23,7 +24,6 @@ const PatientUserSchema = BaseUserFields.extend({
     patientProfile: z.object({
         phone: z.string().min(10, "Phone number must be at least 10 digits long"),
         dateOfBirth: z.string().date("Invalid date of birth").optional(),
-        bloodType: z.enum(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']).optional(),
         medicalHistory: z.array(z.string()).optional(),
     }),
 });
