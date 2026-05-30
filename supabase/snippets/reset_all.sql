@@ -1,14 +1,5 @@
--- ============================================================
--- RESET — بيمسح كل الداتا والمستخدمين
--- ⚠️ بيمسح DATA بس — مش بيمسح الجداول أو الـ triggers
--- ============================================================
-
-
--- 1. وقف الـ auth trigger مؤقتاً عشان الـ TRUNCATE متعملش loop
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 
-
--- 2. مسح كل داتا الجداول (CASCADE بيتعامل مع الـ FK تلقائياً)
 TRUNCATE TABLE public.bookings          RESTART IDENTITY CASCADE;
 TRUNCATE TABLE public.doctor_schedules  RESTART IDENTITY CASCADE;
 TRUNCATE TABLE public."Testimonials"    RESTART IDENTITY CASCADE;

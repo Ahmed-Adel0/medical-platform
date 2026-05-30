@@ -23,7 +23,7 @@ export default function Navbar() {
       : '/dashboard/p';
 
   return (
-    <header className="pointer-events-none fixed top-4 z-50 w-full px-4 xl:px-20">
+    <header className="fixed w-full top-4 px-4 z-50 xl:px-20 pointer-events-none">
       <div className="border-border/50 bg-background/70 hover:border-primary/20 pointer-events-auto container mx-auto flex items-center justify-between rounded-full border px-5 py-2.5 shadow-lg backdrop-blur-md transition-all duration-300 hover:shadow-xl">
         {/* Logo */}
         <div className="flex items-center">

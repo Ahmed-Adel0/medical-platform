@@ -13,10 +13,6 @@ import {
 } from './works.service';
 import {
   CreateWorkPayload,
-  Work,
-  WorkCategory,
-  WorkType,
-  WORK_CATEGORIES,
 } from '@/lib/schema/works/works.types';
 
 const QK = ['works'];

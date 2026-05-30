@@ -1,8 +1,13 @@
 // src/app/[locale]/(main)/dashboard/r/layout.tsx
 import { createClient } from '@/lib/api/server';
 import { redirect } from 'next/navigation';
+import { ReactNode } from 'react';
 
-export default async function ReceptionistLayout({ children }) {
+interface ReceptionistLayoutProps {
+  children: ReactNode;
+}
+
+export default async function ReceptionistLayout({ children }: ReceptionistLayoutProps) {
   const supabase = await createClient();
   const {
     data: { user },

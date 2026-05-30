@@ -50,6 +50,8 @@ export const UserSchema = z.discriminatedUnion('role', [
     ResUserSchema,
 ]);
 
+
+// Types
 export type User = z.infer<typeof UserSchema>;
 export type PatientUser = z.infer<typeof PatientUserSchema>;
 export type DoctorUser = z.infer<typeof DoctorUserSchema>;

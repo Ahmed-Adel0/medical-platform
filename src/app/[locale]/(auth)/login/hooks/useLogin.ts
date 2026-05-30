@@ -7,7 +7,7 @@ import { useRouter } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 
 const mapLoginResponseToKey = (statusOrMessage: string, isSuccess = false): string => {
-    console.error(statusOrMessage)
+    console.log(statusOrMessage)
     if (isSuccess) {
         return 'success.logged_in';
     }
@@ -16,7 +16,7 @@ const mapLoginResponseToKey = (statusOrMessage: string, isSuccess = false): stri
     if (msg.includes('invalid login credentials') || msg.includes('invalid email or password')) {
         return 'errors.invalid_credentials';
     }
-    if (msg.includes('email_not_confirmed') || msg.includes('confirm your email')) {
+    if (msg.includes('email_not_confirmed') || msg.includes('confirm your email') || msg.includes('email not confirmed')) {
         return 'errors.email_not_confirmed';
     }
     if (msg.includes('network') || msg.includes('fetch')) {
@@ -61,12 +61,11 @@ function useLogin() {
                     router.push('/dashboard/d');
                 } else if (profile.role === 'PATIENT') {
                     router.push('/dashboard/p');
-                } else if (profile.role === 'RECEPTIONIST') {
+                } else if (profile.role === 'RECEPTIONIST' || profile.role === 'ADMIN') {
                     router.push('/dashboard/r');
-                } else if (profile.role === 'ADMIN') {
-                    router.push('/dashboard/a');
                 } else {
                     router.push('/');
+                    router.refresh()
                 }
 
                 router.refresh();
@@ -74,10 +73,6 @@ function useLogin() {
                 const translationKey = mapLoginResponseToKey(innerError?.message || '');
                 toast.error(t(translationKey as any));
             }
-        },
-        onError: (error: any) => {
-            const translationKey = mapLoginResponseToKey(error?.message || '');
-            toast.error(t(translationKey as any));
         },
     });
 

@@ -68,7 +68,8 @@ export default function DashboardPage() {
     }
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 px-5">
+
             <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
                 {statsCards.map((item) => (
                     <StatCardWidget
@@ -232,6 +233,7 @@ export default function DashboardPage() {
                     </div>
                 )}
             </div>
+
         </div>
     );
 }
