@@ -7,7 +7,6 @@ import { motion } from 'framer-motion';
 import { Shield, HeartPulse } from 'lucide-react';
 import MedicalStats from './_components/medical-stats';
 import AppointmentsSchedule from './_components/appointments-schedule';
-import DashboardAlerts from './_components/dashboard-alerts';
 import PatientBookings from './_components/patient-bookings';
 import PatientReviews from './_components/patient-reviews';
 

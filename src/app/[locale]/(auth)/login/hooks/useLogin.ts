@@ -7,7 +7,7 @@ import { useRouter } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 
 const mapLoginResponseToKey = (statusOrMessage: string, isSuccess = false): string => {
-    console.error(statusOrMessage)
+    console.log(statusOrMessage)
     if (isSuccess) {
         return 'success.logged_in';
     }
@@ -61,10 +61,8 @@ function useLogin() {
                     router.push('/dashboard/d');
                 } else if (profile.role === 'PATIENT') {
                     router.push('/dashboard/p');
-                } else if (profile.role === 'RECEPTIONIST') {
+                } else if (profile.role === 'RECEPTIONIST' || profile.role === 'ADMIN') {
                     router.push('/dashboard/r');
-                } else if (profile.role === 'ADMIN') {
-                    router.push('/dashboard/a');
                 } else {
                     router.push('/');
                     router.refresh()

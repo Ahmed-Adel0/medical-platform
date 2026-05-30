@@ -3,15 +3,14 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useTranslations } from 'next-intl';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { z } from 'zod';
 import { DoctorUserSchema } from '@/lib/schema/users/user.schema';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import SubmitButton from '@/components/shared/submit-button';
 import { createUserService } from '@/lib/services/users/users/create-user.service';
+import { z } from 'zod';
 import Departments from './_components/Debartments';
 
 type Role = 'DOCTOR' | 'PATIENT' | 'RECEPTIONIST' | 'ADMIN';
