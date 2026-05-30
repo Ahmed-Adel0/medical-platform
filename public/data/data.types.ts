@@ -32,6 +32,22 @@ export interface DoctorStats {
   branches: number;
 }
 
+export interface ClinicStatItem {
+  key: string;
+  value: number;
+  suffix?: string;
+  icon: string; // lucide icon name
+}
+
+export interface ClinicStats {
+  patients: number;
+  experience: number;
+  branches: number;
+  satisfaction: number;
+  specialists: number;
+  awards: number;
+}
+
 export interface SocialLink {
   iconName: string;
   href: string;
@@ -46,8 +62,10 @@ export interface ReviewItem {
   message: string;
 }
 
+import type { ComponentType } from 'react';
+
 export interface ServiceType {
   id: string;
-  icon: string;
+  icon: ComponentType<any>;
   slug: string;
 }

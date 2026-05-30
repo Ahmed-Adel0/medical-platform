@@ -15,7 +15,7 @@ interface Props {
 export function DoctorFormModal({ doctor, onClose, onSave }: Props) {
     // التعديل: استخدام حقول السكيما الجديدة
     const [username, setUsername] = useState(doctor?.username ?? '');
-    const [specialties, setSpecialties] = useState(doctor?.doctorProfile?.specialties.join(', ') ?? '');
+    const [specialties, setSpecialties] = useState(doctor?.doctorProfile?.specialties ? doctor.doctorProfile.specialties.join(', ') : '');
     const [license, setLicense] = useState(doctor?.doctorProfile?.licenseNumber ?? '');
     const [experience, setExperience] = useState(doctor?.doctorProfile?.experienceYears.toString() ?? '0');
     const [avatarUrl, setAvatarUrl] = useState<string>(doctor?.imgUrl ?? '');

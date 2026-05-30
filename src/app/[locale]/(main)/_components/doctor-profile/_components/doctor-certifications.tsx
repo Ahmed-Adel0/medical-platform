@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
+import { BadgeCheck, X } from 'lucide-react';
 
 interface DoctorCertificationsProps {
   certifications: string[];
@@ -15,11 +16,9 @@ export default function DoctorCertifications({
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (
-    <div className="space-y-3">
-      <h3
-        // ← fixed
-        className="text-sm font-semibold uppercase tracking-widest text-[--brand-action]"
-      >
+    <div className="space-y-4">
+      <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-primary">
+        <BadgeCheck className="h-4 w-4" />
         {title}
       </h3>
 
@@ -28,8 +27,7 @@ export default function DoctorCertifications({
           <button
             key={index}
             onClick={() => setActiveIndex(activeIndex === index ? null : index)}
-            // ← fixed
-            className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden border border-[--border] hover:border-[--brand-action] transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-ring/50 shadow-sm bg-[--surface-raised]"
+            className="relative h-20 w-20 overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-200 hover:scale-105 hover:border-primary/40 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary/20 sm:h-24 sm:w-24"
             aria-label={`Certification ${index + 1}`}
           >
             <Image
@@ -37,20 +35,19 @@ export default function DoctorCertifications({
               alt={`Certification ${index + 1}`}
               fill
               sizes="(max-width: 640px) 80px, 96px"
-              className="object-contain p-1"
+              className="object-contain p-2"
             />
           </button>
         ))}
       </div>
 
-      {/* Lightbox */}
       {activeIndex !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/70 p-4 backdrop-blur-sm"
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="relative w-full max-w-lg aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl bg-[--surface-raised]"
+            className="relative aspect-[4/3] w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <Image
@@ -58,16 +55,14 @@ export default function DoctorCertifications({
               alt={`Certification ${activeIndex + 1}`}
               fill
               sizes="(max-width: 768px) 100vw, 512px"
-              className="object-contain"
+              className="object-contain p-4"
             />
             <button
               onClick={() => setActiveIndex(null)}
-              className="absolute top-3 end-3 bg-black/50 hover:bg-black/70 text-white rounded-full p-1.5 transition-colors"
+              className="absolute top-3 end-3 rounded-full bg-foreground/70 p-1.5 text-background transition-colors hover:bg-foreground"
               aria-label="Close"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>

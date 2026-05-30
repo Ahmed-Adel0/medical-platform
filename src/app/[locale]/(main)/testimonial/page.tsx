@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import React from 'react';
 import TestimonialForm from './_components/testimonial-form';
 import TestimonialTitle from './_components/testimonial-title';
+import PageHeader from '@/components/shared/page-header';
+import PageContent from '@/components/shared/page-content';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
 
 type Props = {
@@ -48,22 +50,30 @@ export async function generateMetadata(
   };
 }
 
-export default function page() {
-  return (
-    <main className="grid grid-cols-1 md:grid-cols-12 bg-muted min-h-screen">
-      {/* Title */}
-      <section className="col-span-12 lg:col-span-5 ">
-        <ScrollReveal>
-          <TestimonialTitle />
-        </ScrollReveal>
-      </section>
+export default async function TestimonialPage() {
+  const t = await getTranslations('testimonials');
 
-      {/* Form */}
-      <section className="col-span-12 lg:col-span-7 p-10">
-        <ScrollReveal delay={0.2}>
-          <TestimonialForm />
-        </ScrollReveal>
-      </section>
+  return (
+    <main className="min-h-screen bg-background pb-12">
+      <PageHeader
+        badge={t('section-badge')}
+        title={t('page-title')}
+        subtitle={t('page-subtitle')}
+      />
+      <PageContent className="py-8 md:py-10">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <section className="lg:col-span-5">
+            <ScrollReveal>
+              <TestimonialTitle />
+            </ScrollReveal>
+          </section>
+          <section className="lg:col-span-7">
+            <ScrollReveal delay={0.15}>
+              <TestimonialForm />
+            </ScrollReveal>
+          </section>
+        </div>
+      </PageContent>
     </main>
   );
 }

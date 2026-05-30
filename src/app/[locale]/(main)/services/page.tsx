@@ -1,9 +1,10 @@
-import ServicesHero from './_components/services-hero';
+import PageHeader from '@/components/shared/page-header';
+import PageContent from '@/components/shared/page-content';
 import ServicesGrid from './_components/services-grid';
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
-import { ScrollReveal } from '@/components/shared/scroll-reveal';
+import { data } from '../../../../../public/data/data';
 
 type Props = {
   params: Promise<{
@@ -19,6 +20,7 @@ export async function generateMetadata(
     locale,
     namespace: 'services',
   });
+  const { domainName } = data
 
   return {
     title: t('page-title'),
@@ -26,7 +28,7 @@ export async function generateMetadata(
     openGraph: {
       title: t('page-title'),
       description: t('page-subtitle'),
-      url: `https://medical-platform.com/${locale}/services`,
+      url: `https://${domainName}/${locale}/services`,
       siteName: t('page-title'),
       images: [
         {
@@ -51,13 +53,14 @@ export async function generateMetadata(
 export default async function ServicesPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations('services');
 
   return (
-    <main>
-      <ServicesHero />
-      <ScrollReveal>
+    <main className="min-h-screen bg-background pb-12">
+      <PageHeader title={t('page-title')} subtitle={t('page-subtitle')} />
+      <PageContent className="py-8 md:py-10">
         <ServicesGrid />
-      </ScrollReveal>
+      </PageContent>
     </main>
   );
 }

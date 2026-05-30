@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 import type { StatusBadge, ReviewStatus } from '@/types/dashboard';
 import { useTranslations } from 'next-intl';
 
-type AllStatuses = StatusBadge | ReviewStatus | 'active' | 'inactive';
+type AllStatuses = StatusBadge | ReviewStatus | 'approved' | 'rejected' | 'active' | 'inactive';
 
 const statusConfig: Record<AllStatuses, { labelKey: string; className: string }> = {
   pending: {
@@ -30,6 +30,18 @@ const statusConfig: Record<AllStatuses, { labelKey: string; className: string }>
     className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400',
   },
   rejected: {
+    labelKey: 'rejected',
+    className: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-400',
+  },
+  PENDING: {
+    labelKey: 'pending',
+    className: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400',
+  },
+  APPROVED: {
+    labelKey: 'approved',
+    className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400',
+  },
+  REJECTED: {
     labelKey: 'rejected',
     className: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-400',
   },

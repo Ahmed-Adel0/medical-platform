@@ -14,8 +14,12 @@ export const testimonialSchema = (t: Translations) =>
         t('validation.username-regex-required'),
       ),
 
-    rating: z.number(),
-    status: z.enum(["PENDING", "APPROVED", "REJECTED"]).default("PENDING"),
+    rating: z
+      .number()
+      .int()
+      .min(1, t('validation.rating-required'))
+      .max(5, t('validation.rating-required')),
+    status: z.enum(["PENDING", "APPROVED", "REJECTED"]).optional().default("PENDING"),
     message: z.string().nonempty(t('validation.message-required')),
   });
 

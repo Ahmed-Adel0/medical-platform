@@ -25,10 +25,14 @@ export default function StartFeedback() {
           {t('page-form-subtitle')}
         </p>
       </div>
-      <Link href={'/testimonial'} className='hidden'>
-        <Button className="px-8 py-5 rounded-full bg-white text-primary font-bold hover:bg-white/90 hover:text-primary shadow-lg shadow-black/10 transition-all hover:scale-105">
-          {t('form-button')}
-        </Button>
+      <Link href={'/testimonial'}>
+        <Button className="px-8 py-5 rounded-full 
+  bg-white text-primary font-bold 
+  hover:bg-white/90 shadow-lg shadow-black/10 
+  transition-all hover:scale-105
+  dark:bg-gradient-to-r dark:from-brand-action dark:to-interactive-primary dark:text-white dark:shadow-brand-action/20">
+  {t('form-button')}
+</Button>
       </Link>
     </motion.section>
   );

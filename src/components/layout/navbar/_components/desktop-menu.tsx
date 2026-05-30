@@ -13,7 +13,7 @@ export function DesktopMenu() {
   const pathname = usePathname();
 
   return (
-    <ul className="hidden md:flex items-center gap-6">
+    <ul className="hidden lg:flex items-center gap-6">
       {navigation_links.map((link) => {
         const isActive = pathname === link.pathname;
 
@@ -22,7 +22,7 @@ export function DesktopMenu() {
             <Link
               href={link.pathname}
               className={cn(
-                'text-[15px] font-medium shrink-0 transition-all duration-200 relative',
+                'text-[15px] font-medium transition-all duration-200 relative',
                 isActive
                   ? 'text-primary font-semibold'
                   : 'text-foreground/70 hover:text-primary'

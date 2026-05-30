@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation';
 
 import { Button } from '@/components/ui/button';
 import SubmitError from '@/components/error/submit-error';
-import { MoveUp, SendHorizontal, Upload } from 'lucide-react';
+import { SendHorizontal } from 'lucide-react';
 
 interface SubmitButtonProps {
   error: Error | null;
@@ -35,9 +35,12 @@ export default function SubmitButton({
       <div>
         <Button
           disabled={isPending || (!isValid && isSubmitting)}
-          className="w-full cursor-pointer rounded-xl bg-primary py-6 text-base hover:bg-[#044387]"
-        >
-          {isPending ? t(loading) : t(text)} <Upload size={17} />
+className="w-full cursor-pointer rounded-xl py-6 text-base border-none text-base
+  bg-transparent border-2 border-primary text-primary
+  hover:bg-primary hover:text-primary-foreground
+  dark:bg-gradient-to-r dark:from-brand-action dark:to-interactive-primary dark:text-white dark:border-none dark:hover:opacity-90 dark:shadow-lg dark:shadow-brand-action/20
+  transition-all duration-300"        >
+          {isPending ? t(loading) : t(text)} <SendHorizontal />
         </Button>
 
         {/* Optional Title */}

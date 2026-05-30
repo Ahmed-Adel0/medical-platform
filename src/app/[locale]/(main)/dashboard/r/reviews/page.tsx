@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { Plus } from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
@@ -14,8 +14,7 @@ import { SummaryCards } from './_components/SummaryCards';
 import { CreateReviewModal, ReviewFormValues } from './_components/CreateReviewModal';
 import { ReviewCard } from './_components/ReviewCard';
 
-// ─── Page ─────────────────────────────────────────────────────────────────────
-export default function ReviewsPage() {
+function ReviewsPageContent() {
   const t = useTranslations('dashboard.reviews');
   const locale = useLocale();
   const searchParams = useSearchParams();
@@ -125,5 +124,13 @@ export default function ReviewsPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function ReviewsPage() {
+  return (
+    <Suspense fallback={<div className="py-16 text-center text-muted-foreground">Loading...</div>}>
+      <ReviewsPageContent />
+    </Suspense>
   );
 }

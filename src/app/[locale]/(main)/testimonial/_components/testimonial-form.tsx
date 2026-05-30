@@ -27,7 +27,7 @@ export default function TestimonialForm() {
   // Form & Validation
   const form = useForm<TestimonialFormFields>({
     mode: 'all',
-    resolver: zodResolver(testimonialSchema(t)),
+    resolver: zodResolver(testimonialSchema(t)) as any,
     defaultValues: {
       message: '',
       name: '',
@@ -54,8 +54,7 @@ export default function TestimonialForm() {
   };
 
   return (
-    <section className="h-150 rounded-xl bg-white px-8 pt-12 sm:p-12 shadow-2xl">
-      {/* Title */}
+<section className="h-150 rounded-xl bg-card px-8 pt-12 sm:p-12 shadow-2xl dark:shadow-black/20">      {/* Title */}
       <h1 className="mb-4 text-3xl font-semibold">{t('form-title')}</h1>
       {/* Form */}
       <Form {...form}>

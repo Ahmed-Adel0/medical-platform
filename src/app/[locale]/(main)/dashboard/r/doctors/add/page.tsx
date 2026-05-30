@@ -37,7 +37,6 @@ const PatientFormSchema = z.object({
     patientProfile: z.object({
         phone: z.string().min(10),
         dateOfBirth: z.string().date().optional(),
-        bloodType: z.enum(BLOOD_TYPES).optional(),
     }),
 });
 
@@ -71,7 +70,7 @@ const schemaMap = {
 
 const defaultValuesMap: Record<Role, object> = {
     DOCTOR: { role: 'DOCTOR', username: '', email: '', imgUrl: '', doctorProfile: { licenseNumber: '', specialty: '', experienceYears: 1 } },
-    PATIENT: { role: 'PATIENT', username: '', email: '', imgUrl: '', patientProfile: { phone: '', dateOfBirth: '', bloodType: undefined } },
+    PATIENT: { role: 'PATIENT', username: '', email: '', imgUrl: '', patientProfile: { phone: '', dateOfBirth: '', } },
     RECEPTIONIST: { role: 'RECEPTIONIST', username: '', email: '', imgUrl: '', receptionistProfile: { phone: '', shift: 'MORNING' } },
     ADMIN: { role: 'ADMIN', username: '', email: '', imgUrl: '', adminProfile: { superAdmin: false } },
 };
@@ -194,18 +193,6 @@ export default function AddUserPage() {
                                         <FormItem>
                                             <FormLabel>تاريخ الميلاد</FormLabel>
                                             <FormControl><Input {...field} type="date" /></FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )} />
-                                    <FormField name="patientProfile.bloodType" control={form.control} render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>فصيلة الدم</FormLabel>
-                                            <FormControl>
-                                                <select {...field} className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm">
-                                                    <option value="">اختر فصيلة الدم</option>
-                                                    {BLOOD_TYPES.map((bt) => <option key={bt} value={bt}>{bt}</option>)}
-                                                </select>
-                                            </FormControl>
                                             <FormMessage />
                                         </FormItem>
                                     )} />
