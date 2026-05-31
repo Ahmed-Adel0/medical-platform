@@ -1,50 +1,52 @@
-'use server'
+'use server';
 
-import { createClient } from '@/lib/api/server'
+import { createClient } from '@/lib/api/server';
 
 export interface ServiceInput {
-    name: string;
-    price: number;
-    duration_minutes: number;
-    departmentId: string;
+  name: string;
+  description?: string | null;
+  icon?: string | null;
+  price?: number | null;
+  duration_minutes?: number | null;
+  departmentId?: string | null;
 }
 
 export async function createService(data: ServiceInput) {
-    const supabase = await createClient()
+  const supabase = await createClient();
 
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return { success: false, error: 'غير مسجل الدخول' };
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { success: false, error: 'غير مسجل الدخول' };
 
-    const { data: profile } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', user.id)
-        .single();
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single();
 
-    const allowedRoles = ['ADMIN', 'RECEPTIONIST'];
+  if (!profile || !['ADMIN', 'RECEPTIONIST'].includes(profile.role)) {
+    return { success: false, error: 'ليس لديك صلاحية' };
+  }
 
-    if (!profile || !allowedRoles.includes(profile.role)) {
-        return { success: false, error: 'ليس لديك صلاحية' };
-    }
+  const { data: newService, error } = await supabase
+    .from('services')
+    .insert({
+      name: data.name,
+      description: data.description ?? null,
+      icon: data.icon ?? 'Stethoscope',
+      price: data.price ?? null,
+      duration_minutes: data.duration_minutes ?? null,
+      departmentId: data.departmentId ?? null,
+    })
+    .select()
+    .single();
 
-    const { data: newService, error } = await supabase
-        .from('services')
-        .insert({
-            name: data.name,
-            price: data.price,
-            duration_minutes: data.duration_minutes,
-            departmentId: data.departmentId,
-        })
-        .select()
-        .single()
+  if (error) {
+    if (error.code === '23505')
+      return { success: false, error: 'اسم الخدمة موجود بالفعل' };
+    return { success: false, error: error.message };
+  }
 
-    if (error) {
-        console.error("خطأ إضافة الخدمة:", error.message)
-        if (error.code === '23505') {
-            return { success: false, error: 'اسم الخدمة موجود بالفعل' }
-        }
-        return { success: false, error: error.message }
-    }
-
-    return { success: true, data: newService }
+  return { success: true, data: newService };
 }

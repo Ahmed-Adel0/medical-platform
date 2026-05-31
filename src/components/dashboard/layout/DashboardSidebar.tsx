@@ -12,6 +12,7 @@ import {
   Users,
   BarChart3,
   ChevronLeft,
+  UserPlus,
 } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -32,10 +33,12 @@ const navItems = [
     icon: Building2,
   },
   { href: '/dashboard/r/doctors', labelKey: 'doctors', icon: Stethoscope },
+  { href: '/dashboard/r/schedules', labelKey: 'schedules', icon: CalendarDays },
   { href: '/dashboard/r/services', labelKey: 'services', icon: Sparkles },
   { href: '/dashboard/r/works', labelKey: 'works', icon: ImagePlus },
   { href: '/dashboard/r/reviews', labelKey: 'reviews', icon: Star },
   { href: '/dashboard/r/patients', labelKey: 'patients', icon: Users },
+  { href: '/dashboard/r/users/add', labelKey: 'addUser', icon: UserPlus },
   { href: '/dashboard/r/analytics', labelKey: 'analytics', icon: BarChart3 },
 ];
 

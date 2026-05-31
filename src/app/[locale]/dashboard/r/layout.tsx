@@ -1,7 +1,8 @@
-// src/app/[locale]/(main)/dashboard/r/layout.tsx
+// src/app/[locale]/dashboard/r/layout.tsx
 import { createClient } from '@/lib/api/server';
 import { redirect } from 'next/navigation';
 import { ReactNode } from 'react';
+import DashboardShell from '@/components/dashboard/layout/DashboardShell';
 
 interface ReceptionistLayoutProps {
   children: ReactNode;
@@ -25,5 +26,5 @@ export default async function ReceptionistLayout({ children }: ReceptionistLayou
     redirect('/');
   }
 
-  return <>{children}</>;
+  return <DashboardShell>{children}</DashboardShell>;
 }

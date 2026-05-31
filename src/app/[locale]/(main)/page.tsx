@@ -10,23 +10,15 @@ import BookingSection from './booking/_components/booking-section';
 import HomeServices from './services/home-services';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
 import WorksSection from '@/components/shared/works-section';
-import SectionHeader from '@/components/shared/section-header';
-import { Link } from '@/i18n/navigation';
-import { Button } from '@/components/ui/button';
+import HomeContact from './contact/_components/HomeContact';
 
 type Props = {
-  params: Promise<{
-    locale: string;
-  }>;
+  params: Promise<{ locale: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations<'common'>({
-    locale,
-    namespace: 'common',
-  });
-
+  const t = await getTranslations<'common'>({ locale, namespace: 'common' });
   return {
     title: t('title'),
     description: t('description'),
@@ -36,14 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `https://medical-platform.com/${locale}`,
       siteName: t('title'),
       images: [
-        {
-          url: '/og-image.jpg', // Placeholder for actual OG image
-          width: 1200,
-          height: 630,
-          alt: t('title'),
-        },
+        { url: '/og-image.jpg', width: 1200, height: 630, alt: t('title') },
       ],
-      locale: locale,
+      locale,
       type: 'website',
     },
     twitter: {
@@ -56,11 +43,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const tWorks = await getTranslations('worksPage');
   return (
     <main className="flex flex-col items-center">
       <Hero />
       <HomeStats />
+
       <ScrollReveal>
         <HomeAbout />
       </ScrollReveal>
@@ -76,13 +63,6 @@ export default async function Home() {
       <ScrollReveal delay={0.1}>
         <section className="bg-background w-full py-16 lg:py-20">
           <div className="container mx-auto px-4 xl:px-20">
-            <SectionHeader
-              badge={tWorks('badge')}
-              title={tWorks('title')}
-              subtitle={tWorks('subtitle')}
-              theme="light"
-              className="mb-12"
-            />
             <WorksSection />
           </div>
         </section>
@@ -97,9 +77,18 @@ export default async function Home() {
       </ScrollReveal>
 
       <ScrollReveal delay={0.1}>
-        <div className="container mx-auto w-full px-4">
-          <BookingSection />
-        </div>
+        <section
+          id="booking"
+          className="bg-muted/30 border-border/40 w-full border-y py-16 lg:py-20"
+        >
+          <div className="container mx-auto max-w-7xl px-4 xl:px-20">
+            <BookingSection hideHeader={false} />
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <ScrollReveal delay={0.1}>
+        <HomeContact />
       </ScrollReveal>
     </main>
   );

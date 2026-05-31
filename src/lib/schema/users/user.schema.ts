@@ -3,6 +3,7 @@ import { z } from "zod";
 const BaseUserFields = z.object({
     id: z.string().uuid("Invalid user ID (UUID)"),
     username: z.string().min(3, "Username must be at least 3 characters long"),
+    fullName: z.string().nullable().optional(),
     email: z.string().email("Invalid email address"),
     status: z.enum(['PENDING', 'ACTIVE', 'SUSPENDED']),
     createdAt: z.coerce.date(),

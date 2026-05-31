@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { Stethoscope, AlertCircle } from 'lucide-react'
 import { ServiceCard } from './ServiceCard'
 import { BookingType } from '../../../schemas/booking.inputs.schema'
-import useDepartment from '@/app/[locale]/(main)/dashboard/r/departments/hooks/useDepartment'
+import useDepartment from '@/app/[locale]/dashboard/r/departments/hooks/useDepartment'
 
 interface MedicalService {
     id: string;

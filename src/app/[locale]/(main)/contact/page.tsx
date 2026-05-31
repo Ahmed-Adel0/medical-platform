@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
-import ContactContent from './_components/contact-content';
+import ContactContent from './_components/HomeContact';
 import { ScrollReveal } from '@/components/shared/scroll-reveal';
 import PageHeader from '@/components/shared/page-header';
 import PageContent from '@/components/shared/page-content';
@@ -13,9 +13,7 @@ type Props = {
   }>;
 };
 
-export async function generateMetadata(
-  { params }: Props
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations<'contactPage'>({
     locale,
@@ -54,7 +52,7 @@ export async function generateMetadata(
 export default async function ContactPage() {
   const t = await getTranslations('contactPage');
   return (
-    <main className="min-h-screen bg-background pb-12">
+    <main className="bg-background min-h-screen pb-12">
       <PageHeader title={t('title')} subtitle={t('subtitle')} />
       <PageContent>
         <ContactContent />

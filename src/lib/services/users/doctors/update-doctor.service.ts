@@ -23,6 +23,7 @@ export async function updateDoctorById(id: string, data: Partial<DoctorUser>) {
 
     const profilePayload: Record<string, unknown> = {};
     if (data.username !== undefined) profilePayload.username = data.username;
+    if (data.fullName !== undefined) profilePayload.full_name = data.fullName;
     if (data.email !== undefined) profilePayload.email = data.email;
     if (data.imgUrl !== undefined) profilePayload.img_url = data.imgUrl;
 

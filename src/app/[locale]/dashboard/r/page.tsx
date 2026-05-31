@@ -5,8 +5,8 @@ import { StatCardWidget } from '@/components/dashboard/widgets/StatCardWidget';
 import { StatusBadgeWidget } from '@/components/dashboard/widgets/StatusBadge';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import useBooking from '../../booking/hooks/useBooking';
 import { useMemo, useState } from 'react';
+import useBooking from '@/app/[locale]/(main)/booking/hooks/useBooking';
 import { cn } from '@/lib/utils';
 
 type StatusFilter = 'ALL' | 'PENDING' | 'CONFIRMED' | 'CANCELLED' | 'COMPLETED';
