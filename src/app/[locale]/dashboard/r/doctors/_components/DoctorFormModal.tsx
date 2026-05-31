@@ -14,6 +14,7 @@ interface Props {
 
 export function DoctorFormModal({ doctor, onClose, onSave }: Props) {
     // التعديل: استخدام حقول السكيما الجديدة
+    const [fullName, setFullName] = useState(doctor?.fullName ?? '');
     const [username, setUsername] = useState(doctor?.username ?? '');
     const [specialties, setSpecialties] = useState(doctor?.doctorProfile?.specialties ? doctor.doctorProfile.specialties.join(', ') : '');
     const [license, setLicense] = useState(doctor?.doctorProfile?.licenseNumber ?? '');
@@ -32,7 +33,7 @@ export function DoctorFormModal({ doctor, onClose, onSave }: Props) {
                     {/* الاسم */}
                     <div>
                         <label className="text-muted-foreground mb-1.5 block text-xs font-medium">FullName</label>
-                        <Input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Dr. Name" />
+                        <Input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Dr. Name" />
                     </div>
 
                     {/* التخصصات (سلسلة نصية يتم تحويلها لمصفوفة عند الحفظ) */}
@@ -62,7 +63,8 @@ export function DoctorFormModal({ doctor, onClose, onSave }: Props) {
                     <button
                         onClick={() =>
                             onSave({
-                                username,
+                                fullName,
+                                username: username || fullName.toLowerCase().replace(/\s+/g, '.'),
                                 imgUrl: avatarUrl,
                                 doctorProfile: {
                                     licenseNumber: license,

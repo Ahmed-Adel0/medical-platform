@@ -45,20 +45,6 @@ interface StatCardProps {
 export function StatCardWidget({ card, icon }: StatCardProps) {
   const colors = colorMap[card.color];
 
-  const TrendIcon =
-    card.trend === 'up'
-      ? TrendingUp
-      : card.trend === 'down'
-        ? TrendingDown
-        : Minus;
-
-  const trendColor =
-    card.trend === 'up'
-      ? 'text-emerald-600 dark:text-emerald-400'
-      : card.trend === 'down'
-        ? 'text-rose-500 dark:text-rose-400'
-        : 'text-muted-foreground';
-
   return (
     <div
       className={cn(
@@ -73,15 +59,6 @@ export function StatCardWidget({ card, icon }: StatCardProps) {
           )}
         >
           {icon}
-        </div>
-        <div
-          className={cn(
-            'flex items-center gap-1 text-xs font-medium',
-            trendColor,
-          )}
-        >
-          <TrendIcon className="h-3.5 w-3.5" />
-          <span>{Math.abs(card.change)}%</span>
         </div>
       </div>
 

@@ -10,9 +10,9 @@ import { Button } from '@/components/ui/button';
 import useUser from '@/app/[locale]/hooks/useGetUser';
 import Avatar from '@/components/layout/navbar/_components/navbar-avatar';
 
-export default function Navbar() {
+export default function Navbar({ initialUser }: { initialUser?: any }) {
   const authT = useTranslations('auth');
-  const { user, isLoading } = useUser();
+  const { user, isLoading } = useUser(initialUser);
 
   const isLoggedIn = !isLoading && !!user;
   const isGuest = !isLoading && !user;
@@ -23,8 +23,8 @@ export default function Navbar() {
       : '/dashboard/p';
 
   return (
-    <header className="fixed w-full top-4 px-4 z-50 xl:px-20 pointer-events-none">
-      <div className="border-border/50 bg-background/70 hover:border-primary/20 pointer-events-auto container mx-auto flex items-center justify-between rounded-full border px-5 py-2.5 shadow-lg backdrop-blur-md transition-all duration-300 hover:shadow-xl">
+    <header className="pointer-events-none fixed top-4 z-50 w-full px-4 xl:px-20">
+      <div className="border-border/50 bg-background/70 hover:border-primary/20 pointer-events-auto container mx-auto flex items-center justify-between rounded-full border px-5 py-1.5 shadow-lg backdrop-blur-md transition-all duration-300 hover:shadow-xl">
         {/* Logo */}
         <div className="flex items-center">
           <Link
@@ -49,6 +49,14 @@ export default function Navbar() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-3">
+          {/* Loading state: skeleton buttons */}
+          {isLoading && (
+            <div className="mr-2 hidden items-center gap-2 lg:flex rtl:mr-0 rtl:ml-2">
+              <div className="h-9 w-20 animate-pulse rounded-full bg-foreground/10" />
+              <div className="h-9 w-28 animate-pulse rounded-full bg-foreground/10" />
+            </div>
+          )}
+
           {/* Guest: Login + Register */}
           {isGuest && (
             <div className="mr-2 hidden items-center gap-2 lg:flex rtl:mr-0 rtl:ml-2">

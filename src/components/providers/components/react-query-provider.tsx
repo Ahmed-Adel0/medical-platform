@@ -2,7 +2,8 @@
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { supabaseBrowser } from '@/lib/api/client';
 
 export default function ReactQueryProvider({
   children,
@@ -20,6 +21,19 @@ export default function ReactQueryProvider({
         },
       }),
   );
+
+  useEffect(() => {
+    const {
+      data: { subscription },
+    } = supabaseBrowser.auth.onAuthStateChange(() => {
+      queryClient.invalidateQueries({ queryKey: ['auth-user-session'] });
+      queryClient.invalidateQueries({ queryKey: ['user-profile'] });
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, [queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>

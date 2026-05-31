@@ -13,6 +13,7 @@
   },
   "contactPage": {
     "title": "Contact Us",
+    "badge": "Get in Touch",
     "subtitle": "We are glad to answer your inquiries and book your appointments at CMed Dental Clinic branches.",
     "branch1": {
       "name": "Riyadh Main Branch",
@@ -497,8 +498,10 @@
     "sidebar": {
       "overview": "Overview",
       "bookings": "Bookings",
+
       "departments": "Departments",
       "doctors": "Doctors",
+      "schedules": "Schedules",
       "services": "Services",
       "works": "works",
       "reviews": "Reviews",

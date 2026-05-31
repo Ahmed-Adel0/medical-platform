@@ -8,7 +8,7 @@ import { SupabaseBookingSchema } from '@/lib/schema/booking/booking.schema';
 import { fetchBookings } from '@/lib/services/booking/fetch-bookings.service';
 import { cancelBooking } from '@/lib/services/booking/cancel-booking.service';
 import { updateBookingStatusWithNotification } from '@/lib/services/booking/update-booking-with-notification';
-import useDoctor from '../../dashboard/r/doctors/hooks/useDoctor';
+import useDoctor from '@/app/[locale]/dashboard/r/doctors/hooks/useDoctor';
 
 function isPastAppointment(bookingDate: string, timeSlot: string): boolean {
     const [h, m] = timeSlot.slice(0, 5).split(':').map(Number);

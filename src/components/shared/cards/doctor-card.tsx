@@ -15,10 +15,17 @@ export interface DoctorCardProps {
 
 interface DoctorCardComponentProps {
   doctor: DoctorCardProps;
-  readMoreLabel: string;
+  isChecked?: boolean;
+  onSelect?: (id: string) => void;
+  readMoreLabel?: string;
 }
 
-export function DoctorCard({ doctor, readMoreLabel }: DoctorCardComponentProps) {
+export function DoctorCard({
+  doctor,
+  isChecked,
+  onSelect,
+  readMoreLabel = 'اقرأ المزيد',
+}: DoctorCardComponentProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const spotRef = useRef<HTMLDivElement>(null);
 
@@ -38,7 +45,7 @@ export function DoctorCard({ doctor, readMoreLabel }: DoctorCardComponentProps) 
     <div
       ref={rootRef}
       onMouseMove={handleMouseMove}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-surface-raised/70 text-center shadow-sm backdrop-blur-md transition-all duration-400 hover:-translate-y-1 hover:shadow-lg"
+      className="group border-border bg-surface-raised/70 relative flex flex-col overflow-hidden rounded-3xl border text-center shadow-sm backdrop-blur-md transition-all duration-400 hover:-translate-y-1 hover:shadow-lg"
     >
       {/* Spotlight */}
       <div
@@ -47,11 +54,9 @@ export function DoctorCard({ doctor, readMoreLabel }: DoctorCardComponentProps) 
       />
 
       {/* Top gradient line on hover to match ServiceCard */}
-      <div
-        className="absolute top-0 start-0 end-0 h-1 bg-gradient-to-r from-brand-action to-interactive-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-      />
+      <div className="from-brand-action to-interactive-primary absolute start-0 end-0 top-0 h-1 bg-gradient-to-r opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-      <div className="relative aspect-square w-full overflow-hidden bg-muted">
+      <div className="bg-muted relative aspect-square w-full overflow-hidden">
         <Image
           src={doctor.image}
           alt={doctor.name}
@@ -62,13 +67,17 @@ export function DoctorCard({ doctor, readMoreLabel }: DoctorCardComponentProps) 
       </div>
 
       <div className="flex flex-col items-center p-6 lg:p-8">
-        <h3 className="relative z-10 mb-2 text-xl font-bold text-foreground transition-colors group-hover:text-brand-action lg:text-2xl">{doctor.name}</h3>
-        <p className="text-text-muted relative z-10 mb-8 text-sm font-medium lg:text-base">{doctor.specialty}</p>
-      
-        <Button 
-          asChild 
-          variant="outline" 
-          className="relative z-10 mt-auto h-12 w-full rounded-xl border-border bg-transparent text-foreground transition-all hover:bg-brand-action/10 hover:text-brand-action"
+        <h3 className="text-foreground group-hover:text-brand-action relative z-10 mb-2 text-xl font-bold transition-colors lg:text-2xl">
+          {doctor.name}
+        </h3>
+        <p className="text-text-muted relative z-10 mb-8 text-sm font-medium lg:text-base">
+          {doctor.specialty}
+        </p>
+
+        <Button
+          asChild
+          variant="outline"
+          className="border-border text-foreground hover:bg-brand-action/10 hover:text-brand-action relative z-10 mt-auto h-12 w-full rounded-xl bg-transparent transition-all"
         >
           <Link href={`/doctors/${doctor.id}`}>{readMoreLabel}</Link>
         </Button>
@@ -79,14 +88,12 @@ export function DoctorCard({ doctor, readMoreLabel }: DoctorCardComponentProps) 
 
 export function DoctorCardSkeleton() {
   return (
-    <div
-      className="relative flex flex-col overflow-hidden rounded-3xl border border-border bg-surface-raised/50 text-center"
-    >
-      <Skeleton className="aspect-square w-full rounded-none bg-foreground/10" />
+    <div className="border-border bg-surface-raised/50 relative flex flex-col overflow-hidden rounded-3xl border text-center">
+      <Skeleton className="bg-foreground/10 aspect-square w-full rounded-none" />
       <div className="flex flex-col items-center p-6 lg:p-8">
-        <Skeleton className="mb-2 h-6 w-3/4 bg-foreground/10 lg:h-8" />
-        <Skeleton className="mb-8 h-4 w-1/2 bg-foreground/10 lg:h-5" />
-        <Skeleton className="h-12 w-full rounded-xl bg-foreground/10" />
+        <Skeleton className="bg-foreground/10 mb-2 h-6 w-3/4 lg:h-8" />
+        <Skeleton className="bg-foreground/10 mb-8 h-4 w-1/2 lg:h-5" />
+        <Skeleton className="bg-foreground/10 h-12 w-full rounded-xl" />
       </div>
     </div>
   );

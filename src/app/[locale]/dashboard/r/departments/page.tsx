@@ -1,7 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus, Pencil, Trash2, Building2, Users, UserCheck } from 'lucide-react';
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  Building2,
+  Users,
+  UserCheck,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import useDepartment from './hooks/useDepartment';
 import { ClinicFormModal } from './_components/ClinicFormModal';
@@ -13,10 +20,20 @@ export default function ClinicsPage() {
   const [editingClinic, setEditingClinic] = useState<Department | null>(null);
   const t = useTranslations('dashboard.departments');
 
-  const { departments: clinics, deleteDepartment, updateDepartment, createDepartment, isLoading } = useDepartment();
+  const {
+    departments: clinics,
+    deleteDepartment,
+    updateDepartment,
+    createDepartment,
+    isLoading,
+  } = useDepartment();
 
   const handleDelete = (id: string) => {
-    if (window.confirm('Are you sure you want to delete this item? / هل أنت متأكد من الحذف؟')) {
+    if (
+      window.confirm(
+        'Are you sure you want to delete this item? / هل أنت متأكد من الحذف؟',
+      )
+    ) {
       deleteDepartment(id);
     }
   };
@@ -26,10 +43,11 @@ export default function ClinicsPage() {
     setShowForm(true);
   };
 
-  // submit update
+
   const handleSave = (data: Department) => {
     const payload = {
       name: data.name,
+      description: data.description,
       address: data.address,
       manager_name: data.manager_name,
       is_active: data.is_active ?? true,
@@ -38,7 +56,7 @@ export default function ClinicsPage() {
     if (editingClinic && editingClinic.id) {
       updateDepartment({
         ...payload,
-        id: editingClinic.id
+        id: editingClinic.id,
       });
     } else {
       createDepartment(payload as Department);
@@ -49,14 +67,17 @@ export default function ClinicsPage() {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-muted-foreground">
+        <p className="text-muted-foreground text-sm">
           {t('count', { count: clinics.length })}
         </p>
         <button
-          onClick={() => { setEditingClinic(null); setShowForm(true); }}
-          className="flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
+          onClick={() => {
+            setEditingClinic(null);
+            setShowForm(true);
+          }}
+          className="bg-primary text-primary-foreground hover:bg-primary/90 flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="h-4 w-4" />
           {t('addClinic')}
         </button>
       </div>
@@ -70,10 +91,9 @@ export default function ClinicsPage() {
       )}
 
       {isLoading ? (
-        <div className="text-center py-10">جاري تحميل البيانات...</div>
+        <div className="py-10 text-center">جاري تحميل البيانات...</div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {clinics.map((clinic) => (
             <ClinicCard
               key={clinic.id}
@@ -84,7 +104,7 @@ export default function ClinicsPage() {
           ))}
 
           {clinics.length === 0 && (
-            <div className="col-span-full text-center py-16 text-muted-foreground">
+            <div className="text-muted-foreground col-span-full py-16 text-center">
               {t('empty')}
             </div>
           )}

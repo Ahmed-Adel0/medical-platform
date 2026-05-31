@@ -1,109 +1,177 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
-import { mobileMenuVariants } from '@/lib/animations/navbar-animation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { LanguageSwitcher } from './language-switcher';
 import { ModeToggle } from '@/components/shared/mode-toggle';
 import { data } from '../../../../../public/data/data';
 
+const dropdownVariants = {
+  hidden: {
+    opacity: 0,
+    scale: 0.95,
+    y: -8,
+  },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: 0.2,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  },
+  exit: {
+    opacity: 0,
+    scale: 0.95,
+    y: -8,
+    transition: {
+      duration: 0.15,
+      ease: 'easeIn',
+    },
+  },
+} as const;
+
 export function MobileMenu() {
-  // Translations
   const t = useTranslations('nav');
   const authT = useTranslations('auth');
   const { navigation_links } = data;
-  // Hooks
   const pathname = usePathname();
-
-  // State
   const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Close on outside click
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
+  // Close on route change
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
 
   return (
-    <div className="lg:hidden">
+    <div className="relative lg:hidden" ref={menuRef}>
       {/* Trigger Button */}
       <Button
-        onClick={() => setIsOpen(true)}
+        onClick={() => setIsOpen((prev) => !prev)}
         className="text-foreground p-2"
-        aria-label="Open menu"
+        aria-label={isOpen ? 'Close menu' : 'Open menu'}
         variant="ghost"
       >
-        <Menu className="h-6 w-6" />
+        <AnimatePresence mode="wait" initial={false}>
+          {isOpen ? (
+            <motion.span
+              key="close"
+              initial={{ rotate: -90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: 90, opacity: 0 }}
+              transition={{ duration: 0.15 }}
+            >
+              <X className="h-5 w-5" />
+            </motion.span>
+          ) : (
+            <motion.span
+              key="open"
+              initial={{ rotate: 90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: -90, opacity: 0 }}
+              transition={{ duration: 0.15 }}
+            >
+              <Menu className="h-5 w-5" />
+            </motion.span>
+          )}
+        </AnimatePresence>
       </Button>
 
-      {/* Menu Drawer */}
+      {/* Dropdown Panel */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            variants={mobileMenuVariants}
+            variants={dropdownVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="bg-background fixed inset-0 z-100 flex h-screen flex-col"
+            className={cn(
+              'absolute top-[calc(100%+12px)] z-50 w-72 overflow-hidden rounded-2xl',
+              'border border-border bg-background/95 shadow-2xl backdrop-blur-xl',
+              'rtl:left-0 ltr:right-0',
+            )}
           >
-            <div>
-              {/* Top bar: language, theme, close */}
-              <div className="border-border flex items-center justify-between border-b p-3">
-                <div className="flex items-center gap-1">
-                  <LanguageSwitcher />
-                  <ModeToggle />
-                </div>
-                <Button
-                  onClick={() => setIsOpen(false)}
-                  className="text-foreground p-2"
-                  aria-label="Close menu"
-                  variant="ghost"
-                >
-                  <X className="h-6 w-6" />
-                </Button>
-              </div>
+            {/* Nav Links */}
+            <nav className="px-3 pt-3 pb-2">
+              {navigation_links.map((link, i) => {
+                const isActive = pathname === link.pathname;
+                return (
+                  <motion.div
+                    key={link.pathname}
+                    initial={{ opacity: 0, x: -6 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.04, duration: 0.2 }}
+                  >
+                    <Link
+                      href={link.pathname}
+                      onClick={() => setIsOpen(false)}
+                      className={cn(
+                        'flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-150',
+                        isActive
+                          ? 'bg-primary/10 text-primary'
+                          : 'text-foreground/70 hover:bg-muted hover:text-foreground',
+                      )}
+                    >
+                      {isActive && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                      )}
+                      {t(link.labelKey)}
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </nav>
 
-              {/* Links List */}
-              <ul className="flex flex-1 flex-col gap-4 px-6 py-6">
-                {navigation_links.map((link) => {
-                  const isActive = pathname === link.pathname;
+            {/* Divider */}
+            <div className="mx-4 my-1 h-px bg-border" />
 
-                  return (
-                    <li key={link.pathname}>
-                      <Link
-                        href={link.pathname}
-                        onClick={() => setIsOpen(false)}
-                        className={cn(
-                          'hover:text-primary text-xl font-semibold transition-colors',
-                          isActive ? 'text-primary' : 'text-muted-foreground',
-                        )}
-                      >
-                        {t(link.labelKey)}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+            {/* Auth Buttons */}
+            <div className="flex flex-col gap-2 p-3">
+              <Button
+                asChild
+                variant="outline"
+                className="h-10 w-full text-sm font-medium"
+              >
+                <Link href="/login" onClick={() => setIsOpen(false)}>
+                  {authT('login.title')}
+                </Link>
+              </Button>
+              <Button
+                asChild
+                className="h-10 w-full text-sm font-semibold shadow-md"
+              >
+                <Link href="/register" onClick={() => setIsOpen(false)}>
+                  {authT('login.signup')}
+                </Link>
+              </Button>
+            </div>
 
-              {/* Mobile Auth Buttons */}
-              <div className="border-border flex flex-col gap-3 border-t p-6">
-                <Button
-                  asChild
-                  variant="outline"
-                  className="border-primary/20 hover:bg-primary/5 h-12 w-full text-base font-semibold"
-                >
-                  <Link href="/login" onClick={() => setIsOpen(false)}>
-                    {authT('login.title')}
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="default"
-                  className="h-12 w-full text-base font-semibold shadow-md"
-                >
-                  <Link href="/register" onClick={() => setIsOpen(false)}>
-                    {authT('login.signup')}
-                  </Link>
-                </Button>
+            {/* Tools Row */}
+            <div className="border-t border-border flex items-center justify-between px-4 py-3 bg-muted/30">
+              <span className="text-xs text-muted-foreground">الإعدادات</span>
+              <div className="flex items-center gap-1">
+                <LanguageSwitcher />
+                <ModeToggle />
               </div>
             </div>
           </motion.div>
