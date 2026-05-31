@@ -23,11 +23,7 @@ export default function ClinicCard({
 
   const doctorCount = useMemo(() => {
     if (!clinic.id) return 0;
-    return doctors.filter(
-      (d) =>
-        Array.isArray(d.doctorProfile?.specialties) &&
-        d.doctorProfile!.specialties.includes(clinic.id!),
-    ).length;
+    return doctors.filter(d => d.doctorProfile.department_id === clinic.id).length;
   }, [doctors, clinic.id]);
 
   return (
@@ -58,7 +54,7 @@ export default function ClinicCard({
       <div className="border-border text-muted-foreground flex items-center gap-4 border-t pt-3 text-sm">
         <div className="flex items-center gap-1.5">
           <Users className="h-3.5 w-3.5" />
-          <span>{t('doctorsCount', { count: doctorCount })}</span>
+          <span>{doctorCount}</span>
         </div>
         {managerName && (
           <div className="flex items-center gap-1.5">

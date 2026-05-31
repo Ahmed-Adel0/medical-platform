@@ -12,8 +12,9 @@ export const bookingSchema = z.object({
   doctor_id: z.string().optional(),
   appointmentDate: z.string().optional(),
   service: z.string().min(1, 'service_error'),
-  date: z.string().min(1, 'date_error'),
+  date: z.string().optional(),
   time_slot: z.string().optional(),
+  schedule_id: z.string().optional(), // ← أضف ده
   note: z.string().optional(),
 });
 

@@ -45,9 +45,16 @@ export async function createDoctorService(data: any) {
     data.doctorProfile?.specialties ||
     (data.doctorProfile?.specialty ? [data.doctorProfile.specialty] : []);
 
-  // Create auth user
-  const { data: authData, error: authError } =
-    await supabaseAdmin.auth.admin.createUser({
+  // ─── FIX: department_id must be passed as null explicitly, not undefined ───
+  const departmentId = data.doctorProfile?.department_id
+    ? String(data.doctorProfile.department_id).trim() || null
+    : null;
+
+  // Create auth user — NOT passing department_id in user_metadata
+  // (the trigger handle_new_user_signup creates the doctors row but doesn't
+  //  know about department_id — we handle it in the upsert below)
+  const { data: authData, error: authError } =  
+    await supabaseAdmin.auth.admin.createUser({ 
       email: data.email,
       password: 'TemporaryPassword123!',
       email_confirm: true,
@@ -56,6 +63,10 @@ export async function createDoctorService(data: any) {
         full_name: data.fullName ?? null,
         role: data.role,
         img_url: data.imgUrl ?? null,
+        specialties: specialties,
+        license_number: data.doctorProfile?.licenseNumber ?? null,
+        experience_years: data.doctorProfile?.experienceYears ?? 0,
+        department_id: departmentId ?? null,
       },
     });
 
@@ -69,7 +80,10 @@ export async function createDoctorService(data: any) {
   const newUserId = authData.user?.id;
   if (!newUserId) return { success: false, error: 'فشل إنشاء الحساب' };
 
-  // Update profile with full_name + img_url
+  // Small delay — give the DB trigger time to create the doctors row
+  await new Promise((r) => setTimeout(r, 800));
+
+  // Update profile with full_name + img_url + role
   await supabaseAdmin
     .from('profiles')
     .update({
@@ -79,24 +93,30 @@ export async function createDoctorService(data: any) {
     })
     .eq('id', newUserId);
 
-  // Doctor-specific updates
+  // ─── DOCTOR ────────────────────────────────────────────────────────────────
   if (data.role === 'DOCTOR') {
+    // Use UPSERT so it works whether the trigger already created the row or not
     const { error: doctorError } = await supabaseAdmin
       .from('doctors')
-      .update({
-        specialties,
-        license_number: data.doctorProfile.licenseNumber,
-        experience_years: data.doctorProfile.experienceYears,
-        bio: data.doctorProfile.bio ?? null,
-        qualifications: data.doctorProfile.qualifications ?? null,
-        avatar_url: data.imgUrl ?? null,
-        department_id: data.doctorProfile.departmentId ?? null,
-      })
-      .eq('id', newUserId);
+      .upsert(
+        {
+          id: newUserId,
+          specialties,
+          license_number: data.doctorProfile.licenseNumber,
+          experience_years: data.doctorProfile.experienceYears,
+          bio: data.doctorProfile.bio ?? null,
+          qualifications: data.doctorProfile.qualifications ?? null,
+          avatar_url: data.imgUrl ?? null,
+          // ✅ KEY FIX: always set department_id — never let it be undefined
+          department_id: departmentId,
+        },
+        { onConflict: 'id' },
+      );
 
     if (doctorError) {
+      console.error('Doctor Upsert Error:', doctorError);
       await supabaseAdmin.auth.admin.deleteUser(newUserId);
-      return { success: false, error: 'فشل حفظ بيانات الطبيب' };
+      return { success: false, error: 'فشل حفظ بيانات الطبيب: ' + doctorError.message };
     }
 
     // Insert certificates
@@ -106,6 +126,20 @@ export async function createDoctorService(data: any) {
         .from('doctor_certificates')
         .insert(certUrls.map((url: string) => ({ doctor_id: newUserId, url })));
     }
+  }
+
+  // ─── PATIENT ───────────────────────────────────────────────────────────────
+  if (data.role === 'PATIENT') {
+    await supabaseAdmin
+      .from('patients')
+      .upsert(
+        {
+          id: newUserId,
+          phone: data.patientProfile.phone,
+          date_of_birth: data.patientProfile.dateOfBirth ?? null,
+        },
+        { onConflict: 'id' },
+      );
   }
 
   return { success: true, userId: newUserId };

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { DashboardSidebar } from './DashboardSidebar';
-import { DashboardHeader } from './DashboardHeader';
+import DashboardHeader from './DashboardHeader';
 
 export default function DashboardShell({
   children,

@@ -6,7 +6,6 @@ import useDoctor from './hooks/useDoctor';
 import useDepartment from '../departments/hooks/useDepartment';
 import { DoctorUser } from '@/lib/schema/users/user.schema';
 import { Link } from '@/i18n/navigation';
-import { useLocale } from 'next-intl';
 import {
   Plus,
   Loader2,
@@ -19,7 +18,6 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { StatCardWidget } from '@/components/dashboard/widgets/StatCardWidget';
-import { cn } from '@/lib/utils';
 
 const CATEGORY_LABELS: Record<string, string> = {
   whitening: 'تبييض الأسنان',
@@ -91,11 +89,11 @@ export default function DoctorsPage() {
       value:
         doctors.length > 0
           ? (
-              doctors.reduce(
-                (sum, doc) => sum + (doc.doctorProfile?.experienceYears || 0),
-                0,
-              ) / doctors.length
-            ).toFixed(1) + ' سنة'
+            doctors.reduce(
+              (sum, doc) => sum + (doc.doctorProfile?.experienceYears || 0),
+              0,
+            ) / doctors.length
+          ).toFixed(1) + ' سنة'
           : '0 سنة',
       change: 0,
       trend: 'neutral' as const,
@@ -224,7 +222,7 @@ export default function DoctorsPage() {
                     <td className="px-5 py-3">
                       <div className="flex flex-wrap gap-1">
                         {(doctor.doctorProfile?.specialties || []).length >
-                        0 ? (
+                          0 ? (
                           (doctor.doctorProfile?.specialties || []).map(
                             (s: string) => (
                               <span

@@ -31,7 +31,7 @@ export async function fetchDoctorsWithServices(): Promise<
       experienceYears: p.doctors?.experience_years || 0,
       bio: p.doctors?.bio ?? null,
       qualifications: p.doctors?.qualifications ?? null,
-      departmentId: p.doctors?.department_id ?? null,
+      department_id: p.doctors?.department_id ?? null,
     },
   }));
 }

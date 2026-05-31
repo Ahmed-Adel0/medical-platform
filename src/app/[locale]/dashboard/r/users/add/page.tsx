@@ -28,7 +28,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { error } from 'console';
 
 type Role = 'DOCTOR' | 'PATIENT' | 'RECEPTIONIST' | 'ADMIN';
 
@@ -57,19 +56,19 @@ const DoctorFormSchema = DoctorUserSchema.omit({
 const PatientFormSchema = z.object({
   role: z.literal('PATIENT'),
   fullName: z.string().min(3, 'الاسم الكامل مطلوب'),
-  username: z.string().min(3),
-  email: z.string().email(),
+  username: z.string().min(3, 'اسم المستخدم مطلوب'),
+  email: z.string().email('بريد إلكتروني غير صالح'),
   patientProfile: z.object({
-    phone: z.string().min(10),
-    dateOfBirth: z.string().date().optional(),
+    phone: z.string().min(10, 'رقم الهاتف يجب ألا يقل عن 10 أرقام'),
+    dateOfBirth: z.string().date().optional().or(z.literal('')),
   }),
 });
 
 const ReceptionistFormSchema = z.object({
   role: z.literal('RECEPTIONIST'),
   fullName: z.string().min(3, 'الاسم الكامل مطلوب'),
-  username: z.string().min(3),
-  email: z.string().email(),
+  username: z.string().min(3, 'اسم المستخدم مطلوب'),
+  email: z.string().email('بريد إلكتروني غير صالح'),
   receptionistProfile: z.object({
     phone: z.string().optional(),
     shift: z.enum(SHIFTS),
@@ -79,8 +78,8 @@ const ReceptionistFormSchema = z.object({
 const AdminFormSchema = z.object({
   role: z.literal('ADMIN'),
   fullName: z.string().min(3, 'الاسم الكامل مطلوب'),
-  username: z.string().min(3),
-  email: z.string().email(),
+  username: z.string().min(3, 'اسم المستخدم مطلوب'),
+  email: z.string().email('بريد إلكتروني غير صالح'),
   adminProfile: z.object({ superAdmin: z.boolean() }),
 });
 
@@ -104,6 +103,7 @@ const defaultValuesMap: Record<Role, object> = {
       experienceYears: 1,
       bio: '',
       qualifications: '',
+      department_id: ''
     },
   },
   PATIENT: {
@@ -114,7 +114,7 @@ const defaultValuesMap: Record<Role, object> = {
     patientProfile: { phone: '', dateOfBirth: '' },
   },
   RECEPTIONIST: {
-    role: 'RECEPTIONIST',
+    role: 'RECEPTIONIST', 
     fullName: '',
     username: '',
     email: '',
@@ -134,6 +134,7 @@ async function uploadFile(file: File, path: string): Promise<string> {
     .from('doctor-assets')
     .upload(path, file, { cacheControl: '3600', upsert: false });
   if (error) throw new Error(error.message);
+
   const { data } = supabaseBrowser.storage
     .from('doctor-assets')
     .getPublicUrl(path);
@@ -147,7 +148,6 @@ export default function AddUserPage() {
   const [certFiles, setCertFiles] = useState<File[]>([]);
   const [certPreviews, setCertPreviews] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
-  const [selectedDepartment, setSelectedDepartment] = useState<string>('');
 
   const avatarRef = useRef<HTMLInputElement>(null);
   const certRef = useRef<HTMLInputElement>(null);
@@ -166,7 +166,6 @@ export default function AddUserPage() {
     setAvatarPreview(null);
     setCertFiles([]);
     setCertPreviews([]);
-    setSelectedDepartment('');
   };
 
   function pickAvatar(e: React.ChangeEvent<HTMLInputElement>) {
@@ -175,6 +174,14 @@ export default function AddUserPage() {
     setAvatarFile(file);
     setAvatarPreview(URL.createObjectURL(file));
   }
+
+  // تنظيف الـ URLs لتجنب تسريب الذاكرة (Memory Leaks)
+  React.useEffect(() => {
+    return () => {
+      if (avatarPreview) URL.revokeObjectURL(avatarPreview);
+      certPreviews.forEach(url => URL.revokeObjectURL(url));
+    };
+  }, [avatarPreview, certPreviews]);
 
   function pickCerts(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files ?? []);
@@ -187,13 +194,13 @@ export default function AddUserPage() {
   }
 
   function removeCert(index: number) {
+    URL.revokeObjectURL(certPreviews[index]); // تنظيف الـ object URL المحذوف
     setCertFiles((prev) => prev.filter((_, i) => i !== index));
     setCertPreviews((prev) => prev.filter((_, i) => i !== index));
   }
 
   const { mutate, isPending } = useMutation({
     mutationFn: async (data: any) => {
-      console.log('mutating:', data);
       setIsUploading(true);
       try {
         let avatarUrl: string | null = null;
@@ -221,7 +228,6 @@ export default function AddUserPage() {
           ...(activeRole === 'DOCTOR' && {
             doctorProfile: {
               ...data.doctorProfile,
-              departmentId: selectedDepartment || null,
               certificateUrls: certUrls,
             },
           }),
@@ -241,7 +247,6 @@ export default function AddUserPage() {
       setAvatarPreview(null);
       setCertFiles([]);
       setCertPreviews([]);
-      setSelectedDepartment('');
       queryClient.invalidateQueries({ queryKey: ['doctors'] });
       queryClient.invalidateQueries({ queryKey: ['users'] });
     },
@@ -252,9 +257,9 @@ export default function AddUserPage() {
   });
 
   const onSubmit = (data: any) => {
-    console.log('submitting:', data);
     mutate(data);
   };
+
   const onError = (errors: any) =>
     console.error('Form validation errors:', errors);
 
@@ -325,7 +330,7 @@ export default function AddUserPage() {
                 <FormItem>
                   <FormLabel>الاسم الكامل</FormLabel>
                   <FormControl>
-                    <Input {...field} placeholder="د. أحمد محمد" />
+                    <Input {...field} placeholder={activeRole === 'DOCTOR' ? "د. أحمد محمد" : "أحمد محمد"} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -341,7 +346,7 @@ export default function AddUserPage() {
                   <FormItem>
                     <FormLabel>اسم المستخدم</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="ahmed_doctor" />
+                      <Input {...field} placeholder="ahmed_user" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -354,7 +359,7 @@ export default function AddUserPage() {
                   <FormItem>
                     <FormLabel>البريد الإلكتروني</FormLabel>
                     <FormControl>
-                      <Input {...field} type="email" />
+                      <Input {...field} type="email" placeholder="example@mail.com" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -362,24 +367,24 @@ export default function AddUserPage() {
               />
             </div>
 
-            {/* Specialty */}
-            <FormField
-              name="doctorProfile.specialty"
-              control={form.control}
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>التخصص</FormLabel>
-                  <FormControl>
-                    <Input {...field} placeholder="طب عام، جراحة، أسنان..." />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
             {/* Doctor Fields */}
             {activeRole === 'DOCTOR' && (
               <>
+                {/* تم نقل التخصص إلى هنا ليكون خاصاً بالطبيب فقط منعا لتضارب الـ Validation */}
+                <FormField
+                  name="doctorProfile.specialty"
+                  control={form.control}
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>التخصص</FormLabel>
+                      <FormControl>
+                        <Input {...field} placeholder="طب عام، جراحة، أسنان..." />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
                 <div className="grid grid-cols-2 gap-4">
                   <FormField
                     name="doctorProfile.licenseNumber"
@@ -416,27 +421,33 @@ export default function AddUserPage() {
                   />
                 </div>
 
-                {/* Department */}
-                <div className="space-y-1.5">
-                  <label className="text-foreground text-sm font-medium">
-                    القسم
-                  </label>
-                  <Select
-                    value={selectedDepartment}
-                    onValueChange={setSelectedDepartment}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="اختر القسم" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {departments.map((dept) => (
-                        <SelectItem key={dept.id} value={dept.id!}>
-                          {dept.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+                <FormField
+                  control={form.control}
+                  name="doctorProfile.department_id"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>القسم</FormLabel>
+                      <Select
+                        onValueChange={(value) => field.onChange(value)}
+                        value={field.value || ""}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="اختر القسم" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {departments?.map((dept) => (
+                            <SelectItem key={dept.id} value={dept.id}>
+                              {dept.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
                 {/* Bio */}
                 <FormField
