@@ -19,7 +19,7 @@ const STATUS_FILTERS: { value: StatusFilter; label: string; icon: React.ReactNod
     { value: 'COMPLETED', label: 'مكتمل', icon: <RefreshCw size={13} /> },
 ];
 
-export default function DashboardPage() {
+export default function page() {
     const t = useTranslations('dashboard.overview');
     const tBookings = useTranslations('dashboard.bookings');
     const { bookings, isLoading, updateBookingStatus } = useBooking();
@@ -68,7 +68,7 @@ export default function DashboardPage() {
     }
 
     return (
-        <div className="space-y-6 px-5">
+        <div className="space-y-6">
 
             <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
                 {statsCards.map((item) => (

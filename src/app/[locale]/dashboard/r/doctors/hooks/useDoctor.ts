@@ -12,35 +12,25 @@ function useDoctor() {
     const queryClient = useQueryClient();
     const DOCTORS_QUERY_KEY = ['doctors'];
 
-    // create
-    const createDoctorMutation = useMutation({
-        mutationFn: async (data: DoctorUser) => {
-            const result = await createDoctorService(data);
-            if (!result.success) throw new Error(result.error);
-            return result;
-        },
-        onSuccess: () => {
-            toast.success('تم إضافة الطبيب بنجاح!');
-            queryClient.invalidateQueries({ queryKey: DOCTORS_QUERY_KEY });
-        },
-        onError: (error: any) => {
-            toast.error(error.message || 'حدث خطأ أثناء الإضافة');
-        }
-    });
-
-    // read
-    const { data: doctors = [], isLoading: isLoadingDoctors } = useQuery({
+    // Read
+    const { data: doctors = [], isLoading: isLoadingDoctors, refetch } = useQuery({
         queryKey: DOCTORS_QUERY_KEY,
         queryFn: () => fetchDoctorsWithServices(),
     });
 
-    // update
-    const updateDoctorMutation = useMutation({
-        mutationFn: async ({ id, data }: { id: string; data: Partial<DoctorUser> }) => {
-            const result = await updateDoctorById(id, data);
+    // Mutations
+    const createDoctorMutation = useMutation({
+        mutationFn: (data: DoctorUser) => createDoctorService(data),
+        onSuccess: (result) => {
             if (!result.success) throw new Error(result.error);
-            return result;
+            toast.success('تم إضافة الطبيب بنجاح!');
+            queryClient.invalidateQueries({ queryKey: DOCTORS_QUERY_KEY });
         },
+        onError: (error: any) => toast.error(error.message || 'حدث خطأ أثناء الإضافة')
+    });
+
+    const updateDoctorMutation = useMutation({
+        mutationFn: ({ id, data }: { id: string; data: Partial<DoctorUser> }) => updateDoctorById(id, data),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: DOCTORS_QUERY_KEY });
             toast.success('تم التحديث بنجاح');
@@ -48,13 +38,8 @@ function useDoctor() {
         onError: (error: any) => toast.error(error.message)
     });
 
-    // delete
     const deleteDoctorMutation = useMutation({
-        mutationFn: async (id: string) => {
-            const result = await deleteDoctorById(id);
-            if (!result.success) throw new Error(result.error);
-            return result;
-        },
+        mutationFn: (id: string) => deleteDoctorById(id),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: DOCTORS_QUERY_KEY });
             toast.success('تم الحذف بنجاح');
@@ -64,11 +49,18 @@ function useDoctor() {
 
     return {
         doctors,
-        deleteDoctor: deleteDoctorMutation.mutate,
-        updateDoctor: updateDoctorMutation.mutate,
+        // إرجاع الدوال الأصلية مع حالات الـ Loading لكل واحدة
         createDoctor: createDoctorMutation.mutate,
+        isCreating: createDoctorMutation.isPending,
+
+        updateDoctor: updateDoctorMutation.mutate,
+        isUpdating: updateDoctorMutation.isPending,
+
+        deleteDoctor: deleteDoctorMutation.mutate,
+        isDeleting: deleteDoctorMutation.isPending,
+
         isLoading: isLoadingDoctors,
-        isMutating: createDoctorMutation.isPending || updateDoctorMutation.isPending || deleteDoctorMutation.isPending
+        refetchDoctors: refetch
     };
 }
 

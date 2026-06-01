@@ -7,7 +7,7 @@ import { usePathname, useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import type { Review } from '@/types/dashboard';
 import { Button } from '@/components/ui/button';
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { mockReviews } from '@/lib/mock/dashboard.mock';
 import useUser from '@/app/[locale]/hooks/useGetUser';
 import useLogin from '@/app/[locale]/(auth)/login/hooks/useLogin';
@@ -22,7 +22,7 @@ const pageTitleKeys: Record<string, string> = {
   '/dashboard/r/analytics': 'analytics',
 };
 
-export function DashboardHeader({
+function DashboardHeader({
   onToggleSidebar,
 }: {
   onToggleSidebar?: () => void;
@@ -308,3 +308,5 @@ export function DashboardHeader({
     </header>
   );
 }
+
+export default React.memo(DashboardHeader)

@@ -19,7 +19,7 @@ import { Link } from '@/i18n/navigation';
 import { Mail, Lock, AlertCircle } from 'lucide-react';
 import Container from '@/components/shared/auth/Container';
 
-function LoginPage() {
+function page() {
   const form = useForm<LoginPayload>({
     resolver: zodResolver(LoginSchema),
     defaultValues: {
@@ -158,4 +158,4 @@ function LoginPage() {
   );
 }
 
-export default LoginPage;
+export default page;

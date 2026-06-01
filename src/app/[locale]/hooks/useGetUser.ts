@@ -2,7 +2,7 @@
 
 import { supabaseBrowser } from '@/lib/api/client'
 import { useQuery } from '@tanstack/react-query'
-import { fetchUserProfile } from '@/lib/services/users/fetch-user.service'
+import { fetchUserProfile } from '@/lib/services/users/users/fetch-user.service'
 
 function useUser(initialUser?: any) {
 

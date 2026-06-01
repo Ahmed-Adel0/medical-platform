@@ -6,6 +6,7 @@ interface DoctorBioProps {
   bio: string;
   licenseNumber: string;
   yearsOfExperience: number;
+ 
   licenseLabel: string;
   experienceLabel: string;
 }

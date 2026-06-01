@@ -23,11 +23,14 @@ export async function createUserService(data: any) {
   }
 
   // Check duplicate email
-  const { data: existingEmail } = await supabaseAdmin
+  console.log('1');
+  const { data: existingEmail, error: emailError } = await supabaseAdmin
     .from('profiles')
     .select('id')
     .eq('email', data.email)
     .maybeSingle();
+
+  console.log('emailError', emailError);
   if (existingEmail)
     return { success: false, error: 'البريد الإلكتروني مستخدم بالفعل' };
 
@@ -43,6 +46,9 @@ export async function createUserService(data: any) {
   }
 
   // Create auth user
+  // Create auth user
+  // Create auth user
+  // 1. في كود createUser:
   const { data: authData, error: authError } =
     await supabaseAdmin.auth.admin.createUser({
       email: data.email,
@@ -53,9 +59,14 @@ export async function createUserService(data: any) {
         full_name: data.fullName ?? null,
         role: data.role,
         img_url: data.imgUrl ?? null,
+        specialties: data.doctorProfile?.specialties || [],
+        license_number: data.doctorProfile?.licenseNumber ?? null,
+        experience_years: data.doctorProfile?.experienceYears ?? 0,
+        department_id: data.doctorProfile?.department_id ?? null,
       },
     });
 
+  console.log('authError', authError);
   if (authError) {
     if (authError.message.toLowerCase().includes('already registered')) {
       return { success: false, error: 'البريد الإلكتروني مستخدم بالفعل' };
@@ -96,6 +107,7 @@ export async function createUserService(data: any) {
         specialties,
         license_number: data.doctorProfile.licenseNumber,
         experience_years: data.doctorProfile.experienceYears,
+        department_id: data.doctorProfile.department_id ?? null,
         bio: data.doctorProfile.bio ?? null,
       })
       .eq('id', newUserId);

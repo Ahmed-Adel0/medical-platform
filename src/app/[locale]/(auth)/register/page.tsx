@@ -18,7 +18,7 @@ import { Form } from '@/components/ui/form'
 import { UserPlus } from 'lucide-react'
 import Container from '@/components/shared/auth/Container'
 
-function RegisterPage() {
+function page() {
     const t = useTranslations('auth.register')
     const {
         signUpWithPassword,
@@ -120,4 +120,4 @@ function RegisterPage() {
     )
 }
 
-export default RegisterPage
+export default page

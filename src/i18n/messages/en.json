@@ -498,7 +498,7 @@
     "sidebar": {
       "overview": "Overview",
       "bookings": "Bookings",
-
+      "addUser": "Add User",
       "departments": "Departments",
       "doctors": "Doctors",
       "schedules": "Schedules",
